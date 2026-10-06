@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AirAmbulancePatnaRouteImport } from './routes/air-ambulance-patna'
 import { Route as AmbulanceServicesPatnaRouteImport } from './routes/ambulance-services-patna'
 import { Route as BloodTestAtHomePatnaRouteImport } from './routes/blood-test-at-home-patna'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DoctorVisitAtHomePatnaRouteImport } from './routes/doctor-visit-at-home-patna'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HomeNursingCarePatnaRouteImport } from './routes/home-nursing-care-patna'
 import { Route as IcuSetupCriticalCareAtHomeRouteImport } from './routes/icu-setup-critical-care-at-home'
 import { Route as PhysiotherapyAtHomePatnaRouteImport } from './routes/physiotherapy-at-home-patna'
@@ -24,6 +26,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RoadAmbulancePatnaRouteImport } from './routes/road-ambulance-patna'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TrainAmbulancePatnaRouteImport } from './routes/train-ambulance-patna'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
@@ -35,6 +38,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutUsRoute = AboutUsRouteImport.update({
   id: '/about-us',
   path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AirAmbulancePatnaRoute = AirAmbulancePatnaRouteImport.update({
+  id: '/air-ambulance-patna',
+  path: '/air-ambulance-patna',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AmbulanceServicesPatnaRoute = AmbulanceServicesPatnaRouteImport.update({
@@ -65,6 +73,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const DoctorVisitAtHomePatnaRoute = DoctorVisitAtHomePatnaRouteImport.update({
   id: '/doctor-visit-at-home-patna',
   path: '/doctor-visit-at-home-patna',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeNursingCarePatnaRoute = HomeNursingCarePatnaRouteImport.update({
@@ -104,6 +117,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrainAmbulancePatnaRoute = TrainAmbulancePatnaRouteImport.update({
+  id: '/train-ambulance-patna',
+  path: '/train-ambulance-patna',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -118,12 +136,14 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/air-ambulance-patna': typeof AirAmbulancePatnaRoute
   '/ambulance-services-patna': typeof AmbulanceServicesPatnaRoute
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
@@ -131,18 +151,21 @@ export interface FileRoutesByFullPath {
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/air-ambulance-patna': typeof AirAmbulancePatnaRoute
   '/ambulance-services-patna': typeof AmbulanceServicesPatnaRoute
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
@@ -150,6 +173,7 @@ export interface FileRoutesByTo {
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
 }
@@ -157,12 +181,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/air-ambulance-patna': typeof AirAmbulancePatnaRoute
   '/ambulance-services-patna': typeof AmbulanceServicesPatnaRoute
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
@@ -170,6 +196,7 @@ export interface FileRoutesById {
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -178,12 +205,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about-us'
+    | '/air-ambulance-patna'
     | '/ambulance-services-patna'
     | '/blood-test-at-home-patna'
     | '/book'
     | '/contact'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
     | '/physiotherapy-at-home-patna'
@@ -191,18 +220,21 @@ export interface FileRouteTypes {
     | '/road-ambulance-patna'
     | '/services'
     | '/terms'
+    | '/train-ambulance-patna'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about-us'
+    | '/air-ambulance-patna'
     | '/ambulance-services-patna'
     | '/blood-test-at-home-patna'
     | '/book'
     | '/contact'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
     | '/physiotherapy-at-home-patna'
@@ -210,18 +242,21 @@ export interface FileRouteTypes {
     | '/road-ambulance-patna'
     | '/services'
     | '/terms'
+    | '/train-ambulance-patna'
     | '/blog/$slug'
     | '/blog'
   id:
     | '__root__'
     | '/'
     | '/about-us'
+    | '/air-ambulance-patna'
     | '/ambulance-services-patna'
     | '/blood-test-at-home-patna'
     | '/book'
     | '/contact'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
     | '/physiotherapy-at-home-patna'
@@ -229,6 +264,7 @@ export interface FileRouteTypes {
     | '/road-ambulance-patna'
     | '/services'
     | '/terms'
+    | '/train-ambulance-patna'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesById: FileRoutesById
@@ -236,12 +272,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  AirAmbulancePatnaRoute: typeof AirAmbulancePatnaRoute
   AmbulanceServicesPatnaRoute: typeof AmbulanceServicesPatnaRoute
   BloodTestAtHomePatnaRoute: typeof BloodTestAtHomePatnaRoute
   BookRoute: typeof BookRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DoctorVisitAtHomePatnaRoute: typeof DoctorVisitAtHomePatnaRoute
+  GalleryRoute: typeof GalleryRoute
   HomeNursingCarePatnaRoute: typeof HomeNursingCarePatnaRoute
   IcuSetupCriticalCareAtHomeRoute: typeof IcuSetupCriticalCareAtHomeRoute
   PhysiotherapyAtHomePatnaRoute: typeof PhysiotherapyAtHomePatnaRoute
@@ -249,6 +287,7 @@ export interface RootRouteChildren {
   RoadAmbulancePatnaRoute: typeof RoadAmbulancePatnaRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
+  TrainAmbulancePatnaRoute: typeof TrainAmbulancePatnaRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -267,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/about-us'
       fullPath: '/about-us'
       preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/air-ambulance-patna': {
+      id: '/air-ambulance-patna'
+      path: '/air-ambulance-patna'
+      fullPath: '/air-ambulance-patna'
+      preLoaderRoute: typeof AirAmbulancePatnaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ambulance-services-patna': {
@@ -309,6 +355,13 @@ declare module '@tanstack/react-router' {
       path: '/doctor-visit-at-home-patna'
       fullPath: '/doctor-visit-at-home-patna'
       preLoaderRoute: typeof DoctorVisitAtHomePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home-nursing-care-patna': {
@@ -360,6 +413,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/train-ambulance-patna': {
+      id: '/train-ambulance-patna'
+      path: '/train-ambulance-patna'
+      fullPath: '/train-ambulance-patna'
+      preLoaderRoute: typeof TrainAmbulancePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -380,12 +440,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  AirAmbulancePatnaRoute: AirAmbulancePatnaRoute,
   AmbulanceServicesPatnaRoute: AmbulanceServicesPatnaRoute,
   BloodTestAtHomePatnaRoute: BloodTestAtHomePatnaRoute,
   BookRoute: BookRoute,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
   DoctorVisitAtHomePatnaRoute: DoctorVisitAtHomePatnaRoute,
+  GalleryRoute: GalleryRoute,
   HomeNursingCarePatnaRoute: HomeNursingCarePatnaRoute,
   IcuSetupCriticalCareAtHomeRoute: IcuSetupCriticalCareAtHomeRoute,
   PhysiotherapyAtHomePatnaRoute: PhysiotherapyAtHomePatnaRoute,
@@ -393,6 +455,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadAmbulancePatnaRoute: RoadAmbulancePatnaRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
+  TrainAmbulancePatnaRoute: TrainAmbulancePatnaRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
 }
