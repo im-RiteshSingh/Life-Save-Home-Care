@@ -53,12 +53,12 @@ export function Footer() {
 const floatBtn =
   "group relative flex size-14 items-center justify-center rounded-full shadow-lift transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 lg:size-16";
 
-function FloatRing({ color }: { color: string }) {
+function FloatRing({ color, delay }: { color: string; delay?: string }) {
   return (
     <span
       aria-hidden="true"
       className="absolute inset-0 rounded-full opacity-60 animate-float-ring"
-      style={{ border: `2px solid ${color}`, animationDelay: "0.4s" }}
+      style={{ border: `2px solid ${color}`, animationDelay: delay ?? "0.4s" }}
     />
   );
 }
@@ -67,9 +67,9 @@ export function MobileBar() {
   return (
     <nav
       aria-label="Floating contact"
-      className="fixed inset-x-0 bottom-3 z-50 flex items-end justify-center gap-4 pb-[env(safe-area-inset-bottom)] lg:inset-x-auto lg:right-6 lg:bottom-5 lg:gap-5"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex items-end justify-between pb-[env(safe-area-inset-bottom)]"
     >
-      <span className="flex flex-col items-center gap-1.5">
+      <span className="pointer-events-auto ml-3 flex flex-col items-center gap-1.5 lg:ml-6 lg:mb-5">
         <a
           href={SITE.phoneTel}
           aria-label={`Call ${SITE.phoneDisplay}`}
@@ -82,7 +82,7 @@ export function MobileBar() {
           Call Now
         </span>
       </span>
-      <span className="flex flex-col items-center gap-1.5">
+      <span className="pointer-events-auto mr-3 flex flex-col items-center gap-1.5 lg:mr-6 lg:mb-5">
         <a
           href={waLink()}
           target="_blank"
