@@ -132,10 +132,10 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
       <F errors={errors} name="message" l="Additional requirement" full><textarea {...aria("message")} rows={3} className={`${field} py-3`} /></F>
       <div className="sm:col-span-2">
         <label className="flex items-start gap-3 text-sm text-muted-foreground">
-          <input id="f-consent" name="consent" type="checkbox" className="mt-1 size-5 accent-primary" aria-invalid={!!errors.consent} />
+          <input id="f-consent" name="consent" type="checkbox" className="mt-1 size-5 accent-primary" aria-invalid={!!errors["consent"]} />
           <span>I agree that Life Save Home Care may contact me about this request. Please share only basic details — avoid detailed medical records. See our <a href="/privacy-policy" className="font-semibold text-primary underline">Privacy Policy</a>.</span>
         </label>
-        {errors.consent && <p className="mt-1 text-sm font-medium text-destructive">{errors.consent}</p>}
+        {errors["consent"] && <p className="mt-1 text-sm font-medium text-destructive">{errors["consent"]}</p>}
       </div>
       <button type="submit" className="min-h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary/90 sm:col-span-2">
         Send booking request

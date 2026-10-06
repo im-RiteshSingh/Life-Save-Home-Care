@@ -30,7 +30,7 @@ export function WhatsAppButton({ className, message = WA_GENERAL, label = "Whats
   );
 }
 
-export function BookButton({ className, service, label = "Book a Service" }: { className?: string; service?: string; label?: string }) {
+export function BookButton({ className, service, label = "Book a Service" }: { className?: string; service?: string | undefined; label?: string }) {
   return (
     <Link to="/book" search={service ? { service } : {}} className={cn(ctaStyles.primary, className)}>
       <CalendarCheck className="size-4" aria-hidden="true" /> {label}
@@ -38,7 +38,7 @@ export function BookButton({ className, service, label = "Book a Service" }: { c
   );
 }
 
-export function CtaBand({ title = "Need care at home in Patna?", text = "Talk to our team about your requirement. We will explain the options and help you plan the next step.", service, ambulance }: { title?: string; text?: string; service?: string; ambulance?: boolean }) {
+export function CtaBand({ title = "Need care at home in Patna?", text = "Talk to our team about your requirement. We will explain the options and help you plan the next step.", service, ambulance }: { title?: string; text?: string; service?: string | undefined; ambulance?: boolean }) {
   return (
     <section className="bg-ink text-ink-foreground">
       <div className="container-site flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
