@@ -24,8 +24,17 @@ const schema = z.object({
   consent: z.literal("on", { errorMap: () => ({ message: "Please accept to continue" }) }),
 });
 
+function F({ name, l, children, full, errors }: { name: string; l: string; children: React.ReactNode; full?: boolean; errors: Record<string, string> }) {
+  return (
+    <div className={full ? "sm:col-span-2" : ""}>
+      <label htmlFor={`f-${name}`} className="text-sm font-semibold">{l}</label>
+      {children}
+      {errors[name] && <p id={`e-${name}`} className="mt-1 text-sm font-medium text-destructive">{errors[name]}</p>}
+    </div>
+  );
+}
+
 const field = "mt-1.5 block min-h-12 w-full rounded-xl border border-input bg-card px-4 text-base focus:border-primary";
-const label = "text-sm font-semibold";
 
 export function BookingForm({ defaultService = "" }: { defaultService?: string }) {
   const [service, setService] = useState(defaultService);
@@ -84,18 +93,11 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
     );
   }
 
-  const F = ({ name, l, children, full }: { name: string; l: string; children: React.ReactNode; full?: boolean }) => (
-    <div className={full ? "sm:col-span-2" : ""}>
-      <label htmlFor={`f-${name}`} className={label}>{l}</label>
-      {children}
-      {errors[name] && <p id={`e-${name}`} className="mt-1 text-sm font-medium text-destructive">{errors[name]}</p>}
-    </div>
-  );
   const aria = (n: string) => ({ id: `f-${n}`, name: n, "aria-invalid": !!errors[n], "aria-describedby": errors[n] ? `e-${n}` : undefined });
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 rounded-2xl border bg-card p-6 shadow-card sm:grid-cols-2 sm:p-8">
-      <F name="service" l="Required service *" full>
+      <F errors={errors} name="service" l="Required service *" full>
         <select {...aria("service")} value={service} onChange={(e) => setService(e.target.value)} className={field}>
           <option value="">Select a service</option>
           <optgroup label="Home healthcare">{services.filter((s) => s.category === "home").map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</optgroup>
@@ -106,28 +108,28 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
           <optgroup label="Specialized care">{services.filter((s) => s.category === "specialized").map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</optgroup>
         </select>
       </F>
-      <F name="name" l="Your name *"><input {...aria("name")} autoComplete="name" className={field} /></F>
-      <F name="phone" l="Mobile number *"><input {...aria("phone")} type="tel" inputMode="tel" autoComplete="tel" className={field} /></F>
-      <F name="email" l="Email (optional)"><input {...aria("email")} type="email" autoComplete="email" className={field} /></F>
-      <F name="patientName" l="Patient name"><input {...aria("patientName")} className={field} /></F>
-      <F name="patientAge" l="Patient age"><input {...aria("patientAge")} inputMode="numeric" className={field} /></F>
-      <F name="condition" l="Patient condition (brief)"><input {...aria("condition")} placeholder="e.g. bedridden after hip surgery" className={field} /></F>
-      <F name="address" l={isAmb ? "Pickup location *" : "Home address *"} full><input {...aria("address")} autoComplete="street-address" className={field} /></F>
+      <F errors={errors} name="name" l="Your name *"><input {...aria("name")} autoComplete="name" className={field} /></F>
+      <F errors={errors} name="phone" l="Mobile number *"><input {...aria("phone")} type="tel" inputMode="tel" autoComplete="tel" className={field} /></F>
+      <F errors={errors} name="email" l="Email (optional)"><input {...aria("email")} type="email" autoComplete="email" className={field} /></F>
+      <F errors={errors} name="patientName" l="Patient name"><input {...aria("patientName")} className={field} /></F>
+      <F errors={errors} name="patientAge" l="Patient age"><input {...aria("patientAge")} inputMode="numeric" className={field} /></F>
+      <F errors={errors} name="condition" l="Patient condition (brief)"><input {...aria("condition")} placeholder="e.g. bedridden after hip surgery" className={field} /></F>
+      <F errors={errors} name="address" l={isAmb ? "Pickup location *" : "Home address *"} full><input {...aria("address")} autoComplete="street-address" className={field} /></F>
       {isAmb && (
         <>
-          <F name="destination" l="Destination"><input {...aria("destination")} className={field} /></F>
-          <F name="ambulanceType" l="Ambulance type">
+          <F errors={errors} name="destination" l="Destination"><input {...aria("destination")} className={field} /></F>
+          <F errors={errors} name="ambulanceType" l="Ambulance type">
             <select {...aria("ambulanceType")} className={field}>
               <option value="">Not sure</option><option>Road ambulance</option><option>Oxygen-supported</option><option>Train ambulance</option><option>Air ambulance</option>
             </select>
           </F>
-          <F name="currentHospital" l="Current hospital (if any)"><input {...aria("currentHospital")} className={field} /></F>
-          <F name="receivingHospital" l="Receiving hospital (if any)"><input {...aria("receivingHospital")} className={field} /></F>
+          <F errors={errors} name="currentHospital" l="Current hospital (if any)"><input {...aria("currentHospital")} className={field} /></F>
+          <F errors={errors} name="receivingHospital" l="Receiving hospital (if any)"><input {...aria("receivingHospital")} className={field} /></F>
         </>
       )}
-      <F name="date" l={isAmb ? "Travel date" : "Preferred date"}><input {...aria("date")} type="date" className={field} /></F>
-      <F name="time" l="Preferred time"><input {...aria("time")} type="time" className={field} /></F>
-      <F name="message" l="Additional requirement" full><textarea {...aria("message")} rows={3} className={`${field} py-3`} /></F>
+      <F errors={errors} name="date" l={isAmb ? "Travel date" : "Preferred date"}><input {...aria("date")} type="date" className={field} /></F>
+      <F errors={errors} name="time" l="Preferred time"><input {...aria("time")} type="time" className={field} /></F>
+      <F errors={errors} name="message" l="Additional requirement" full><textarea {...aria("message")} rows={3} className={`${field} py-3`} /></F>
       <div className="sm:col-span-2">
         <label className="flex items-start gap-3 text-sm text-muted-foreground">
           <input id="f-consent" name="consent" type="checkbox" className="mt-1 size-5 accent-primary" aria-invalid={!!errors.consent} />
