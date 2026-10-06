@@ -2,14 +2,22 @@ import { describe, expect, it } from "vitest";
 import { services } from "@/data/services";
 
 describe("Offered services", () => {
-  it("offers exactly the six selected services in the requested order", () => {
+  it("keeps the five home services and adds road, train and air ambulance in order", () => {
     expect(services.map((service) => service.name)).toEqual([
       "ICU Setup at Home",
       "Nursing Care at Home",
       "Doctor Consultation at Home",
       "Physiotherapy at Home",
       "Blood Test at Home",
-      "ALS Ambulance Service",
+      "Road Ambulance Service",
+      "Train Ambulance Service",
+      "Air Ambulance Service",
+    ]);
+  });
+
+  it("retains the road ambulance URL and provides the requested rail and air options", () => {
+    expect(services.filter((service) => service.category === "ambulance").map((service) => service.slug)).toEqual([
+      "road-ambulance-patna", "train-ambulance-patna", "air-ambulance-patna",
     ]);
   });
 
