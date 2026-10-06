@@ -28,11 +28,6 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <nav aria-label="Floating contact" className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-center gap-3 border-b bg-card/95 shadow-card backdrop-blur">
-        <CallButton className="min-h-10 px-4" />
-        <WhatsAppButton className="min-h-10 px-4" />
-      </nav>
-      <div className="h-14" aria-hidden="true" />
       <div className="bg-emergency text-emergency-foreground">
         <div className="container-site flex min-h-9 items-center justify-center gap-2 text-center text-xs font-semibold sm:text-sm">
           <span>24/7 Healthcare & Emergency Assistance</span>
@@ -40,7 +35,7 @@ export function Header() {
           <a href={SITE.phoneTel} className="underline underline-offset-2">Call {SITE.phoneDisplay}</a>
         </div>
       </div>
-      <header className="sticky top-14 z-40 border-b bg-card/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
         <div className="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -62,6 +57,7 @@ export function Header() {
               </div>
             ))}
             <Link to="/blog" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Blog</Link>
+            <Link to="/gallery" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Gallery</Link>
             <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Contact</Link>
           </nav>
           <div className="hidden items-center gap-2 xl:flex">
@@ -80,7 +76,7 @@ export function Header() {
         {open && (
           <nav id="mobile-nav" aria-label="Mobile" className="max-h-[75vh] overflow-y-auto border-t bg-card lg:hidden">
             <div className="container-site space-y-1 py-4" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
-              {[["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/blog", "Blog"], ["/contact", "Contact"]].map(([to, l]) => (
+              {[["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/blog", "Blog"], ["/gallery", "Gallery"], ["/contact", "Contact"]].map(([to, l]) => (
                 <a key={to} href={to} className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary">{l}</a>
               ))}
               {groups.map((g) => (

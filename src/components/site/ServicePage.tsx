@@ -73,7 +73,10 @@ export function ServicePage({ slug }: { slug: string }) {
               <WhatsAppButton message={wa} />
             </div>
           </div>
-          <img src={images[s.image]} alt={`${s.name} by Life Save Home Care in Patna`} width={1408} height={1008} className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
+          <figure>
+            <img src={images[s.image]} alt={amb ? `Illustrative image of ${s.name.toLowerCase()}` : `${s.name} in Patna`} width={1408} height={1008} className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
+            {amb && <figcaption className="mt-2 text-xs text-muted-foreground">Illustrative image — not a photograph of our fleet.</figcaption>}
+          </figure>
         </div>
       </section>
 

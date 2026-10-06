@@ -115,7 +115,7 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
           <F errors={errors} name="destination" l="Destination"><input {...aria("destination")} className={field} /></F>
           <F errors={errors} name="ambulanceType" l="Ambulance type">
             <select {...aria("ambulanceType")} className={field}>
-              <option value="">Select type</option><option>ALS Ambulance</option>
+              <option value="">Select type</option><option>ALS Ambulance (Road)</option><option>Train Ambulance</option><option>Air Ambulance</option>
             </select>
           </F>
           <F errors={errors} name="currentHospital" l="Current hospital (if any)"><input {...aria("currentHospital")} className={field} /></F>

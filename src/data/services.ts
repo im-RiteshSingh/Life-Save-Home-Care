@@ -1,5 +1,5 @@
 export type Category = "home" | "ambulance";
-export type ImageKey = "nursing" | "icu" | "physio" | "ambulance";
+export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air";
 export type Faq = { q: string; a: string };
 
 export type Service = {
@@ -222,13 +222,13 @@ export const services: Service[] = [
   },
   {
     slug: "road-ambulance-patna",
-    name: "ALS Ambulance Service",
-    h1: "ALS Ambulance Service in Patna",
+    name: "Road Ambulance Service",
+    h1: "Road Ambulance Service in Patna",
     category: "ambulance",
     short: "Advanced Life Support ambulance for emergencies and hospital transfers.",
     intro:
       "We arrange ALS (Advanced Life Support) ambulance services in Patna for patient transport — hospital-to-hospital transfers, discharge to home, and emergency movement to a hospital.",
-    metaTitle: "ALS Ambulance in Patna | 24/7 Ambulance Service – Life Save",
+    metaTitle: "Road & ALS Ambulance in Patna | Life Save Home Care",
     metaDescription:
       "Book an ALS ambulance in Patna for emergencies, hospital transfers and discharge-to-home transport. Call +91 9771779715.",
     image: "ambulance",
@@ -249,6 +249,60 @@ export const services: Service[] = [
       { q: "What should I do in a life-threatening emergency?", a: "Call us and also call the national emergency number 112 if needed. Do not delay hospital care." },
     ],
     related: ["icu-setup-critical-care-at-home", "home-nursing-care-patna"],
+  },
+  {
+    slug: "train-ambulance-patna",
+    name: "Train Ambulance Service",
+    h1: "Train Ambulance Service in Patna",
+    category: "ambulance",
+    short: "Patient transfer by rail, planned around the route and medical needs.",
+    intro: "Contact Life Save Home Care to discuss a train ambulance transfer from Patna. Arrangements depend on the patient's condition, the treating doctor's advice, the rail route and availability. Confirm all travel and medical support before departure.",
+    metaTitle: "Train Ambulance Service in Patna | Life Save Home Care",
+    metaDescription: "Discuss train ambulance transfers from Patna with Life Save Home Care. Share the destination and patient needs to confirm arrangements and a quote.",
+    image: "train",
+    icon: "TrainFront",
+    confirmed: true,
+    whoNeeds: ["Patients whose doctor considers rail travel suitable", "Families planning a longer-distance hospital transfer"],
+    provides: [
+      { title: "Transfer planning", text: "Discuss the pickup, destination, travel date and patient requirements." },
+      { title: "Route discussion", text: "Confirm whether a suitable rail route and travel arrangement are available." },
+      { title: "Medical support discussion", text: "Confirm the support required with the treating doctor and our team before booking." },
+    ],
+    steps: AMB_STEPS,
+    preparation: AMB_PREP,
+    faqs: [
+      { q: "How do I arrange a train ambulance?", a: "Call or WhatsApp with the pickup city, destination, travel date and patient's condition. Our team will discuss what can be arranged." },
+      { q: "Is train transport suitable for every patient?", a: "No. The treating doctor should assess travel suitability. Arrangements depend on the route, availability and medical support required." },
+      { q: "How much does a train ambulance cost?", a: "Request a quote based on the route and agreed support. Confirm all charges and arrangements before booking." },
+    ],
+    related: ["road-ambulance-patna", "air-ambulance-patna"],
+  },
+  {
+    slug: "air-ambulance-patna",
+    name: "Air Ambulance Service",
+    h1: "Air Ambulance Service in Patna",
+    category: "ambulance",
+    short: "Patient transfer by air, subject to medical assessment and flight availability.",
+    intro: "Contact Life Save Home Care to discuss an air ambulance transfer from Patna. Flight arrangements, required medical support and ground transfers must be confirmed for each patient's needs. Travel is subject to medical suitability and availability.",
+    metaTitle: "Air Ambulance Service in Patna | Life Save Home Care",
+    metaDescription: "Enquire about air ambulance transfers from Patna. Discuss patient needs, destination, flight availability and a quote with Life Save Home Care.",
+    image: "air",
+    icon: "Plane",
+    confirmed: true,
+    whoNeeds: ["Patients whose doctor advises an air transfer", "Families discussing transfer to a distant receiving hospital"],
+    provides: [
+      { title: "Transfer discussion", text: "Share the current hospital, receiving hospital and patient's condition." },
+      { title: "Flight arrangement check", text: "Confirm the proposed route, flight availability and required approvals before booking." },
+      { title: "Medical and ground support", text: "Discuss and confirm the medical support and ground transport needed for the complete journey." },
+    ],
+    steps: AMB_STEPS,
+    preparation: AMB_PREP,
+    faqs: [
+      { q: "How do I enquire about an air ambulance?", a: "Call or WhatsApp with the current hospital, destination and patient needs. Our team will discuss availability and arrangements." },
+      { q: "Is an air ambulance available immediately?", a: "Timing depends on flight availability, medical suitability, approvals and the route. Do not delay emergency hospital care while waiting for a transfer." },
+      { q: "How is the price confirmed?", a: "Request a quote for the route and agreed support, including any ground transfers. Confirm the arrangements and charges before booking." },
+    ],
+    related: ["road-ambulance-patna", "train-ambulance-patna"],
   },
 ];
 export const homeSteps = HOME_STEPS;
