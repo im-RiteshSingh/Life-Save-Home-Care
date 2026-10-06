@@ -1,0 +1,97 @@
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { ChevronDown, HeartPulse, Menu, Phone, X } from "lucide-react";
+import { byCategory } from "@/data/services";
+import { SITE } from "@/lib/site";
+import { BookButton, CallButton, WhatsAppButton } from "./Cta";
+
+const groups = [
+  { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
+  { label: "Ambulance", items: [{ to: "/ambulance-services-patna", label: "All Ambulance Services" }, ...byCategory("ambulance").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
+  { label: "Specialized Care", items: byCategory("specialized").map((s) => ({ to: `/${s.slug}`, label: s.name })) },
+];
+
+export function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2" aria-label="Life Save Home Care – home">
+      <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground">
+        <HeartPulse className="size-5" aria-hidden="true" />
+      </span>
+      <span className="leading-tight">
+        <span className="block text-base font-extrabold tracking-tight">Life Save</span>
+        <span className="block text-xs font-medium text-muted-foreground">Home Care · Patna</span>
+      </span>
+    </Link>
+  );
+}
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div className="bg-emergency text-emergency-foreground">
+        <div className="container-site flex min-h-9 items-center justify-center gap-2 text-center text-xs font-semibold sm:text-sm">
+          <span>24/7 Healthcare & Emergency Assistance</span>
+          <span aria-hidden="true">·</span>
+          <a href={SITE.phoneTel} className="underline underline-offset-2">Call {SITE.phoneDisplay}</a>
+        </div>
+      </div>
+      <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
+        <div className="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
+          <Logo />
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            <Link to="/" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>Home</Link>
+            <Link to="/about-us" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>About Us</Link>
+            {groups.map((g) => (
+              <div key={g.label} className="group relative">
+                <button type="button" className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" aria-haspopup="true">
+                  {g.label} <ChevronDown className="size-4" aria-hidden="true" />
+                </button>
+                <div className="invisible absolute left-0 top-full w-72 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="rounded-xl border bg-popover p-2 shadow-lift">
+                    {g.items.map((i) => (
+                      <li key={i.to}><a href={i.to} className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary">{i.label}</a></li>
+                    ))}
+                    {g.all && <li><Link to="/services" className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary">View all services →</Link></li>}
+                  </ul>
+                </div>
+              </div>
+            ))}
+            <Link to="/blog" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Blog</Link>
+            <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Contact</Link>
+          </nav>
+          <div className="hidden items-center gap-2 xl:flex">
+            <CallButton className="min-h-10 px-4" />
+            <BookButton className="min-h-10 px-4" />
+          </div>
+          <div className="flex items-center gap-2 lg:hidden">
+            <a href={SITE.phoneTel} className="grid size-11 place-items-center rounded-full bg-emergency text-emergency-foreground" aria-label="Call now">
+              <Phone className="size-5" aria-hidden="true" />
+            </a>
+            <button type="button" onClick={() => setOpen((o) => !o)} className="grid size-11 place-items-center rounded-full border" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
+        </div>
+        {open && (
+          <nav id="mobile-nav" aria-label="Mobile" className="max-h-[75vh] overflow-y-auto border-t bg-card lg:hidden">
+            <div className="container-site space-y-1 py-4" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+              {[["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/blog", "Blog"], ["/contact", "Contact"]].map(([to, l]) => (
+                <a key={to} href={to} className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary">{l}</a>
+              ))}
+              {groups.map((g) => (
+                <details key={g.label} className="rounded-lg">
+                  <summary className="cursor-pointer px-3 py-3 font-semibold">{g.label}</summary>
+                  <ul className="pb-2 pl-3">
+                    {g.items.map((i) => <li key={i.to}><a href={i.to} className="block px-3 py-2 text-sm text-muted-foreground">{i.label}</a></li>)}
+                  </ul>
+                </details>
+              ))}
+              <div className="flex flex-col gap-2 pt-3"><WhatsAppButton /><BookButton /></div>
+            </div>
+          </nav>
+        )}
+      </header>
+    </>
+  );
+}
