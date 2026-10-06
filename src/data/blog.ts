@@ -19,7 +19,7 @@ export const posts: Post[] = [
       { h: "Prepare the home", p: ["Keep a clean space near the bed, the latest prescription and discharge summary, and a list of medicines and allergies. Share the treating doctor's number so the nurse knows whom to contact."] },
       { h: "Know when hospital care is needed", p: ["Home nursing supports stable patients. Sudden breathing difficulty, chest pain, unconsciousness or heavy bleeding need hospital care immediately — call emergency services without delay."] },
     ],
-    related: ["home-nursing-care-patna", "elderly-care-at-home-patna", "bedridden-care-at-home"],
+    related: ["home-nursing-care-patna", "doctor-visit-at-home-patna", "physiotherapy-at-home-patna"],
   },
   {
     slug: "icu-setup-at-home-what-families-should-know",
@@ -31,7 +31,7 @@ export const posts: Post[] = [
       { h: "Equipment that may be needed", p: ["Depending on the condition, a setup may include a hospital bed, patient monitor, oxygen support and suction. Not every patient needs every item; the doctor's advice decides the setup."] },
       { h: "Have an escalation plan", p: ["Agree in advance which hospital the patient would go to if their condition changes, and keep an ambulance contact handy. A clear plan reduces panic in a stressful moment."] },
     ],
-    related: ["icu-setup-critical-care-at-home", "tracheostomy-care-at-home", "road-ambulance-patna"],
+    related: ["icu-setup-critical-care-at-home", "home-nursing-care-patna", "road-ambulance-patna"],
   },
   {
     slug: "road-vs-train-vs-air-ambulance",
@@ -44,6 +44,6 @@ export const posts: Post[] = [
       { h: "Air ambulance", p: ["When time is critical or a long land journey is unsuitable, an air ambulance is the fastest option. It needs more coordination and generally costs more."] },
       { h: "Let the doctor guide you", p: ["The treating doctor should confirm that the patient is fit for the chosen mode of travel. Share the doctor's advice with the transfer provider."] },
     ],
-    related: ["road-ambulance-patna", "train-ambulance", "air-ambulance"],
+    related: ["road-ambulance-patna", "icu-setup-critical-care-at-home"],
   },
 ];
