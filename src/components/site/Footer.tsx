@@ -73,7 +73,7 @@ export function MobileBar() {
         <a
           href={SITE.phoneTel}
           aria-label={`Call ${SITE.phoneDisplay}`}
-          className={`${floatBtn} bg-emergency`}
+          className={`${floatBtn} bg-emergency text-emergency-foreground`}
         >
           <FloatRing color="var(--color-emergency)" />
           <Phone className="size-6" aria-hidden="true" />
