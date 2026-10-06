@@ -6,7 +6,7 @@ import { BookingForm } from "@/components/site/BookingForm";
 
 export const Route = createFileRoute("/book")({
   validateSearch: z.object({ service: z.string().optional() }),
-  head: () => pageMeta("Book a Home Healthcare Service in Patna | Life Save", "Request home nursing, ICU setup, doctor visit, physiotherapy or an ambulance in Patna. Quick booking form with WhatsApp and call options.", "/book"),
+   head: () => pageMeta("Book a Home Healthcare Service in Patna | Life Save", "Request ICU setup, nursing, doctor consultation, physiotherapy, blood tests at home or an ALS ambulance in Patna.", "/book"),
   component: Book,
 });
 

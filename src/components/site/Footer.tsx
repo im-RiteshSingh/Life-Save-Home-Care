@@ -7,14 +7,13 @@ import { Logo } from "./Header";
 const cols = [
   { title: "Company", links: [["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/contact", "Contact"], ["/blog", "Blog"]] },
   { title: "Home Healthcare", links: byCategory("home").filter((s) => s.confirmed).map((s) => [`/${s.slug}`, s.name]) },
-  { title: "Specialized Care", links: byCategory("specialized").map((s) => [`/${s.slug}`, s.name]) },
   { title: "Ambulance", links: [["/ambulance-services-patna", "Ambulance Services"], ...byCategory("ambulance").map((s) => [`/${s.slug}`, s.name])] },
 ];
 
 export function Footer() {
   return (
     <footer className="bg-ink pb-24 text-ink-foreground lg:pb-0">
-      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-6">
+      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="inline-block rounded-xl bg-card p-2 text-card-foreground"><Logo /></div>
           <address className="mt-5 space-y-1 text-sm not-italic text-ink-foreground/80">

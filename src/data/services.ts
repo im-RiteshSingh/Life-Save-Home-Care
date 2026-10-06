@@ -1,4 +1,4 @@
-export type Category = "home" | "ambulance" | "specialized";
+export type Category = "home" | "ambulance";
 export type ImageKey = "nursing" | "icu" | "physio" | "ambulance";
 export type Faq = { q: string; a: string };
 
@@ -65,8 +65,8 @@ const HOME_NOT_INCLUDED = [
 export const services: Service[] = [
   {
     slug: "icu-setup-critical-care-at-home",
-    name: "ICU Setup & Critical Care at Home",
-    h1: "ICU Setup & Critical Care at Home in Patna",
+    name: "ICU Setup at Home",
+    h1: "ICU Setup at Home in Patna",
     category: "home",
     short: "Critical care support at home with monitoring equipment and trained staff.",
     intro:
@@ -99,7 +99,7 @@ export const services: Service[] = [
       { q: "Is home ICU the same as a hospital ICU?", a: "No. Home ICU care supports stable patients who need monitoring. Patients who need emergency procedures or intensive hospital treatment should remain in, or be moved to, a hospital." },
       { q: "How much does ICU setup at home cost?", a: "Cost depends on equipment, the number of nursing shifts and duration. Call or WhatsApp us for a quote based on your requirement." },
     ],
-    related: ["home-nursing-care-patna", "tracheostomy-care-at-home", "ambulance-services-patna", "doctor-visit-at-home-patna", "post-operative-care-at-home"],
+    related: ["home-nursing-care-patna", "doctor-visit-at-home-patna"],
   },
   {
     slug: "home-nursing-care-patna",
@@ -137,17 +137,17 @@ export const services: Service[] = [
       { q: "Which nursing shifts are available?", a: "We generally arrange 8-hour, 12-hour and 24-hour shifts. Availability depends on the requirement and location." },
       { q: "Can the nurse stay at our home?", a: "For 24-hour care, live-in arrangements can be discussed. Please share your requirement so we can confirm." },
     ],
-    related: ["elderly-care-at-home-patna", "bedridden-care-at-home", "post-operative-care-at-home", "icu-setup-critical-care-at-home", "physiotherapy-at-home-patna"],
+    related: ["icu-setup-critical-care-at-home", "physiotherapy-at-home-patna"],
   },
   {
     slug: "doctor-visit-at-home-patna",
-    name: "Doctor Visit at Home",
-    h1: "Doctor Visit at Home in Patna",
+    name: "Doctor Consultation at Home",
+    h1: "Doctor Consultation at Home in Patna",
     category: "home",
     short: "Doctor consultations at home for routine check-ups and follow-ups.",
     intro:
       "For patients who find it difficult to travel, we arrange doctor visits at home in Patna for routine assessments, post-discharge follow-ups and elderly health check-ups.",
-    metaTitle: "Doctor Visit at Home in Patna | Home Consultation – Life Save",
+    metaTitle: "Doctor Consultation at Home in Patna | Home Consultation – Life Save",
     metaDescription:
       "Arrange a doctor visit at home in Patna for elderly check-ups, post-discharge follow-ups and routine consultations. Call Life Save Home Care.",
     image: "nursing",
@@ -167,39 +167,7 @@ export const services: Service[] = [
       { q: "When should I go to a hospital instead?", a: "For chest pain, breathing difficulty, unconsciousness, severe bleeding or stroke signs, go to the nearest hospital or call emergency services immediately." },
       { q: "Can I book a specialist?", a: "Please tell us the specialty you need and we will let you know whether a home visit can be arranged." },
     ],
-    related: ["home-nursing-care-patna", "elderly-care-at-home-patna", "blood-test-at-home-patna", "physiotherapy-at-home-patna"],
-  },
-  {
-    slug: "elderly-care-at-home-patna",
-    name: "Elderly Care at Home",
-    h1: "Elderly Care at Home in Patna",
-    category: "home",
-    short: "Dignified daily support and health care for senior family members.",
-    intro:
-      "Our elderly care service supports senior citizens in Patna to live safely and comfortably at home, with help in daily activities, medicines, mobility and regular health monitoring.",
-    metaTitle: "Elderly Care at Home in Patna | Senior Care – Life Save Home Care",
-    metaDescription:
-      "Elderly care at home in Patna: daily living help, medication reminders, mobility support and nursing for senior citizens. Call Life Save Home Care.",
-    image: "nursing",
-    icon: "HandHeart",
-    confirmed: true,
-    whoNeeds: ["Seniors living alone or with working children", "Elderly people with limited mobility", "Seniors with memory concerns", "Older adults recovering from illness"],
-    provides: [
-      { title: "Daily living assistance", text: "Help with bathing, dressing, feeding and toileting." },
-      { title: "Medication reminders", text: "Making sure medicines are taken on time." },
-      { title: "Mobility & fall prevention", text: "Support while walking and simple home safety tips." },
-      { title: "Companionship", text: "Friendly company, conversation and routine." },
-      { title: "Health monitoring", text: "Regular checks of vitals and reporting changes to family." },
-      { title: "Coordination", text: "Help arranging doctor visits and physiotherapy when required." },
-    ],
-    options: ["Day care shift", "Night care shift", "24-hour care"],
-    notIncluded: HOME_NOT_INCLUDED,
-    faqs: [
-      { q: "What does elderly care at home include?", a: "It typically includes help with daily activities, medicines, mobility, hygiene and companionship. Nursing support can be added if needed." },
-      { q: "Can you care for a parent with dementia?", a: "Yes, we provide support for dementia patients at home. Please share their condition so we can suggest a suitable caregiver." },
-      { q: "Do you send updates to family living outside Patna?", a: "Yes, families can stay updated over phone or WhatsApp." },
-    ],
-    related: ["home-nursing-care-patna", "dementia-care-at-home", "physiotherapy-at-home-patna", "doctor-visit-at-home-patna", "bedridden-care-at-home"],
+    related: ["home-nursing-care-patna", "blood-test-at-home-patna", "physiotherapy-at-home-patna"],
   },
   {
     slug: "physiotherapy-at-home-patna",
@@ -231,134 +199,38 @@ export const services: Service[] = [
       { q: "How many sessions will be needed?", a: "It depends on the condition and progress. The physiotherapist will suggest a plan after assessment." },
       { q: "Can physiotherapy help after a stroke?", a: "Physiotherapy is commonly part of stroke rehabilitation. Progress varies for each patient and should follow the treating doctor's advice." },
     ],
-    related: ["paralysis-care-at-home", "elderly-care-at-home-patna", "post-operative-care-at-home", "home-nursing-care-patna"],
-  },
-  {
-    slug: "patient-care-at-home",
-    name: "Patient Care at Home",
-    h1: "Patient Care at Home in Patna",
-    category: "home",
-    short: "Trained caregivers for daily patient support and comfort at home.",
-    intro:
-      "Patient care at home covers non-clinical daily support — feeding, hygiene, positioning and companionship — so that families get dependable help while the patient recovers in Patna.",
-    metaTitle: "Patient Care at Home in Patna | Caregiver – Life Save Home Care",
-    metaDescription:
-      "Patient care at home in Patna with trained caregivers for feeding, hygiene, positioning and daily support. Call or WhatsApp Life Save Home Care.",
-    image: "nursing",
-    icon: "Bed",
-    confirmed: true,
-    whoNeeds: ["Bedridden or partly mobile patients", "Patients recovering at home after discharge", "Families who need daily help with care"],
-    provides: [
-      { title: "Personal hygiene", text: "Sponge bath, oral care, changing and grooming." },
-      { title: "Feeding support", text: "Help with meals as per diet advice." },
-      { title: "Positioning", text: "Regular turning to help prevent bed sores." },
-      { title: "Mobility help", text: "Support for sitting, standing and short walks." },
-    ],
-    options: ["12-hour care", "24-hour care"],
-    notIncluded: HOME_NOT_INCLUDED,
-    faqs: [
-      { q: "What is the difference between a nurse and a patient caregiver?", a: "A nurse handles clinical tasks like injections and dressings. A caregiver helps with daily living. We can suggest which is suitable." },
-      { q: "Can I change the shift later?", a: "Yes, please tell us and we will try to adjust as per availability." },
-    ],
-    related: ["attendant-care-at-home", "bedridden-care-at-home", "home-nursing-care-patna", "elderly-care-at-home-patna"],
-  },
-  {
-    slug: "attendant-care-at-home",
-    name: "GDA / Attendant Care at Home",
-    h1: "GDA & Attendant Care at Home in Patna",
-    category: "home",
-    short: "General duty attendants for daily patient assistance.",
-    intro:
-      "A general duty attendant (GDA) helps with routine care such as hygiene, feeding and mobility. Please contact us to confirm current availability for your area in Patna.",
-    metaTitle: "Attendant Care at Home in Patna | GDA – Life Save Home Care",
-    metaDescription:
-      "Enquire about GDA and attendant care at home in Patna for daily patient assistance. Contact Life Save Home Care to check availability.",
-    image: "nursing",
-    icon: "Users",
-    confirmed: false,
-    whoNeeds: ["Patients needing help with daily activities", "Families needing a trained helper at home"],
-    provides: [
-      { title: "Daily assistance", text: "Help with hygiene, feeding and toileting." },
-      { title: "Mobility support", text: "Help with moving, sitting and walking." },
-    ],
-    faqs: [{ q: "Is attendant care available now?", a: "Please call or WhatsApp us to confirm availability for your location and dates." }],
-    related: ["patient-care-at-home", "elderly-care-at-home-patna", "home-nursing-care-patna"],
+    related: ["home-nursing-care-patna"],
   },
   {
     slug: "blood-test-at-home-patna",
     name: "Blood Test at Home",
     h1: "Blood Test & Sample Collection at Home in Patna",
     category: "home",
-    short: "Diagnostic sample collection at home — enquire for availability.",
+    short: "Blood sample collection at home for prescribed diagnostic tests.",
     intro:
-      "We are preparing to offer diagnostic sample collection at home for patients in Patna. Please contact us to check whether it can be arranged for your requirement.",
+      "We arrange blood sample collection at home in Patna for patients who find it difficult to travel. Contact us with the prescribed tests to confirm arrangements.",
     metaTitle: "Blood Test at Home in Patna | Sample Collection – Life Save",
     metaDescription:
-      "Enquire about blood test and diagnostic sample collection at home in Patna. Contact Life Save Home Care to check availability.",
+      "Book blood test and diagnostic sample collection at home in Patna. Contact Life Save Home Care to check availability.",
     image: "nursing",
     icon: "TestTube",
-    confirmed: false,
+    confirmed: true,
     whoNeeds: ["Elderly and bedridden patients", "Patients needing regular monitoring tests"],
     provides: [{ title: "Sample collection", text: "Collection at home, subject to availability." }],
     faqs: [{ q: "Is blood test at home available?", a: "Please contact us to confirm whether sample collection can be arranged for you." }],
     related: ["doctor-visit-at-home-patna", "home-nursing-care-patna"],
   },
   {
-    slug: "post-hospitalization-care",
-    name: "Post-Hospitalization Care",
-    h1: "Post-Hospitalization Care at Home in Patna",
-    category: "home",
-    short: "Support for a safe transition from hospital to home.",
-    intro:
-      "Coming home after a hospital stay can be stressful. We help families in Patna plan the move home with nursing, equipment and ambulance support, as advised by the treating doctor.",
-    metaTitle: "Post-Hospitalization Care at Home in Patna | Life Save Home Care",
-    metaDescription:
-      "Post-hospitalization care at home in Patna: nursing, discharge-to-home transport and recovery support. Call Life Save Home Care.",
-    image: "icu",
-    icon: "Home",
-    confirmed: true,
-    whoNeeds: ["Patients discharged after surgery or illness", "Families unsure how to manage care at home"],
-    provides: [
-      { title: "Discharge transport", text: "Ambulance from hospital to home when required." },
-      { title: "Nursing at home", text: "Nursing shifts as advised in the discharge summary." },
-      { title: "Follow-up support", text: "Doctor visit and physiotherapy coordination." },
-    ],
-    notIncluded: HOME_NOT_INCLUDED,
-    faqs: [{ q: "Can you arrange everything on the day of discharge?", a: "Please contact us as early as possible so we can plan transport and care, subject to availability." }],
-    related: ["home-nursing-care-patna", "road-ambulance-patna", "post-operative-care-at-home", "physiotherapy-at-home-patna"],
-  },
-  {
-    slug: "medical-equipment-rental",
-    name: "Medical Equipment Rental",
-    h1: "Medical Equipment for Home Care in Patna",
-    category: "home",
-    short: "Hospital bed, oxygen and other equipment — coming soon.",
-    intro:
-      "Medical equipment rental is a planned service. For now, equipment needed as part of our ICU or nursing care can be discussed when you book.",
-    metaTitle: "Medical Equipment Rental in Patna (Coming Soon) | Life Save",
-    metaDescription:
-      "Medical equipment rental for home care in Patna is coming soon. Contact Life Save Home Care to discuss equipment needed with care services.",
-    image: "icu",
-    icon: "Package",
-    confirmed: false,
-    whoNeeds: ["Families setting up care at home"],
-    provides: [{ title: "Coming soon", text: "Contact us to discuss equipment with ICU or nursing services." }],
-    faqs: [{ q: "Can I rent equipment now?", a: "Equipment linked to our care services can be discussed. Standalone rental is coming soon." }],
-    related: ["icu-setup-critical-care-at-home", "home-nursing-care-patna"],
-  },
-
-  // Ambulance
-  {
     slug: "road-ambulance-patna",
-    name: "Road Ambulance",
-    h1: "Road Ambulance Service in Patna",
+    name: "ALS Ambulance Service",
+    h1: "ALS Ambulance Service in Patna",
     category: "ambulance",
-    short: "Ambulance for emergencies, hospital transfers and discharge-to-home trips.",
+    short: "Advanced Life Support ambulance for emergencies and hospital transfers.",
     intro:
-      "We arrange road ambulances in Patna for patient transport — hospital-to-hospital transfers, discharge to home, and emergency movement to a hospital.",
-    metaTitle: "Road Ambulance in Patna | 24/7 Ambulance Service – Life Save",
+      "We arrange ALS (Advanced Life Support) ambulance services in Patna for patient transport — hospital-to-hospital transfers, discharge to home, and emergency movement to a hospital.",
+    metaTitle: "ALS Ambulance in Patna | 24/7 Ambulance Service – Life Save",
     metaDescription:
-      "Book a road ambulance in Patna for emergencies, hospital transfers and discharge-to-home transport. Call +91 9771779715.",
+      "Book an ALS ambulance in Patna for emergencies, hospital transfers and discharge-to-home transport. Call +91 9771779715.",
     image: "ambulance",
     icon: "Ambulance",
     confirmed: true,
@@ -376,106 +248,9 @@ export const services: Service[] = [
       { q: "Do you provide outstation road ambulance?", a: "Outstation transfers can be enquired about. Please share the destination so we can confirm." },
       { q: "What should I do in a life-threatening emergency?", a: "Call us and also call the national emergency number 112 if needed. Do not delay hospital care." },
     ],
-    related: ["train-ambulance", "air-ambulance", "icu-setup-critical-care-at-home", "home-nursing-care-patna"],
+    related: ["icu-setup-critical-care-at-home", "home-nursing-care-patna"],
   },
-  {
-    slug: "train-ambulance",
-    name: "Train Ambulance",
-    h1: "Train Ambulance Service from Patna",
-    category: "ambulance",
-    short: "Long-distance patient transfer by train with medical support.",
-    intro:
-      "For long-distance transfers where air travel is not needed or not possible, we help families arrange train ambulance support from Patna — including ground ambulance to and from stations.",
-    metaTitle: "Train Ambulance from Patna | Patient Transfer by Train – Life Save",
-    metaDescription:
-      "Arrange a train ambulance from Patna with medical escort and ground ambulance coordination. Call Life Save Home Care for details.",
-    image: "ambulance",
-    icon: "TrainFront",
-    confirmed: true,
-    whoNeeds: ["Patients travelling to another city for treatment", "Stable patients who need a stretcher and medical escort", "Families wanting a lower-cost alternative to air transfer"],
-    provides: [
-      { title: "Journey planning", text: "Guidance on tickets, documents and timing." },
-      { title: "Medical escort", text: "Escort and oxygen support as advised for the journey." },
-      { title: "Station transfers", text: "Ground ambulance at the starting and ending stations." },
-    ],
-    steps: AMB_STEPS,
-    preparation: [...AMB_PREP, "Ask the treating doctor for a fitness-to-travel note."],
-    faqs: [
-      { q: "Do you arrange train ambulance services?", a: "Yes, we help arrange train ambulance transfers from Patna, subject to train and staff availability." },
-      { q: "Is train ambulance suitable for every patient?", a: "No. The treating doctor should confirm that the patient is stable enough for a long journey." },
-    ],
-    related: ["road-ambulance-patna", "air-ambulance", "icu-setup-critical-care-at-home"],
-  },
-  {
-    slug: "air-ambulance",
-    name: "Air Ambulance",
-    h1: "Air Ambulance Service from Patna",
-    category: "ambulance",
-    short: "Fastest long-distance transfer with medical support, coordinated end-to-end.",
-    intro:
-      "When time and distance matter, we help families coordinate air ambulance transfers from Patna to other cities — including ground ambulance to and from the airport.",
-    metaTitle: "Air Ambulance from Patna | Medical Air Transfer – Life Save",
-    metaDescription:
-      "Coordinate an air ambulance from Patna with bed-to-bed ground transfers. Call Life Save Home Care on +91 9771779715.",
-    image: "ambulance",
-    icon: "Plane",
-    confirmed: true,
-    whoNeeds: ["Critical patients needing treatment in another city", "Transfers where long road or train travel is unsuitable"],
-    provides: [
-      { title: "Coordination", text: "Help arranging the flight, medical team and paperwork." },
-      { title: "Ground transfers", text: "Ambulance between hospital and airport at both ends." },
-    ],
-    steps: AMB_STEPS,
-    preparation: [...AMB_PREP, "Keep ID proofs for the patient and travelling attendant."],
-    faqs: [
-      { q: "Do you arrange air ambulance services?", a: "Yes, we help coordinate air ambulance transfers. Availability and cost depend on the route and patient condition." },
-      { q: "How much does an air ambulance cost?", a: "Cost varies with distance, aircraft and medical needs. Contact us for a quote." },
-    ],
-    related: ["road-ambulance-patna", "train-ambulance", "icu-setup-critical-care-at-home"],
-  },
-
-  // Specialized
-  ...(
-    [
-      ["tracheostomy-care-at-home", "Tracheostomy Care at Home", "Wind", "Routine tracheostomy tube care, cleaning and suction support at home.", ["Tube and stoma cleaning", "Suction support", "Dressing change", "Family guidance on safe care"], ["icu-setup-critical-care-at-home", "home-nursing-care-patna", "ambulance-services-patna"]],
-      ["wound-dressing-at-home", "Wound Dressing at Home", "Bandage", "Clean, regular wound dressing at home after surgery or injury.", ["Post-surgical wound dressing", "Bed sore dressing", "Diabetic wound care as advised", "Watching for signs of infection"], ["home-nursing-care-patna", "post-operative-care-at-home", "bedridden-care-at-home"]],
-      ["ryles-tube-feeding-at-home", "Ryles Tube Feeding at Home", "Droplet", "Safe Ryles (nasogastric) tube feeding support at home.", ["Feeding as per diet advice", "Tube care and hygiene", "Monitoring for discomfort", "Family guidance"], ["home-nursing-care-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
-      ["foley-catheterization-at-home", "Foley Catheterization at Home", "Syringe", "Catheter insertion, change and care by nursing staff at home.", ["Catheter change as advised", "Catheter hygiene", "Urine bag management", "Watching for infection signs"], ["home-nursing-care-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
-      ["vaccination-at-home", "Vaccination at Home", "ShieldPlus", "Vaccine administration at home as prescribed by a doctor.", ["Vaccine given as prescribed", "Observation after the dose", "Record keeping"], ["doctor-visit-at-home-patna", "home-nursing-care-patna"]],
-      ["bedridden-care-at-home", "Bedridden Care at Home", "Bed", "Complete daily care for bedridden patients at home.", ["Positioning to prevent bed sores", "Hygiene and changing", "Feeding support", "Vital monitoring"], ["home-nursing-care-patna", "patient-care-at-home", "wound-dressing-at-home", "physiotherapy-at-home-patna"]],
-      ["post-operative-care-at-home", "Post Operative Care at Home", "ClipboardCheck", "Recovery support at home after surgery.", ["Wound care and dressing", "Medicines as prescribed", "Mobility help", "Physiotherapy coordination"], ["home-nursing-care-patna", "physiotherapy-at-home-patna", "wound-dressing-at-home", "icu-setup-critical-care-at-home"]],
-      ["cancer-care-at-home", "Cancer Care at Home", "Ribbon", "Comfort-focused nursing support at home for cancer patients.", ["Nursing support as per oncologist's plan", "Comfort and hygiene care", "Nutrition support", "Family support"], ["home-nursing-care-patna", "doctor-visit-at-home-patna", "patient-care-at-home"]],
-      ["paralysis-care-at-home", "Paralysis Care at Home", "Accessibility", "Daily care and rehabilitation support for paralysis patients.", ["Positioning and hygiene", "Physiotherapy coordination", "Mobility support", "Bed sore prevention"], ["physiotherapy-at-home-patna", "bedridden-care-at-home", "home-nursing-care-patna"]],
-      ["dementia-care-at-home", "Dementia Care at Home", "Brain", "Patient, calm daily support for people living with dementia.", ["Daily routine support", "Safety supervision", "Medication reminders", "Companionship"], ["elderly-care-at-home-patna", "patient-care-at-home", "home-nursing-care-patna"]],
-    ] as [string, string, string, string, string[], string[]][]
-  ).map(([slug, name, icon, short, provides, related]): Service => ({
-    slug,
-    name,
-    h1: `${name} in Patna`,
-    category: "specialized",
-    short,
-    intro: `${short} Life Save Home Care provides this service for patients in Patna as part of our home nursing support, following the treating doctor's advice.`,
-    metaTitle: `${name} in Patna | Life Save Home Care`,
-    metaDescription: `${short} Book ${name.toLowerCase()} in Patna — call or WhatsApp Life Save Home Care on +91 9771779715.`,
-    image: slug === "paralysis-care-at-home" ? "physio" : "nursing",
-    icon,
-    confirmed: true,
-    whoNeeds: [
-      "Patients advised this care by their treating doctor",
-      "Families who prefer care at home instead of repeated hospital visits",
-      "Elderly or bedridden patients in Patna",
-    ],
-    provides: provides.map((p) => ({ title: p, text: "Provided by trained staff as per the care plan." })),
-    notIncluded: HOME_NOT_INCLUDED,
-    faqs: [
-      { q: `Do you provide ${name.toLowerCase()} in Patna?`, a: `Yes. Contact us with the patient's details and the doctor's advice, and we will coordinate ${name.toLowerCase()} at home.` },
-      { q: "How much does it cost?", a: "Charges depend on frequency and the patient's needs. Call or WhatsApp us for a quote." },
-      { q: "Is this a replacement for hospital care?", a: "No. Home care supports patients who are stable. In an emergency, go to the nearest hospital." },
-    ],
-    related,
-  })),
 ];
-
 export const homeSteps = HOME_STEPS;
 export const homePrep = HOME_PREP;
 

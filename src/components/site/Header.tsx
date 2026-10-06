@@ -8,7 +8,6 @@ import { BookButton, CallButton, WhatsAppButton } from "./Cta";
 const groups = [
   { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
   { label: "Ambulance", items: [{ to: "/ambulance-services-patna", label: "All Ambulance Services" }, ...byCategory("ambulance").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
-  { label: "Specialized Care", items: byCategory("specialized").map((s) => ({ to: `/${s.slug}`, label: s.name })) },
 ];
 
 export function Logo() {
@@ -29,6 +28,11 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <>
+      <nav aria-label="Floating contact" className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-center gap-3 border-b bg-card/95 shadow-card backdrop-blur">
+        <CallButton className="min-h-10 px-4" />
+        <WhatsAppButton className="min-h-10 px-4" />
+      </nav>
+      <div className="h-14" aria-hidden="true" />
       <div className="bg-emergency text-emergency-foreground">
         <div className="container-site flex min-h-9 items-center justify-center gap-2 text-center text-xs font-semibold sm:text-sm">
           <span>24/7 Healthcare & Emergency Assistance</span>
@@ -36,7 +40,7 @@ export function Header() {
           <a href={SITE.phoneTel} className="underline underline-offset-2">Call {SITE.phoneDisplay}</a>
         </div>
       </div>
-      <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
+      <header className="sticky top-14 z-40 border-b bg-card/95 backdrop-blur">
         <div className="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
