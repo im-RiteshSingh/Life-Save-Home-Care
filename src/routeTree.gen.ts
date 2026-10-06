@@ -32,6 +32,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RoadAmbulancePatnaRouteImport } from './routes/road-ambulance-patna'
 import { Route as RylesTubeFeedingAtHomeRouteImport } from './routes/ryles-tube-feeding-at-home'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SpecializedCareRouteImport } from './routes/specialized-care'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TracheostomyCareAtHomeRouteImport } from './routes/tracheostomy-care-at-home'
 import { Route as TrainAmbulancePatnaRouteImport } from './routes/train-ambulance-patna'
@@ -158,6 +159,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpecializedCareRoute = SpecializedCareRouteImport.update({
+  id: '/specialized-care',
+  path: '/specialized-care',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -218,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
   '/services': typeof ServicesRoute
+  '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
   '/tracheostomy-care-at-home': typeof TracheostomyCareAtHomeRoute
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
@@ -250,6 +257,7 @@ export interface FileRoutesByTo {
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
   '/services': typeof ServicesRoute
+  '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
   '/tracheostomy-care-at-home': typeof TracheostomyCareAtHomeRoute
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
@@ -283,6 +291,7 @@ export interface FileRoutesById {
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
   '/services': typeof ServicesRoute
+  '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
   '/tracheostomy-care-at-home': typeof TracheostomyCareAtHomeRoute
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
@@ -317,6 +326,7 @@ export interface FileRouteTypes {
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
     | '/services'
+    | '/specialized-care'
     | '/terms'
     | '/tracheostomy-care-at-home'
     | '/train-ambulance-patna'
@@ -349,6 +359,7 @@ export interface FileRouteTypes {
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
     | '/services'
+    | '/specialized-care'
     | '/terms'
     | '/tracheostomy-care-at-home'
     | '/train-ambulance-patna'
@@ -381,6 +392,7 @@ export interface FileRouteTypes {
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
     | '/services'
+    | '/specialized-care'
     | '/terms'
     | '/tracheostomy-care-at-home'
     | '/train-ambulance-patna'
@@ -414,6 +426,7 @@ export interface RootRouteChildren {
   RoadAmbulancePatnaRoute: typeof RoadAmbulancePatnaRoute
   RylesTubeFeedingAtHomeRoute: typeof RylesTubeFeedingAtHomeRoute
   ServicesRoute: typeof ServicesRoute
+  SpecializedCareRoute: typeof SpecializedCareRoute
   TermsRoute: typeof TermsRoute
   TracheostomyCareAtHomeRoute: typeof TracheostomyCareAtHomeRoute
   TrainAmbulancePatnaRoute: typeof TrainAmbulancePatnaRoute
@@ -586,6 +599,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/specialized-care': {
+      id: '/specialized-care'
+      path: '/specialized-care'
+      fullPath: '/specialized-care'
+      preLoaderRoute: typeof SpecializedCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -662,6 +682,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadAmbulancePatnaRoute: RoadAmbulancePatnaRoute,
   RylesTubeFeedingAtHomeRoute: RylesTubeFeedingAtHomeRoute,
   ServicesRoute: ServicesRoute,
+  SpecializedCareRoute: SpecializedCareRoute,
   TermsRoute: TermsRoute,
   TracheostomyCareAtHomeRoute: TracheostomyCareAtHomeRoute,
   TrainAmbulancePatnaRoute: TrainAmbulancePatnaRoute,
