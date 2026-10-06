@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Clock, HeartHandshake, Home, MapPin, Phone, ShieldCheck, Stethoscope, Users } from "lucide-react";
 import hero from "@/assets/hero-home-nursing.jpg";
 import ambulanceImg from "@/assets/ambulance.jpg";
-import { byCategory, homeSteps } from "@/data/services";
+import { byCategory, homeSteps, services } from "@/data/services";
 import { SITE, SERVICE_AREAS, WA_AMBULANCE } from "@/lib/site";
 import { pageMeta } from "@/components/site/Breadcrumbs";
 import { BookButton, CallButton, CtaBand, WhatsAppButton } from "@/components/site/Cta";
@@ -10,7 +10,7 @@ import { ServiceCard } from "@/components/site/ServiceCard";
 import { FaqList, faqLd } from "@/components/site/FaqList";
 
 const faqs = [
-  { q: "What home healthcare services do you provide in Patna?", a: "We provide ICU setup and critical care at home, home nursing, doctor visits, elderly care, physiotherapy, patient care and specialized care such as tracheostomy care and wound dressing, along with road, train and air ambulance support." },
+  { q: "What home healthcare services do you provide in Patna?", a: "We provide ICU setup at home, nursing care at home, doctor consultation at home, physiotherapy at home, blood tests at home and ALS ambulance service." },
   { q: "How can I book a service?", a: "Call or WhatsApp +91 9771779715, or fill in the booking form. Our team will discuss the requirement and confirm availability." },
   { q: "Are services available 24/7?", a: "Our team can be reached 24/7 for healthcare and emergency assistance. Specific services are arranged subject to availability." },
   { q: "How much do your services cost?", a: "Charges depend on the service, the patient's condition and duration. Contact us for a clear quote based on your requirement." },
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageMeta(
       "Home Healthcare Services in Patna | Life Save Home Care",
-      "Life Save Home Care provides home healthcare services in Patna including nursing care, ICU setup, doctor visits, elderly care, physiotherapy and ambulance services.",
+      "Life Save Home Care provides home healthcare services in Patna including ICU setup, nursing, doctor consultation, physiotherapy, blood tests at home and ALS ambulance service.",
       "/",
     ),
     scripts: [faqLd(faqs)],
@@ -40,9 +40,8 @@ const trust = [
 ];
 
 function Index() {
-  const home = byCategory("home").filter((s) => s.confirmed);
+  const home = services;
   const amb = byCategory("ambulance");
-  const spec = byCategory("specialized");
 
   return (
     <>
@@ -79,7 +78,7 @@ function Index() {
               <span>
                 <span className="block text-xs font-bold uppercase tracking-wider text-emergency">Emergency</span>
                 <span className="block font-bold">Need an ambulance?</span>
-                <span className="block text-sm text-muted-foreground">Road · Train · Air</span>
+                <span className="block text-sm text-muted-foreground">ALS Ambulance Service</span>
               </span>
               <span className="rounded-full bg-emergency px-4 py-2 text-sm font-semibold text-emergency-foreground">Get help</span>
             </a>
@@ -89,9 +88,9 @@ function Index() {
 
       <section className="py-16 lg:py-20">
         <div className="container-site">
-          <p className="eyebrow">Category A</p>
+          <p className="eyebrow">Our Services</p>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-3xl font-bold md:text-4xl">Home Healthcare Services</h2>
+            <h2 className="text-3xl font-bold md:text-4xl">Healthcare & Ambulance Services</h2>
             <Link to="/services" className="font-semibold text-primary hover:underline">View all services →</Link>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -104,9 +103,9 @@ function Index() {
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:items-center">
           <img src={ambulanceImg} alt="Ambulance with paramedic ready for patient transfer in Patna" width={1408} height={1008} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover" />
           <div>
-            <p className="eyebrow">Category B</p>
-            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Ambulance & Patient Transport</h2>
-            <p className="mt-4 text-ink-foreground/80">From hospital transfers within Patna to long-distance moves by train or air, we help families arrange safe patient transport.</p>
+            <p className="eyebrow">Emergency Transport</p>
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl">ALS Ambulance Service</h2>
+            <p className="mt-4 text-ink-foreground/80">We help families arrange ALS ambulance transport for emergencies and hospital transfers in Patna. Contact our team to discuss the patient’s needs.</p>
             <ul className="mt-6 space-y-3">
               {amb.map((s) => (
                 <li key={s.slug}>
@@ -122,16 +121,6 @@ function Index() {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container-site">
-          <h2 className="text-2xl font-bold md:text-3xl">Specialized care at home</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {spec.map((s) => (
-              <li key={s.slug}><a href={`/${s.slug}`} className="flex min-h-14 items-center gap-2 rounded-xl border bg-card px-4 font-medium hover:border-primary hover:text-primary"><Check className="size-4 shrink-0 text-teal" aria-hidden="true" />{s.name}</a></li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section className="bg-secondary/60 py-16 lg:py-20">
         <div className="container-site">

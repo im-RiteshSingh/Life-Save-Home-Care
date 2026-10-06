@@ -100,12 +100,7 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
       <F errors={errors} name="service" l="Required service *" full>
         <select {...aria("service")} value={service} onChange={(e) => setService(e.target.value)} className={field}>
           <option value="">Select a service</option>
-          <optgroup label="Home healthcare">{services.filter((s) => s.category === "home").map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</optgroup>
-          <optgroup label="Ambulance">
-            <option value="ambulance-services-patna">Ambulance (not sure which type)</option>
-            {services.filter((s) => s.category === "ambulance").map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
-          </optgroup>
-          <optgroup label="Specialized care">{services.filter((s) => s.category === "specialized").map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</optgroup>
+          {services.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
         </select>
       </F>
       <F errors={errors} name="name" l="Your name *"><input {...aria("name")} autoComplete="name" className={field} /></F>
@@ -120,7 +115,7 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
           <F errors={errors} name="destination" l="Destination"><input {...aria("destination")} className={field} /></F>
           <F errors={errors} name="ambulanceType" l="Ambulance type">
             <select {...aria("ambulanceType")} className={field}>
-              <option value="">Not sure</option><option>Road ambulance</option><option>Oxygen-supported</option><option>Train ambulance</option><option>Air ambulance</option>
+              <option value="">Select type</option><option>ALS Ambulance</option>
             </select>
           </F>
           <F errors={errors} name="currentHospital" l="Current hospital (if any)"><input {...aria("currentHospital")} className={field} /></F>
