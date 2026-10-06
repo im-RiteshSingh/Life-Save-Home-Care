@@ -1,3 +1,4 @@
-- [x] Limit all service lists, pages and booking choices to the six requested services.
-- [x] Remove Specialized Care and update related links and copy.
-- [x] Add floating call and WhatsApp buttons at the top and verify the pages.
+- [ ] Move floating call and WhatsApp buttons from the top to the bottom.
+- [ ] Add road, train and air ambulance services and consistent booking choices.
+- [ ] Add a separate passenger gallery page and navigation; await consented photos from the owner.
+- [ ] Verify contact controls, ambulance pages and gallery.
