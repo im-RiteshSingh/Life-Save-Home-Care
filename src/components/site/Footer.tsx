@@ -1,18 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { byCategory } from "@/data/services";
 import { DISCLAIMER, SITE, waLink } from "@/lib/site";
 import { Logo } from "./Header";
 
 const cols = [
-  { title: "Company", links: [["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/contact", "Contact"], ["/blog", "Blog"]] },
+  { title: "Company", links: [["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/gallery", "Gallery"], ["/contact", "Contact"], ["/blog", "Blog"]] },
   { title: "Home Healthcare", links: byCategory("home").filter((s) => s.confirmed).map((s) => [`/${s.slug}`, s.name]) },
   { title: "Ambulance", links: [["/ambulance-services-patna", "Ambulance Services"], ...byCategory("ambulance").map((s) => [`/${s.slug}`, s.name])] },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-ink pb-24 text-ink-foreground lg:pb-0">
+    <footer className="bg-ink pb-24 text-ink-foreground">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="inline-block rounded-xl bg-card p-2 text-card-foreground"><Logo /></div>
@@ -52,16 +52,13 @@ export function Footer() {
 
 export function MobileBar() {
   return (
-    <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <a href={SITE.phoneTel} className="flex min-h-16 flex-col items-center justify-center gap-1 bg-emergency text-xs font-bold text-emergency-foreground">
+    <nav aria-label="Floating contact" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t bg-card pb-[env(safe-area-inset-bottom)] shadow-lift lg:inset-x-auto lg:right-6 lg:bottom-5 lg:gap-3 lg:rounded-full lg:border lg:p-2">
+      <a href={SITE.phoneTel} className="flex min-h-16 flex-col items-center justify-center gap-1 bg-emergency text-xs font-bold text-emergency-foreground lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-5" aria-label={`Call ${SITE.phoneDisplay}`}>
         <Phone className="size-5" aria-hidden="true" /> CALL NOW
       </a>
-      <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-16 flex-col items-center justify-center gap-1 bg-whatsapp text-xs font-bold text-whatsapp-foreground">
+      <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-16 flex-col items-center justify-center gap-1 bg-whatsapp text-xs font-bold text-whatsapp-foreground lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-5">
         <MessageCircle className="size-5" aria-hidden="true" /> WHATSAPP
       </a>
-      <Link to="/book" className="flex min-h-16 flex-col items-center justify-center gap-1 bg-primary text-xs font-bold text-primary-foreground">
-        <CalendarCheck className="size-5" aria-hidden="true" /> BOOK SERVICE
-      </Link>
     </nav>
   );
 }
