@@ -3,3 +3,4 @@
 - [x] Add a separate passenger gallery page and navigation.
 - [ ] Populate the gallery — waiting for owner-supplied passenger photos with permission to publish.
 - [x] Verify contact controls, ambulance pages, gallery and WhatsApp booking handoff.
+- [x] Restore the previous specialization services, pages and navigation, and verify booking access.

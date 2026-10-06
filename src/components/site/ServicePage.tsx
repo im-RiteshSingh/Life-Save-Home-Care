@@ -8,7 +8,7 @@ import { images, nameFor } from "./links";
 
 function crumbs(s: Service) {
   const parent =
-    s.category === "ambulance" ? { label: "Ambulance", to: "/ambulance-services-patna" } : { label: "Services", to: "/services" };
+    s.category === "ambulance" ? { label: "Ambulance", to: "/ambulance-services-patna" } : s.category === "specialized" ? { label: "Specialized Care", to: "/specialized-care" } : { label: "Services", to: "/services" };
   return [parent, { label: s.name }];
 }
 

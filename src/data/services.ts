@@ -1,4 +1,4 @@
-export type Category = "home" | "ambulance";
+export type Category = "home" | "ambulance" | "specialized";
 export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air";
 export type Faq = { q: string; a: string };
 
@@ -304,6 +304,47 @@ export const services: Service[] = [
     ],
     related: ["road-ambulance-patna", "train-ambulance-patna"],
   },
+
+  // Specialized
+  ...(
+    [
+      ["tracheostomy-care-at-home", "Tracheostomy Care at Home", "Wind", "Routine tracheostomy tube care, cleaning and suction support at home.", ["Tube and stoma cleaning", "Suction support", "Dressing change", "Family guidance on safe care"], ["icu-setup-critical-care-at-home", "home-nursing-care-patna", "ambulance-services-patna"]],
+      ["wound-dressing-at-home", "Wound Dressing at Home", "Bandage", "Clean, regular wound dressing at home after surgery or injury.", ["Post-surgical wound dressing", "Bed sore dressing", "Diabetic wound care as advised", "Watching for signs of infection"], ["home-nursing-care-patna", "post-operative-care-at-home", "bedridden-care-at-home"]],
+      ["ryles-tube-feeding-at-home", "Ryles Tube Feeding at Home", "Droplet", "Safe Ryles (nasogastric) tube feeding support at home.", ["Feeding as per diet advice", "Tube care and hygiene", "Monitoring for discomfort", "Family guidance"], ["home-nursing-care-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
+      ["foley-catheterization-at-home", "Foley Catheterization at Home", "Syringe", "Catheter insertion, change and care by nursing staff at home.", ["Catheter change as advised", "Catheter hygiene", "Urine bag management", "Watching for infection signs"], ["home-nursing-care-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
+      ["vaccination-at-home", "Vaccination at Home", "ShieldPlus", "Vaccine administration at home as prescribed by a doctor.", ["Vaccine given as prescribed", "Observation after the dose", "Record keeping"], ["doctor-visit-at-home-patna", "home-nursing-care-patna"]],
+      ["bedridden-care-at-home", "Bedridden Care at Home", "Bed", "Complete daily care for bedridden patients at home.", ["Positioning to prevent bed sores", "Hygiene and changing", "Feeding support", "Vital monitoring"], ["home-nursing-care-patna", "patient-care-at-home", "wound-dressing-at-home", "physiotherapy-at-home-patna"]],
+      ["post-operative-care-at-home", "Post Operative Care at Home", "ClipboardCheck", "Recovery support at home after surgery.", ["Wound care and dressing", "Medicines as prescribed", "Mobility help", "Physiotherapy coordination"], ["home-nursing-care-patna", "physiotherapy-at-home-patna", "wound-dressing-at-home", "icu-setup-critical-care-at-home"]],
+      ["cancer-care-at-home", "Cancer Care at Home", "Ribbon", "Comfort-focused nursing support at home for cancer patients.", ["Nursing support as per oncologist's plan", "Comfort and hygiene care", "Nutrition support", "Family support"], ["home-nursing-care-patna", "doctor-visit-at-home-patna", "patient-care-at-home"]],
+      ["paralysis-care-at-home", "Paralysis Care at Home", "Accessibility", "Daily care and rehabilitation support for paralysis patients.", ["Positioning and hygiene", "Physiotherapy coordination", "Mobility support", "Bed sore prevention"], ["physiotherapy-at-home-patna", "bedridden-care-at-home", "home-nursing-care-patna"]],
+      ["dementia-care-at-home", "Dementia Care at Home", "Brain", "Patient, calm daily support for people living with dementia.", ["Daily routine support", "Safety supervision", "Medication reminders", "Companionship"], ["elderly-care-at-home-patna", "patient-care-at-home", "home-nursing-care-patna"]],
+    ] as [string, string, string, string, string[], string[]][]
+  ).map(([slug, name, icon, short, provides, related]): Service => ({
+    slug,
+    name,
+    h1: `${name} in Patna`,
+    category: "specialized",
+    short,
+    intro: `${short} Life Save Home Care provides this service for patients in Patna as part of our home nursing support, following the treating doctor's advice.`,
+    metaTitle: `${name} in Patna | Life Save Home Care`,
+    metaDescription: `${short} Book ${name.toLowerCase()} in Patna — call or WhatsApp Life Save Home Care on +91 9771779715.`,
+    image: slug === "paralysis-care-at-home" ? "physio" : "nursing",
+    icon,
+    confirmed: true,
+    whoNeeds: [
+      "Patients advised this care by their treating doctor",
+      "Families who prefer care at home instead of repeated hospital visits",
+      "Elderly or bedridden patients in Patna",
+    ],
+    provides: provides.map((p) => ({ title: p, text: "Provided by trained staff as per the care plan." })),
+    notIncluded: HOME_NOT_INCLUDED,
+    faqs: [
+      { q: `Do you provide ${name.toLowerCase()} in Patna?`, a: `Yes. Contact us with the patient's details and the doctor's advice, and we will coordinate ${name.toLowerCase()} at home.` },
+      { q: "How much does it cost?", a: "Charges depend on frequency and the patient's needs. Call or WhatsApp us for a quote." },
+      { q: "Is this a replacement for hospital care?", a: "No. Home care supports patients who are stable. In an emergency, go to the nearest hospital." },
+    ],
+    related: related.filter((slug) => !["elderly-care-at-home-patna", "patient-care-at-home", "ambulance-services-patna"].includes(slug)),
+  })),
 ];
 export const homeSteps = HOME_STEPS;
 export const homePrep = HOME_PREP;

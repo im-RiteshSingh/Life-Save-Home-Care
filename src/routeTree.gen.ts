@@ -13,20 +13,31 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AirAmbulancePatnaRouteImport } from './routes/air-ambulance-patna'
 import { Route as AmbulanceServicesPatnaRouteImport } from './routes/ambulance-services-patna'
+import { Route as BedriddenCareAtHomeRouteImport } from './routes/bedridden-care-at-home'
 import { Route as BloodTestAtHomePatnaRouteImport } from './routes/blood-test-at-home-patna'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as CancerCareAtHomeRouteImport } from './routes/cancer-care-at-home'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DementiaCareAtHomeRouteImport } from './routes/dementia-care-at-home'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DoctorVisitAtHomePatnaRouteImport } from './routes/doctor-visit-at-home-patna'
+import { Route as FoleyCatheterizationAtHomeRouteImport } from './routes/foley-catheterization-at-home'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HomeNursingCarePatnaRouteImport } from './routes/home-nursing-care-patna'
 import { Route as IcuSetupCriticalCareAtHomeRouteImport } from './routes/icu-setup-critical-care-at-home'
+import { Route as ParalysisCareAtHomeRouteImport } from './routes/paralysis-care-at-home'
 import { Route as PhysiotherapyAtHomePatnaRouteImport } from './routes/physiotherapy-at-home-patna'
+import { Route as PostOperativeCareAtHomeRouteImport } from './routes/post-operative-care-at-home'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RoadAmbulancePatnaRouteImport } from './routes/road-ambulance-patna'
+import { Route as RylesTubeFeedingAtHomeRouteImport } from './routes/ryles-tube-feeding-at-home'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SpecializedCareRouteImport } from './routes/specialized-care'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TracheostomyCareAtHomeRouteImport } from './routes/tracheostomy-care-at-home'
 import { Route as TrainAmbulancePatnaRouteImport } from './routes/train-ambulance-patna'
+import { Route as VaccinationAtHomeRouteImport } from './routes/vaccination-at-home'
+import { Route as WoundDressingAtHomeRouteImport } from './routes/wound-dressing-at-home'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
@@ -50,6 +61,11 @@ const AmbulanceServicesPatnaRoute = AmbulanceServicesPatnaRouteImport.update({
   path: '/ambulance-services-patna',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BedriddenCareAtHomeRoute = BedriddenCareAtHomeRouteImport.update({
+  id: '/bedridden-care-at-home',
+  path: '/bedridden-care-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BloodTestAtHomePatnaRoute = BloodTestAtHomePatnaRouteImport.update({
   id: '/blood-test-at-home-patna',
   path: '/blood-test-at-home-patna',
@@ -60,9 +76,19 @@ const BookRoute = BookRouteImport.update({
   path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CancerCareAtHomeRoute = CancerCareAtHomeRouteImport.update({
+  id: '/cancer-care-at-home',
+  path: '/cancer-care-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DementiaCareAtHomeRoute = DementiaCareAtHomeRouteImport.update({
+  id: '/dementia-care-at-home',
+  path: '/dementia-care-at-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -75,6 +101,12 @@ const DoctorVisitAtHomePatnaRoute = DoctorVisitAtHomePatnaRouteImport.update({
   path: '/doctor-visit-at-home-patna',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoleyCatheterizationAtHomeRoute =
+  FoleyCatheterizationAtHomeRouteImport.update({
+    id: '/foley-catheterization-at-home',
+    path: '/foley-catheterization-at-home',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
@@ -91,12 +123,22 @@ const IcuSetupCriticalCareAtHomeRoute =
     path: '/icu-setup-critical-care-at-home',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ParalysisCareAtHomeRoute = ParalysisCareAtHomeRouteImport.update({
+  id: '/paralysis-care-at-home',
+  path: '/paralysis-care-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhysiotherapyAtHomePatnaRoute =
   PhysiotherapyAtHomePatnaRouteImport.update({
     id: '/physiotherapy-at-home-patna',
     path: '/physiotherapy-at-home-patna',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PostOperativeCareAtHomeRoute = PostOperativeCareAtHomeRouteImport.update({
+  id: '/post-operative-care-at-home',
+  path: '/post-operative-care-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -107,9 +149,19 @@ const RoadAmbulancePatnaRoute = RoadAmbulancePatnaRouteImport.update({
   path: '/road-ambulance-patna',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RylesTubeFeedingAtHomeRoute = RylesTubeFeedingAtHomeRouteImport.update({
+  id: '/ryles-tube-feeding-at-home',
+  path: '/ryles-tube-feeding-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpecializedCareRoute = SpecializedCareRouteImport.update({
+  id: '/specialized-care',
+  path: '/specialized-care',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -117,9 +169,24 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TracheostomyCareAtHomeRoute = TracheostomyCareAtHomeRouteImport.update({
+  id: '/tracheostomy-care-at-home',
+  path: '/tracheostomy-care-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainAmbulancePatnaRoute = TrainAmbulancePatnaRouteImport.update({
   id: '/train-ambulance-patna',
   path: '/train-ambulance-patna',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VaccinationAtHomeRoute = VaccinationAtHomeRouteImport.update({
+  id: '/vaccination-at-home',
+  path: '/vaccination-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WoundDressingAtHomeRoute = WoundDressingAtHomeRouteImport.update({
+  id: '/wound-dressing-at-home',
+  path: '/wound-dressing-at-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -138,20 +205,31 @@ export interface FileRoutesByFullPath {
   '/about-us': typeof AboutUsRoute
   '/air-ambulance-patna': typeof AirAmbulancePatnaRoute
   '/ambulance-services-patna': typeof AmbulanceServicesPatnaRoute
+  '/bedridden-care-at-home': typeof BedriddenCareAtHomeRoute
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
+  '/cancer-care-at-home': typeof CancerCareAtHomeRoute
   '/contact': typeof ContactRoute
+  '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
+  '/paralysis-care-at-home': typeof ParalysisCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
+  '/post-operative-care-at-home': typeof PostOperativeCareAtHomeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
+  '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
   '/services': typeof ServicesRoute
+  '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
+  '/tracheostomy-care-at-home': typeof TracheostomyCareAtHomeRoute
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
+  '/vaccination-at-home': typeof VaccinationAtHomeRoute
+  '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -160,20 +238,31 @@ export interface FileRoutesByTo {
   '/about-us': typeof AboutUsRoute
   '/air-ambulance-patna': typeof AirAmbulancePatnaRoute
   '/ambulance-services-patna': typeof AmbulanceServicesPatnaRoute
+  '/bedridden-care-at-home': typeof BedriddenCareAtHomeRoute
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
+  '/cancer-care-at-home': typeof CancerCareAtHomeRoute
   '/contact': typeof ContactRoute
+  '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
+  '/paralysis-care-at-home': typeof ParalysisCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
+  '/post-operative-care-at-home': typeof PostOperativeCareAtHomeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
+  '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
   '/services': typeof ServicesRoute
+  '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
+  '/tracheostomy-care-at-home': typeof TracheostomyCareAtHomeRoute
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
+  '/vaccination-at-home': typeof VaccinationAtHomeRoute
+  '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
 }
@@ -183,20 +272,31 @@ export interface FileRoutesById {
   '/about-us': typeof AboutUsRoute
   '/air-ambulance-patna': typeof AirAmbulancePatnaRoute
   '/ambulance-services-patna': typeof AmbulanceServicesPatnaRoute
+  '/bedridden-care-at-home': typeof BedriddenCareAtHomeRoute
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
+  '/cancer-care-at-home': typeof CancerCareAtHomeRoute
   '/contact': typeof ContactRoute
+  '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
+  '/paralysis-care-at-home': typeof ParalysisCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
+  '/post-operative-care-at-home': typeof PostOperativeCareAtHomeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
+  '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
   '/services': typeof ServicesRoute
+  '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
+  '/tracheostomy-care-at-home': typeof TracheostomyCareAtHomeRoute
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
+  '/vaccination-at-home': typeof VaccinationAtHomeRoute
+  '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -207,20 +307,31 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/air-ambulance-patna'
     | '/ambulance-services-patna'
+    | '/bedridden-care-at-home'
     | '/blood-test-at-home-patna'
     | '/book'
+    | '/cancer-care-at-home'
     | '/contact'
+    | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/foley-catheterization-at-home'
     | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
+    | '/paralysis-care-at-home'
     | '/physiotherapy-at-home-patna'
+    | '/post-operative-care-at-home'
     | '/privacy-policy'
     | '/road-ambulance-patna'
+    | '/ryles-tube-feeding-at-home'
     | '/services'
+    | '/specialized-care'
     | '/terms'
+    | '/tracheostomy-care-at-home'
     | '/train-ambulance-patna'
+    | '/vaccination-at-home'
+    | '/wound-dressing-at-home'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
@@ -229,20 +340,31 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/air-ambulance-patna'
     | '/ambulance-services-patna'
+    | '/bedridden-care-at-home'
     | '/blood-test-at-home-patna'
     | '/book'
+    | '/cancer-care-at-home'
     | '/contact'
+    | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/foley-catheterization-at-home'
     | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
+    | '/paralysis-care-at-home'
     | '/physiotherapy-at-home-patna'
+    | '/post-operative-care-at-home'
     | '/privacy-policy'
     | '/road-ambulance-patna'
+    | '/ryles-tube-feeding-at-home'
     | '/services'
+    | '/specialized-care'
     | '/terms'
+    | '/tracheostomy-care-at-home'
     | '/train-ambulance-patna'
+    | '/vaccination-at-home'
+    | '/wound-dressing-at-home'
     | '/blog/$slug'
     | '/blog'
   id:
@@ -251,20 +373,31 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/air-ambulance-patna'
     | '/ambulance-services-patna'
+    | '/bedridden-care-at-home'
     | '/blood-test-at-home-patna'
     | '/book'
+    | '/cancer-care-at-home'
     | '/contact'
+    | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/foley-catheterization-at-home'
     | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
+    | '/paralysis-care-at-home'
     | '/physiotherapy-at-home-patna'
+    | '/post-operative-care-at-home'
     | '/privacy-policy'
     | '/road-ambulance-patna'
+    | '/ryles-tube-feeding-at-home'
     | '/services'
+    | '/specialized-care'
     | '/terms'
+    | '/tracheostomy-care-at-home'
     | '/train-ambulance-patna'
+    | '/vaccination-at-home'
+    | '/wound-dressing-at-home'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesById: FileRoutesById
@@ -274,20 +407,31 @@ export interface RootRouteChildren {
   AboutUsRoute: typeof AboutUsRoute
   AirAmbulancePatnaRoute: typeof AirAmbulancePatnaRoute
   AmbulanceServicesPatnaRoute: typeof AmbulanceServicesPatnaRoute
+  BedriddenCareAtHomeRoute: typeof BedriddenCareAtHomeRoute
   BloodTestAtHomePatnaRoute: typeof BloodTestAtHomePatnaRoute
   BookRoute: typeof BookRoute
+  CancerCareAtHomeRoute: typeof CancerCareAtHomeRoute
   ContactRoute: typeof ContactRoute
+  DementiaCareAtHomeRoute: typeof DementiaCareAtHomeRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DoctorVisitAtHomePatnaRoute: typeof DoctorVisitAtHomePatnaRoute
+  FoleyCatheterizationAtHomeRoute: typeof FoleyCatheterizationAtHomeRoute
   GalleryRoute: typeof GalleryRoute
   HomeNursingCarePatnaRoute: typeof HomeNursingCarePatnaRoute
   IcuSetupCriticalCareAtHomeRoute: typeof IcuSetupCriticalCareAtHomeRoute
+  ParalysisCareAtHomeRoute: typeof ParalysisCareAtHomeRoute
   PhysiotherapyAtHomePatnaRoute: typeof PhysiotherapyAtHomePatnaRoute
+  PostOperativeCareAtHomeRoute: typeof PostOperativeCareAtHomeRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RoadAmbulancePatnaRoute: typeof RoadAmbulancePatnaRoute
+  RylesTubeFeedingAtHomeRoute: typeof RylesTubeFeedingAtHomeRoute
   ServicesRoute: typeof ServicesRoute
+  SpecializedCareRoute: typeof SpecializedCareRoute
   TermsRoute: typeof TermsRoute
+  TracheostomyCareAtHomeRoute: typeof TracheostomyCareAtHomeRoute
   TrainAmbulancePatnaRoute: typeof TrainAmbulancePatnaRoute
+  VaccinationAtHomeRoute: typeof VaccinationAtHomeRoute
+  WoundDressingAtHomeRoute: typeof WoundDressingAtHomeRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -322,6 +466,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AmbulanceServicesPatnaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bedridden-care-at-home': {
+      id: '/bedridden-care-at-home'
+      path: '/bedridden-care-at-home'
+      fullPath: '/bedridden-care-at-home'
+      preLoaderRoute: typeof BedriddenCareAtHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blood-test-at-home-patna': {
       id: '/blood-test-at-home-patna'
       path: '/blood-test-at-home-patna'
@@ -336,11 +487,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cancer-care-at-home': {
+      id: '/cancer-care-at-home'
+      path: '/cancer-care-at-home'
+      fullPath: '/cancer-care-at-home'
+      preLoaderRoute: typeof CancerCareAtHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dementia-care-at-home': {
+      id: '/dementia-care-at-home'
+      path: '/dementia-care-at-home'
+      fullPath: '/dementia-care-at-home'
+      preLoaderRoute: typeof DementiaCareAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -355,6 +520,13 @@ declare module '@tanstack/react-router' {
       path: '/doctor-visit-at-home-patna'
       fullPath: '/doctor-visit-at-home-patna'
       preLoaderRoute: typeof DoctorVisitAtHomePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foley-catheterization-at-home': {
+      id: '/foley-catheterization-at-home'
+      path: '/foley-catheterization-at-home'
+      fullPath: '/foley-catheterization-at-home'
+      preLoaderRoute: typeof FoleyCatheterizationAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -378,11 +550,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IcuSetupCriticalCareAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/paralysis-care-at-home': {
+      id: '/paralysis-care-at-home'
+      path: '/paralysis-care-at-home'
+      fullPath: '/paralysis-care-at-home'
+      preLoaderRoute: typeof ParalysisCareAtHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/physiotherapy-at-home-patna': {
       id: '/physiotherapy-at-home-patna'
       path: '/physiotherapy-at-home-patna'
       fullPath: '/physiotherapy-at-home-patna'
       preLoaderRoute: typeof PhysiotherapyAtHomePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post-operative-care-at-home': {
+      id: '/post-operative-care-at-home'
+      path: '/post-operative-care-at-home'
+      fullPath: '/post-operative-care-at-home'
+      preLoaderRoute: typeof PostOperativeCareAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -399,11 +585,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadAmbulancePatnaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ryles-tube-feeding-at-home': {
+      id: '/ryles-tube-feeding-at-home'
+      path: '/ryles-tube-feeding-at-home'
+      fullPath: '/ryles-tube-feeding-at-home'
+      preLoaderRoute: typeof RylesTubeFeedingAtHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/specialized-care': {
+      id: '/specialized-care'
+      path: '/specialized-care'
+      fullPath: '/specialized-care'
+      preLoaderRoute: typeof SpecializedCareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -413,11 +613,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tracheostomy-care-at-home': {
+      id: '/tracheostomy-care-at-home'
+      path: '/tracheostomy-care-at-home'
+      fullPath: '/tracheostomy-care-at-home'
+      preLoaderRoute: typeof TracheostomyCareAtHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/train-ambulance-patna': {
       id: '/train-ambulance-patna'
       path: '/train-ambulance-patna'
       fullPath: '/train-ambulance-patna'
       preLoaderRoute: typeof TrainAmbulancePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vaccination-at-home': {
+      id: '/vaccination-at-home'
+      path: '/vaccination-at-home'
+      fullPath: '/vaccination-at-home'
+      preLoaderRoute: typeof VaccinationAtHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wound-dressing-at-home': {
+      id: '/wound-dressing-at-home'
+      path: '/wound-dressing-at-home'
+      fullPath: '/wound-dressing-at-home'
+      preLoaderRoute: typeof WoundDressingAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -442,20 +663,31 @@ const rootRouteChildren: RootRouteChildren = {
   AboutUsRoute: AboutUsRoute,
   AirAmbulancePatnaRoute: AirAmbulancePatnaRoute,
   AmbulanceServicesPatnaRoute: AmbulanceServicesPatnaRoute,
+  BedriddenCareAtHomeRoute: BedriddenCareAtHomeRoute,
   BloodTestAtHomePatnaRoute: BloodTestAtHomePatnaRoute,
   BookRoute: BookRoute,
+  CancerCareAtHomeRoute: CancerCareAtHomeRoute,
   ContactRoute: ContactRoute,
+  DementiaCareAtHomeRoute: DementiaCareAtHomeRoute,
   DisclaimerRoute: DisclaimerRoute,
   DoctorVisitAtHomePatnaRoute: DoctorVisitAtHomePatnaRoute,
+  FoleyCatheterizationAtHomeRoute: FoleyCatheterizationAtHomeRoute,
   GalleryRoute: GalleryRoute,
   HomeNursingCarePatnaRoute: HomeNursingCarePatnaRoute,
   IcuSetupCriticalCareAtHomeRoute: IcuSetupCriticalCareAtHomeRoute,
+  ParalysisCareAtHomeRoute: ParalysisCareAtHomeRoute,
   PhysiotherapyAtHomePatnaRoute: PhysiotherapyAtHomePatnaRoute,
+  PostOperativeCareAtHomeRoute: PostOperativeCareAtHomeRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RoadAmbulancePatnaRoute: RoadAmbulancePatnaRoute,
+  RylesTubeFeedingAtHomeRoute: RylesTubeFeedingAtHomeRoute,
   ServicesRoute: ServicesRoute,
+  SpecializedCareRoute: SpecializedCareRoute,
   TermsRoute: TermsRoute,
+  TracheostomyCareAtHomeRoute: TracheostomyCareAtHomeRoute,
   TrainAmbulancePatnaRoute: TrainAmbulancePatnaRoute,
+  VaccinationAtHomeRoute: VaccinationAtHomeRoute,
+  WoundDressingAtHomeRoute: WoundDressingAtHomeRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
 }

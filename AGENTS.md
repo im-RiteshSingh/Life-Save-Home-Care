@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Service content lives in src/data/services.ts; each service URL is a thin route file rendering ServicePage — keeps service pages consistent and edits in one place.
+- Specialized care uses its own service category and listing route; navigation, cards and booking choices derive from the shared service data to stay consistent.
 - Booking form hands off to WhatsApp instead of storing data — no backend needed and no medical data kept on the site.
 
 - Retain existing URLs for the selected services when changing display names — avoids breaking existing links.
