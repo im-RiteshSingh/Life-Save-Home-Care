@@ -1,3 +1,3 @@
-- [ ] Limit all service lists, pages and booking choices to the six requested services.
-- [ ] Remove Specialized Care and update related links and copy.
-- [ ] Add floating call and WhatsApp buttons at the top and verify the pages.
+- [x] Limit all service lists, pages and booking choices to the six requested services.
+- [x] Remove Specialized Care and update related links and copy.
+- [x] Add floating call and WhatsApp buttons at the top and verify the pages.
