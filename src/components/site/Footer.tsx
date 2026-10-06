@@ -50,15 +50,53 @@ export function Footer() {
   );
 }
 
+const floatBtn =
+  "group relative flex size-14 items-center justify-center rounded-full shadow-lift transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 lg:size-16";
+
+function FloatRing({ color }: { color: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute inset-0 rounded-full opacity-60 animate-float-ring"
+      style={{ border: `2px solid ${color}`, animationDelay: "0.4s" }}
+    />
+  );
+}
+
 export function MobileBar() {
   return (
-    <nav aria-label="Floating contact" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t bg-card pb-[env(safe-area-inset-bottom)] shadow-lift lg:inset-x-auto lg:right-6 lg:bottom-5 lg:gap-3 lg:rounded-full lg:border lg:p-2">
-      <a href={SITE.phoneTel} className="flex min-h-16 flex-col items-center justify-center gap-1 bg-emergency text-xs font-bold text-emergency-foreground lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-5" aria-label={`Call ${SITE.phoneDisplay}`}>
-        <Phone className="size-5" aria-hidden="true" /> CALL NOW
-      </a>
-      <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-16 flex-col items-center justify-center gap-1 bg-whatsapp text-xs font-bold text-whatsapp-foreground lg:min-h-12 lg:flex-row lg:gap-2 lg:rounded-full lg:px-5">
-        <MessageCircle className="size-5" aria-hidden="true" /> WHATSAPP
-      </a>
+    <nav
+      aria-label="Floating contact"
+      className="fixed inset-x-0 bottom-3 z-50 flex items-end justify-center gap-4 pb-[env(safe-area-inset-bottom)] lg:inset-x-auto lg:right-6 lg:bottom-5 lg:gap-5"
+    >
+      <span className="flex flex-col items-center gap-1.5">
+        <a
+          href={SITE.phoneTel}
+          aria-label={`Call ${SITE.phoneDisplay}`}
+          className={`${floatBtn} bg-emergency text-emergency-foreground`}
+        >
+          <FloatRing color="var(--color-emergency)" />
+          <Phone className="size-6" aria-hidden="true" />
+        </a>
+        <span className="rounded-full bg-card/95 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-foreground shadow-lift">
+          Call Now
+        </span>
+      </span>
+      <span className="flex flex-col items-center gap-1.5">
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className={`${floatBtn} bg-whatsapp text-whatsapp-foreground`}
+        >
+          <FloatRing color="var(--color-whatsapp)" />
+          <MessageCircle className="size-6" aria-hidden="true" />
+        </a>
+        <span className="rounded-full bg-card/95 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-foreground shadow-lift">
+          WhatsApp
+        </span>
+      </span>
     </nav>
   );
 }
