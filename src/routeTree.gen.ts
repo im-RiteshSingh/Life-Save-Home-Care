@@ -15,7 +15,6 @@ import { Route as AmbulanceServicesPatnaRouteImport } from './routes/ambulance-s
 import { Route as BloodTestAtHomePatnaRouteImport } from './routes/blood-test-at-home-patna'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DementiaCareAtHomeRouteImport } from './routes/dementia-care-at-home'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DoctorVisitAtHomePatnaRouteImport } from './routes/doctor-visit-at-home-patna'
 import { Route as HomeNursingCarePatnaRouteImport } from './routes/home-nursing-care-patna'
@@ -56,11 +55,6 @@ const BookRoute = BookRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DementiaCareAtHomeRoute = DementiaCareAtHomeRouteImport.update({
-  id: '/dementia-care-at-home',
-  path: '/dementia-care-at-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -128,7 +122,6 @@ export interface FileRoutesByFullPath {
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
-  '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
@@ -148,7 +141,6 @@ export interface FileRoutesByTo {
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
-  '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
@@ -169,7 +161,6 @@ export interface FileRoutesById {
   '/blood-test-at-home-patna': typeof BloodTestAtHomePatnaRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
-  '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
@@ -191,7 +182,6 @@ export interface FileRouteTypes {
     | '/blood-test-at-home-patna'
     | '/book'
     | '/contact'
-    | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
     | '/home-nursing-care-patna'
@@ -211,7 +201,6 @@ export interface FileRouteTypes {
     | '/blood-test-at-home-patna'
     | '/book'
     | '/contact'
-    | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
     | '/home-nursing-care-patna'
@@ -231,7 +220,6 @@ export interface FileRouteTypes {
     | '/blood-test-at-home-patna'
     | '/book'
     | '/contact'
-    | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
     | '/home-nursing-care-patna'
@@ -252,7 +240,6 @@ export interface RootRouteChildren {
   BloodTestAtHomePatnaRoute: typeof BloodTestAtHomePatnaRoute
   BookRoute: typeof BookRoute
   ContactRoute: typeof ContactRoute
-  DementiaCareAtHomeRoute: typeof DementiaCareAtHomeRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DoctorVisitAtHomePatnaRoute: typeof DoctorVisitAtHomePatnaRoute
   HomeNursingCarePatnaRoute: typeof HomeNursingCarePatnaRoute
@@ -308,13 +295,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dementia-care-at-home': {
-      id: '/dementia-care-at-home'
-      path: '/dementia-care-at-home'
-      fullPath: '/dementia-care-at-home'
-      preLoaderRoute: typeof DementiaCareAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -404,7 +384,6 @@ const rootRouteChildren: RootRouteChildren = {
   BloodTestAtHomePatnaRoute: BloodTestAtHomePatnaRoute,
   BookRoute: BookRoute,
   ContactRoute: ContactRoute,
-  DementiaCareAtHomeRoute: DementiaCareAtHomeRoute,
   DisclaimerRoute: DisclaimerRoute,
   DoctorVisitAtHomePatnaRoute: DoctorVisitAtHomePatnaRoute,
   HomeNursingCarePatnaRoute: HomeNursingCarePatnaRoute,
