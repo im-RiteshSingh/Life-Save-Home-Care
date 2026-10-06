@@ -21,7 +21,7 @@ export const Route = createFileRoute("/about-us")({
 });
 
 const blocks = [
-  ["Who we are", "Life Save Home Care is a home healthcare provider based in Kankarbagh, Patna. We help families arrange ICU setups, nursing care, doctor consultations, physiotherapy and blood tests at home, as well as ALS ambulance transport."],
+  ["Who we are", "Life Save Home Care is a home healthcare provider based in Kankarbagh, Patna. We help families arrange ICU setups, nursing care, doctor consultations, physiotherapy and blood tests at home, as well as road ambulance including ALS, train ambulance and air ambulance transfers."],
   ["Our mission", "To make dependable, respectful healthcare support available at home, so patients can recover in familiar surroundings with their families close by."],
   ["Our vision", "To be the first call Patna families make when someone at home needs care — and to grow carefully to serve more of Bihar."],
   ["Why home healthcare matters", "Many patients recover more comfortably at home. Home care can reduce repeated travel for elderly and bedridden patients and lets families stay involved, while hospitals remain essential for emergencies and intensive treatment."],

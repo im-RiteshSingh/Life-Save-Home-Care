@@ -1,4 +1,5 @@
-- [ ] Move floating call and WhatsApp buttons from the top to the bottom.
-- [ ] Add road, train and air ambulance services and consistent booking choices.
-- [ ] Add a separate passenger gallery page and navigation; await consented photos from the owner.
-- [ ] Verify contact controls, ambulance pages and gallery.
+- [x] Move floating call and WhatsApp buttons from the top to the bottom.
+- [x] Add road, train and air ambulance services and consistent booking choices.
+- [x] Add a separate passenger gallery page and navigation.
+- [ ] Populate the gallery — waiting for owner-supplied passenger photos with permission to publish.
+- [x] Verify contact controls, ambulance pages, gallery and WhatsApp booking handoff.
