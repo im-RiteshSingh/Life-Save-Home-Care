@@ -51,7 +51,7 @@ export function Footer() {
 }
 
 const floatBtn =
-  "group relative flex size-14 items-center justify-center rounded-full text-white shadow-lift transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 lg:size-16";
+  "group relative flex size-14 items-center justify-center rounded-full shadow-lift transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 lg:size-16";
 
 function FloatRing({ color }: { color: string }) {
   return (
