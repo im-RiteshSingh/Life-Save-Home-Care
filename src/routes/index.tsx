@@ -122,6 +122,19 @@ function Index() {
       </section>
 
 
+      <section className="py-16 lg:py-20">
+        <div className="container-site">
+          <p className="eyebrow">Specialized Care</p>
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-3xl font-bold md:text-4xl">Specialized Care at Home</h2>
+            <Link to="/specialized-care" className="font-semibold text-primary hover:underline">View specialized care →</Link>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {byCategory("specialized").map((s) => <ServiceCard key={s.slug} s={s} />)}
+          </div>
+        </div>
+      </section>
+
       <section className="border-b bg-card py-12">
         <div className="container-site flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>

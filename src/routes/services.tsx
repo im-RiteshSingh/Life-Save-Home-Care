@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/site/Cta";
 export const Route = createFileRoute("/services")({
   head: () => pageMeta(
     "All Home Healthcare & Ambulance Services in Patna | Life Save",
-    "ICU setup, nursing care, doctor consultation, physiotherapy and blood tests at home, plus road, train and air ambulance services in Patna.",
+    "Home healthcare, specialized patient care and road, train and air ambulance services in Patna. Explore care options with Life Save Home Care.",
     "/services",
   ),
   component: ServicesPage,
@@ -31,6 +31,14 @@ function ServicesPage() {
           <h2 className="text-2xl font-bold md:text-3xl">Ambulance Services</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {byCategory("ambulance").map((s) => <ServiceCard key={s.slug} s={s} />)}
+          </div>
+        </div>
+      </section>
+      <section className="py-14">
+        <div className="container-site">
+          <h2 className="text-2xl font-bold md:text-3xl">Specialized Care at Home</h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {byCategory("specialized").map((s) => <ServiceCard key={s.slug} s={s} />)}
           </div>
         </div>
       </section>

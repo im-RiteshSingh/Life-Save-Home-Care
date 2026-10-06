@@ -8,6 +8,7 @@ import { BookButton, CallButton, WhatsAppButton } from "./Cta";
 const groups = [
   { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
   { label: "Ambulance", items: [{ to: "/ambulance-services-patna", label: "All Ambulance Services" }, ...byCategory("ambulance").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
+  { label: "Specialized Care", items: [{ to: "/specialized-care", label: "All Specialized Care" }, ...byCategory("specialized").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
 ];
 
 export function Logo() {
