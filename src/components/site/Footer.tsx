@@ -88,7 +88,7 @@ export function MobileBar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className={`${floatBtn} bg-whatsapp`}
+          className={`${floatBtn} bg-whatsapp text-whatsapp-foreground`}
         >
           <FloatRing color="var(--color-whatsapp)" />
           <MessageCircle className="size-6" aria-hidden="true" />
