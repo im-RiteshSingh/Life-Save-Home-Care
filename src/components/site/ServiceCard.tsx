@@ -6,7 +6,7 @@ export function ServiceCard({ s }: { s: Service }) {
   return (
     <a href={`/${s.slug}`} className="group flex h-full flex-col rounded-2xl border bg-card p-6 shadow-card transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift">
       <div className="flex items-start justify-between gap-3">
-        <span className={s.category === "ambulance" ? "grid size-12 place-items-center rounded-xl bg-emergency/10 text-emergency" : "grid size-12 place-items-center rounded-xl bg-primary-soft text-primary"}>
+        <span className={`grid size-12 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${s.category === "ambulance" ? "bg-emergency/10 text-emergency" : "bg-primary-soft text-primary"}`}>
           <ServiceIcon name={s.icon} className="size-6" />
         </span>
         {!s.confirmed && <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-muted-foreground">Enquire for availability</span>}

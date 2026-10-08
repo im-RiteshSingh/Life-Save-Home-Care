@@ -4,3 +4,4 @@
 - [ ] Populate the gallery — waiting for owner-supplied passenger photos with permission to publish.
 - [x] Verify contact controls, ambulance pages, gallery and WhatsApp booking handoff.
 - [x] Restore the previous specialization services, pages and navigation, and verify booking access.
+- [x] Enlarge the logo, make LIFE SAVE red, and add gentle section and interaction motion.
