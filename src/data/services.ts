@@ -99,10 +99,10 @@ export const services: Service[] = [
       { q: "Is home ICU the same as a hospital ICU?", a: "No. Home ICU care supports stable patients who need monitoring. Patients who need emergency procedures or intensive hospital treatment should remain in, or be moved to, a hospital." },
       { q: "How much does ICU setup at home cost?", a: "Cost depends on equipment, the number of nursing shifts and duration. Call or WhatsApp us for a quote based on your requirement." },
     ],
-    related: ["home-nursing-care-patna", "doctor-visit-at-home-patna"],
+    related: ["nursing-care-at-home-patna", "doctor-visit-at-home-patna"],
   },
   {
-    slug: "home-nursing-care-patna",
+    slug: "nursing-care-at-home-patna",
     name: "Nursing Care at Home",
     h1: "Home Nursing Care Services in Patna",
     category: "home",
@@ -167,7 +167,7 @@ export const services: Service[] = [
       { q: "When should I go to a hospital instead?", a: "For chest pain, breathing difficulty, unconsciousness, severe bleeding or stroke signs, go to the nearest hospital or call emergency services immediately." },
       { q: "Can I book a specialist?", a: "Please tell us the specialty you need and we will let you know whether a home visit can be arranged." },
     ],
-    related: ["home-nursing-care-patna", "blood-test-at-home-patna", "physiotherapy-at-home-patna"],
+    related: ["nursing-care-at-home-patna", "blood-test-at-home-patna", "physiotherapy-at-home-patna"],
   },
   {
     slug: "physiotherapy-at-home-patna",
@@ -199,7 +199,7 @@ export const services: Service[] = [
       { q: "How many sessions will be needed?", a: "It depends on the condition and progress. The physiotherapist will suggest a plan after assessment." },
       { q: "Can physiotherapy help after a stroke?", a: "Physiotherapy is commonly part of stroke rehabilitation. Progress varies for each patient and should follow the treating doctor's advice." },
     ],
-    related: ["home-nursing-care-patna"],
+    related: ["nursing-care-at-home-patna"],
   },
   {
     slug: "blood-test-at-home-patna",
@@ -218,7 +218,7 @@ export const services: Service[] = [
     whoNeeds: ["Elderly and bedridden patients", "Patients needing regular monitoring tests"],
     provides: [{ title: "Sample collection", text: "Collection at home, subject to availability." }],
     faqs: [{ q: "Is blood test at home available?", a: "Please contact us to confirm whether sample collection can be arranged for you." }],
-    related: ["doctor-visit-at-home-patna", "home-nursing-care-patna"],
+    related: ["doctor-visit-at-home-patna", "nursing-care-at-home-patna"],
   },
   {
     slug: "road-ambulance-patna",
@@ -248,7 +248,7 @@ export const services: Service[] = [
       { q: "Do you provide outstation road ambulance?", a: "Outstation transfers can be enquired about. Please share the destination so we can confirm." },
       { q: "What should I do in a life-threatening emergency?", a: "Call us and also call the national emergency number 112 if needed. Do not delay hospital care." },
     ],
-    related: ["icu-setup-critical-care-at-home", "home-nursing-care-patna"],
+    related: ["icu-setup-critical-care-at-home", "nursing-care-at-home-patna"],
   },
   {
     slug: "train-ambulance-patna",
@@ -308,16 +308,16 @@ export const services: Service[] = [
   // Specialized
   ...(
     [
-      ["tracheostomy-care-at-home", "Tracheostomy Care at Home", "Wind", "Routine tracheostomy tube care, cleaning and suction support at home.", ["Tube and stoma cleaning", "Suction support", "Dressing change", "Family guidance on safe care"], ["icu-setup-critical-care-at-home", "home-nursing-care-patna", "ambulance-services-patna"]],
-      ["wound-dressing-at-home", "Wound Dressing at Home", "Bandage", "Clean, regular wound dressing at home after surgery or injury.", ["Post-surgical wound dressing", "Bed sore dressing", "Diabetic wound care as advised", "Watching for signs of infection"], ["home-nursing-care-patna", "post-operative-care-at-home", "bedridden-care-at-home"]],
-      ["ryles-tube-feeding-at-home", "Ryles Tube Feeding at Home", "Droplet", "Safe Ryles (nasogastric) tube feeding support at home.", ["Feeding as per diet advice", "Tube care and hygiene", "Monitoring for discomfort", "Family guidance"], ["home-nursing-care-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
-      ["foley-catheterization-at-home", "Foley Catheterization at Home", "Syringe", "Catheter insertion, change and care by nursing staff at home.", ["Catheter change as advised", "Catheter hygiene", "Urine bag management", "Watching for infection signs"], ["home-nursing-care-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
-      ["vaccination-at-home", "Vaccination at Home", "ShieldPlus", "Vaccine administration at home as prescribed by a doctor.", ["Vaccine given as prescribed", "Observation after the dose", "Record keeping"], ["doctor-visit-at-home-patna", "home-nursing-care-patna"]],
-      ["bedridden-care-at-home", "Bedridden Care at Home", "Bed", "Complete daily care for bedridden patients at home.", ["Positioning to prevent bed sores", "Hygiene and changing", "Feeding support", "Vital monitoring"], ["home-nursing-care-patna", "patient-care-at-home", "wound-dressing-at-home", "physiotherapy-at-home-patna"]],
-      ["post-operative-care-at-home", "Post Operative Care at Home", "ClipboardCheck", "Recovery support at home after surgery.", ["Wound care and dressing", "Medicines as prescribed", "Mobility help", "Physiotherapy coordination"], ["home-nursing-care-patna", "physiotherapy-at-home-patna", "wound-dressing-at-home", "icu-setup-critical-care-at-home"]],
-      ["cancer-care-at-home", "Cancer Care at Home", "Ribbon", "Comfort-focused nursing support at home for cancer patients.", ["Nursing support as per oncologist's plan", "Comfort and hygiene care", "Nutrition support", "Family support"], ["home-nursing-care-patna", "doctor-visit-at-home-patna", "patient-care-at-home"]],
-      ["paralysis-care-at-home", "Paralysis Care at Home", "Accessibility", "Daily care and rehabilitation support for paralysis patients.", ["Positioning and hygiene", "Physiotherapy coordination", "Mobility support", "Bed sore prevention"], ["physiotherapy-at-home-patna", "bedridden-care-at-home", "home-nursing-care-patna"]],
-      ["dementia-care-at-home", "Dementia Care at Home", "Brain", "Patient, calm daily support for people living with dementia.", ["Daily routine support", "Safety supervision", "Medication reminders", "Companionship"], ["elderly-care-at-home-patna", "patient-care-at-home", "home-nursing-care-patna"]],
+      ["tracheostomy-care-at-home", "Tracheostomy Care at Home", "Wind", "Routine tracheostomy tube care, cleaning and suction support at home.", ["Tube and stoma cleaning", "Suction support", "Dressing change", "Family guidance on safe care"], ["icu-setup-critical-care-at-home", "nursing-care-at-home-patna", "ambulance-services-patna"]],
+      ["wound-dressing-at-home", "Wound Dressing at Home", "Bandage", "Clean, regular wound dressing at home after surgery or injury.", ["Post-surgical wound dressing", "Bed sore dressing", "Diabetic wound care as advised", "Watching for signs of infection"], ["nursing-care-at-home-patna", "post-operative-care-at-home", "bedridden-care-at-home"]],
+      ["ryles-tube-feeding-at-home", "Ryles Tube Feeding at Home", "Droplet", "Safe Ryles (nasogastric) tube feeding support at home.", ["Feeding as per diet advice", "Tube care and hygiene", "Monitoring for discomfort", "Family guidance"], ["nursing-care-at-home-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
+      ["foley-catheterization-at-home", "Foley Catheterization at Home", "Syringe", "Catheter insertion, change and care by nursing staff at home.", ["Catheter change as advised", "Catheter hygiene", "Urine bag management", "Watching for infection signs"], ["nursing-care-at-home-patna", "bedridden-care-at-home", "elderly-care-at-home-patna"]],
+      ["vaccination-at-home", "Vaccination at Home", "ShieldPlus", "Vaccine administration at home as prescribed by a doctor.", ["Vaccine given as prescribed", "Observation after the dose", "Record keeping"], ["doctor-visit-at-home-patna", "nursing-care-at-home-patna"]],
+      ["bedridden-care-at-home", "Bedridden Care at Home", "Bed", "Complete daily care for bedridden patients at home.", ["Positioning to prevent bed sores", "Hygiene and changing", "Feeding support", "Vital monitoring"], ["nursing-care-at-home-patna", "patient-care-at-home", "wound-dressing-at-home", "physiotherapy-at-home-patna"]],
+      ["post-operative-care-at-home", "Post Operative Care at Home", "ClipboardCheck", "Recovery support at home after surgery.", ["Wound care and dressing", "Medicines as prescribed", "Mobility help", "Physiotherapy coordination"], ["nursing-care-at-home-patna", "physiotherapy-at-home-patna", "wound-dressing-at-home", "icu-setup-critical-care-at-home"]],
+      ["cancer-care-at-home", "Cancer Care at Home", "Ribbon", "Comfort-focused nursing support at home for cancer patients.", ["Nursing support as per oncologist's plan", "Comfort and hygiene care", "Nutrition support", "Family support"], ["nursing-care-at-home-patna", "doctor-visit-at-home-patna", "patient-care-at-home"]],
+      ["paralysis-care-at-home", "Paralysis Care at Home", "Accessibility", "Daily care and rehabilitation support for paralysis patients.", ["Positioning and hygiene", "Physiotherapy coordination", "Mobility support", "Bed sore prevention"], ["physiotherapy-at-home-patna", "bedridden-care-at-home", "nursing-care-at-home-patna"]],
+      ["dementia-care-at-home", "Dementia Care at Home", "Brain", "Patient, calm daily support for people living with dementia.", ["Daily routine support", "Safety supervision", "Medication reminders", "Companionship"], ["elderly-care-at-home-patna", "patient-care-at-home", "nursing-care-at-home-patna"]],
     ] as [string, string, string, string, string[], string[]][]
   ).map(([slug, name, icon, short, provides, related]): Service => ({
     slug,
