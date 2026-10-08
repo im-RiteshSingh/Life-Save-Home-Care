@@ -25,6 +25,7 @@ import { Route as FoleyCatheterizationAtHomeRouteImport } from './routes/foley-c
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HomeNursingCarePatnaRouteImport } from './routes/home-nursing-care-patna'
 import { Route as IcuSetupCriticalCareAtHomeRouteImport } from './routes/icu-setup-critical-care-at-home'
+import { Route as NursingCareAtHomePatnaRouteImport } from './routes/nursing-care-at-home-patna'
 import { Route as ParalysisCareAtHomeRouteImport } from './routes/paralysis-care-at-home'
 import { Route as PhysiotherapyAtHomePatnaRouteImport } from './routes/physiotherapy-at-home-patna'
 import { Route as PostOperativeCareAtHomeRouteImport } from './routes/post-operative-care-at-home'
@@ -123,6 +124,11 @@ const IcuSetupCriticalCareAtHomeRoute =
     path: '/icu-setup-critical-care-at-home',
     getParentRoute: () => rootRouteImport,
   } as any)
+const NursingCareAtHomePatnaRoute = NursingCareAtHomePatnaRouteImport.update({
+  id: '/nursing-care-at-home-patna',
+  path: '/nursing-care-at-home-patna',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ParalysisCareAtHomeRoute = ParalysisCareAtHomeRouteImport.update({
   id: '/paralysis-care-at-home',
   path: '/paralysis-care-at-home',
@@ -217,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
+  '/nursing-care-at-home-patna': typeof NursingCareAtHomePatnaRoute
   '/paralysis-care-at-home': typeof ParalysisCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
   '/post-operative-care-at-home': typeof PostOperativeCareAtHomeRoute
@@ -250,6 +257,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
+  '/nursing-care-at-home-patna': typeof NursingCareAtHomePatnaRoute
   '/paralysis-care-at-home': typeof ParalysisCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
   '/post-operative-care-at-home': typeof PostOperativeCareAtHomeRoute
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
+  '/nursing-care-at-home-patna': typeof NursingCareAtHomePatnaRoute
   '/paralysis-care-at-home': typeof ParalysisCareAtHomeRoute
   '/physiotherapy-at-home-patna': typeof PhysiotherapyAtHomePatnaRoute
   '/post-operative-care-at-home': typeof PostOperativeCareAtHomeRoute
@@ -319,6 +328,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
+    | '/nursing-care-at-home-patna'
     | '/paralysis-care-at-home'
     | '/physiotherapy-at-home-patna'
     | '/post-operative-care-at-home'
@@ -352,6 +362,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
+    | '/nursing-care-at-home-patna'
     | '/paralysis-care-at-home'
     | '/physiotherapy-at-home-patna'
     | '/post-operative-care-at-home'
@@ -385,6 +396,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
+    | '/nursing-care-at-home-patna'
     | '/paralysis-care-at-home'
     | '/physiotherapy-at-home-patna'
     | '/post-operative-care-at-home'
@@ -419,6 +431,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   HomeNursingCarePatnaRoute: typeof HomeNursingCarePatnaRoute
   IcuSetupCriticalCareAtHomeRoute: typeof IcuSetupCriticalCareAtHomeRoute
+  NursingCareAtHomePatnaRoute: typeof NursingCareAtHomePatnaRoute
   ParalysisCareAtHomeRoute: typeof ParalysisCareAtHomeRoute
   PhysiotherapyAtHomePatnaRoute: typeof PhysiotherapyAtHomePatnaRoute
   PostOperativeCareAtHomeRoute: typeof PostOperativeCareAtHomeRoute
@@ -550,6 +563,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IcuSetupCriticalCareAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nursing-care-at-home-patna': {
+      id: '/nursing-care-at-home-patna'
+      path: '/nursing-care-at-home-patna'
+      fullPath: '/nursing-care-at-home-patna'
+      preLoaderRoute: typeof NursingCareAtHomePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/paralysis-care-at-home': {
       id: '/paralysis-care-at-home'
       path: '/paralysis-care-at-home'
@@ -675,6 +695,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   HomeNursingCarePatnaRoute: HomeNursingCarePatnaRoute,
   IcuSetupCriticalCareAtHomeRoute: IcuSetupCriticalCareAtHomeRoute,
+  NursingCareAtHomePatnaRoute: NursingCareAtHomePatnaRoute,
   ParalysisCareAtHomeRoute: ParalysisCareAtHomeRoute,
   PhysiotherapyAtHomePatnaRoute: PhysiotherapyAtHomePatnaRoute,
   PostOperativeCareAtHomeRoute: PostOperativeCareAtHomeRoute,
