@@ -48,7 +48,7 @@ function AmbulancePage() {
         <div className="container-site">
           <h2 className="text-xl font-bold">Related care</h2>
           <ul className="mt-4 flex flex-wrap gap-3">
-            {[["icu-setup-critical-care-at-home", "ICU Setup at Home"], ["doctor-visit-at-home-patna", "Doctor Consultation at Home"], ["home-nursing-care-patna", "Nursing Care at Home"]].map(([s, l]) => (
+            {[["icu-setup-critical-care-at-home", "ICU Setup at Home"], ["doctor-visit-at-home-patna", "Doctor Consultation at Home"], ["nursing-care-at-home-patna", "Nursing Care at Home"]].map(([s, l]) => (
               <li key={s}><a href={`/${s}`} className="inline-block rounded-full border bg-card px-4 py-2 text-sm font-semibold text-primary">{l}</a></li>
             ))}
           </ul>
