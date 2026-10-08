@@ -15,9 +15,9 @@ const groups = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="Life Save Home Care – home">
-      <img src={logoAsset.url} alt="" width={644} height={760} className="h-11 w-auto" aria-hidden="true" />
+      <img src={logoAsset.url} alt="" width={644} height={760} className="h-14 w-auto shrink-0 transition-transform duration-300 hover:scale-105 xl:h-[72px]" aria-hidden="true" />
       <span className="leading-tight">
-        <span className="block text-base font-extrabold tracking-tight">LIFE SAVE</span>
+        <span className="block whitespace-nowrap text-xl font-extrabold text-brand xl:text-2xl">LIFE SAVE</span>
         <span className="block text-xs font-medium text-muted-foreground">Home Care · Patna</span>
       </span>
     </Link>
@@ -36,9 +36,9 @@ export function Header() {
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
-        <div className="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
+        <div className="container-site flex h-20 items-center justify-between gap-4 xl:h-24">
           <Logo />
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
             <Link to="/" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>Home</Link>
             <Link to="/about-us" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>About Us</Link>
             {groups.map((g) => (
@@ -60,11 +60,11 @@ export function Header() {
             <Link to="/gallery" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Gallery</Link>
             <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Contact</Link>
           </nav>
-          <div className="hidden items-center gap-2 xl:flex">
+          <div className="hidden items-center gap-2 2xl:flex">
             <CallButton className="min-h-10 px-4" />
             <BookButton className="min-h-10 px-4" />
           </div>
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <a href={SITE.phoneTel} className="grid size-11 place-items-center rounded-full bg-emergency text-emergency-foreground" aria-label="Call now">
               <Phone className="size-5" aria-hidden="true" />
             </a>
@@ -74,7 +74,7 @@ export function Header() {
           </div>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="max-h-[75vh] overflow-y-auto border-t bg-card lg:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="max-h-[75vh] overflow-y-auto border-t bg-card xl:hidden">
             <div className="container-site space-y-1 py-4" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
               {[["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/blog", "Blog"], ["/gallery", "Gallery"], ["/contact", "Contact"]].map(([to, l]) => (
                 <a key={to} href={to} className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary">{l}</a>

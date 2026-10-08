@@ -113,6 +113,27 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("section-arrive");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08 });
+    const observeSections = () => {
+      document.querySelectorAll("#main section").forEach((section) => observer.observe(section));
+    };
+    observeSections();
+    const unsubscribe = router.subscribe("onResolved", () => {
+      requestAnimationFrame(observeSections);
+    });
+    return () => { observer.disconnect(); unsubscribe(); };
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>
