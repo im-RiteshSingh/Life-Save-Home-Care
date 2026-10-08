@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChevronDown, HeartPulse, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { byCategory } from "@/data/services";
 import { SITE } from "@/lib/site";
 import { BookButton, CallButton, WhatsAppButton } from "./Cta";
+import logoAsset from "@/assets/logo.png.asset.json";
 
 const groups = [
   { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
@@ -13,12 +14,10 @@ const groups = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2" aria-label="Life Save Home Care – home">
-      <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground">
-        <HeartPulse className="size-5" aria-hidden="true" />
-      </span>
+    <Link to="/" className="flex items-center gap-2.5" aria-label="Life Save Home Care – home">
+      <img src={logoAsset.url} alt="" width={644} height={760} className="h-11 w-auto" aria-hidden="true" />
       <span className="leading-tight">
-        <span className="block text-base font-extrabold tracking-tight">Life Save</span>
+        <span className="block text-base font-extrabold tracking-tight">LIFE SAVE</span>
         <span className="block text-xs font-medium text-muted-foreground">Home Care · Patna</span>
       </span>
     </Link>
