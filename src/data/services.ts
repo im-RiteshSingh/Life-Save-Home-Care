@@ -1,5 +1,5 @@
 export type Category = "home" | "ambulance" | "specialized";
-export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air" | "doctor" | "blood";
+export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air" | "doctor" | "blood" | "tracheostomy" | "wound" | "ryles" | "foley" | "vaccination" | "bedridden" | "postop" | "cancer" | "paralysis" | "dementia";
 export type Faq = { q: string; a: string };
 
 export type Service = {
@@ -306,6 +306,9 @@ export const services: Service[] = [
   },
 
   // Specialized
+  // (each specialized service has its own AI-generated illustrative photo)
+  ...(() => { return []; })(),
+  ...SPECIALIZED_PLACEHOLDER,
   ...(
     [
       ["tracheostomy-care-at-home", "Tracheostomy Care at Home", "Wind", "Routine tracheostomy tube care, cleaning and suction support at home.", ["Tube and stoma cleaning", "Suction support", "Dressing change", "Family guidance on safe care"], ["icu-setup-critical-care-at-home", "nursing-care-at-home-patna", "ambulance-services-patna"]],
@@ -328,7 +331,7 @@ export const services: Service[] = [
     intro: `${short} Life Save Home Care provides this service for patients in Patna as part of our home nursing support, following the treating doctor's advice.`,
     metaTitle: `${name} in Patna | Life Save Home Care`,
     metaDescription: `${short} Book ${name.toLowerCase()} in Patna — call or WhatsApp Life Save Home Care on +91 9771779715.`,
-    image: slug === "paralysis-care-at-home" ? "physio" : "nursing",
+    image: SPECIALIZED_IMAGES[slug] ?? "nursing",
     icon,
     confirmed: true,
     whoNeeds: [
