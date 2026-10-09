@@ -130,7 +130,7 @@ function Index() {
             <Link to="/specialized-care" className="font-semibold text-primary hover:underline">View specialized care →</Link>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {byCategory("specialized").map((s) => <ServiceCard key={s.slug} s={s} />)}
+            {byCategory("specialized").map((s) => <ServiceCard key={s.slug} s={s} showImage />)}
           </div>
         </div>
       </section>
