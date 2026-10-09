@@ -306,9 +306,6 @@ export const services: Service[] = [
   },
 
   // Specialized
-  // (each specialized service has its own AI-generated illustrative photo)
-  ...(() => { return []; })(),
-  ...SPECIALIZED_PLACEHOLDER,
   ...(
     [
       ["tracheostomy-care-at-home", "Tracheostomy Care at Home", "Wind", "Routine tracheostomy tube care, cleaning and suction support at home.", ["Tube and stoma cleaning", "Suction support", "Dressing change", "Family guidance on safe care"], ["icu-setup-critical-care-at-home", "nursing-care-at-home-patna", "ambulance-services-patna"]],
