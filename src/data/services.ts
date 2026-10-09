@@ -1,5 +1,5 @@
 export type Category = "home" | "ambulance" | "specialized";
-export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air";
+export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air" | "doctor" | "blood";
 export type Faq = { q: string; a: string };
 
 export type Service = {
@@ -150,7 +150,7 @@ export const services: Service[] = [
     metaTitle: "Doctor Consultation at Home in Patna | Home Consultation – Life Save",
     metaDescription:
       "Arrange a doctor visit at home in Patna for elderly check-ups, post-discharge follow-ups and routine consultations. Call Life Save Home Care.",
-    image: "nursing",
+    image: "doctor",
     icon: "UserRound",
     confirmed: true,
     whoNeeds: ["Elderly people who find travel difficult", "Bedridden patients", "Patients needing post-discharge follow-up", "Families wanting a routine health check at home"],
@@ -212,7 +212,7 @@ export const services: Service[] = [
     metaTitle: "Blood Test at Home in Patna | Sample Collection – Life Save",
     metaDescription:
       "Book blood test and diagnostic sample collection at home in Patna. Contact Life Save Home Care to check availability.",
-    image: "nursing",
+    image: "blood",
     icon: "TestTube",
     confirmed: true,
     whoNeeds: ["Elderly and bedridden patients", "Patients needing regular monitoring tests"],
