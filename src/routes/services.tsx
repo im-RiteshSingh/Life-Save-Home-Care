@@ -22,7 +22,7 @@ function ServicesPage() {
           <div className="container-site">
             <h2 className="text-2xl font-bold md:text-3xl">Home Healthcare Services</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {byCategory("home").map((s) => <ServiceCard key={s.slug} s={s} />)}
+              {byCategory("home").map((s) => <ServiceCard key={s.slug} s={s} showImage />)}
             </div>
           </div>
         </section>
@@ -30,7 +30,7 @@ function ServicesPage() {
         <div className="container-site">
           <h2 className="text-2xl font-bold md:text-3xl">Ambulance Services</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {byCategory("ambulance").map((s) => <ServiceCard key={s.slug} s={s} />)}
+            {byCategory("ambulance").map((s) => <ServiceCard key={s.slug} s={s} showImage />)}
           </div>
         </div>
       </section>
