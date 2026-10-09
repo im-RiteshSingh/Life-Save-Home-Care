@@ -1,5 +1,5 @@
 export type Category = "home" | "ambulance" | "specialized";
-export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air" | "doctor" | "blood";
+export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air" | "doctor" | "blood" | "tracheostomy" | "wound" | "ryles" | "foley" | "vaccination" | "bedridden" | "postop" | "cancer" | "paralysis" | "dementia";
 export type Faq = { q: string; a: string };
 
 export type Service = {
@@ -61,6 +61,19 @@ const HOME_NOT_INCLUDED = [
   "Medicines and consumables (unless agreed separately)",
   "Diagnosis or treatment outside the treating doctor's advice",
 ];
+
+const SPECIALIZED_IMAGES: Record<string, ImageKey> = {
+  "tracheostomy-care-at-home": "tracheostomy",
+  "wound-dressing-at-home": "wound",
+  "ryles-tube-feeding-at-home": "ryles",
+  "foley-catheterization-at-home": "foley",
+  "vaccination-at-home": "vaccination",
+  "bedridden-care-at-home": "bedridden",
+  "post-operative-care-at-home": "postop",
+  "cancer-care-at-home": "cancer",
+  "paralysis-care-at-home": "paralysis",
+  "dementia-care-at-home": "dementia",
+};
 
 export const services: Service[] = [
   {
@@ -328,7 +341,7 @@ export const services: Service[] = [
     intro: `${short} Life Save Home Care provides this service for patients in Patna as part of our home nursing support, following the treating doctor's advice.`,
     metaTitle: `${name} in Patna | Life Save Home Care`,
     metaDescription: `${short} Book ${name.toLowerCase()} in Patna — call or WhatsApp Life Save Home Care on +91 9771779715.`,
-    image: slug === "paralysis-care-at-home" ? "physio" : "nursing",
+    image: SPECIALIZED_IMAGES[slug] ?? "nursing",
     icon,
     confirmed: true,
     whoNeeds: [
