@@ -94,7 +94,7 @@ function Index() {
             <Link to="/services" className="font-semibold text-primary hover:underline">View all services →</Link>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {home.slice(0, 6).map((s) => <ServiceCard key={s.slug} s={s} />)}
+            {[...home, ...amb].map((s) => <ServiceCard key={s.slug} s={s} showImage />)}
           </div>
         </div>
       </section>
