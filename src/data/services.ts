@@ -62,6 +62,19 @@ const HOME_NOT_INCLUDED = [
   "Diagnosis or treatment outside the treating doctor's advice",
 ];
 
+const SPECIALIZED_IMAGES: Record<string, ImageKey> = {
+  "tracheostomy-care-at-home": "tracheostomy",
+  "wound-dressing-at-home": "wound",
+  "ryles-tube-feeding-at-home": "ryles",
+  "foley-catheterization-at-home": "foley",
+  "vaccination-at-home": "vaccination",
+  "bedridden-care-at-home": "bedridden",
+  "post-operative-care-at-home": "postop",
+  "cancer-care-at-home": "cancer",
+  "paralysis-care-at-home": "paralysis",
+  "dementia-care-at-home": "dementia",
+};
+
 export const services: Service[] = [
   {
     slug: "icu-setup-critical-care-at-home",
