@@ -10,11 +10,11 @@ import { ServiceCard } from "@/components/site/ServiceCard";
 import { FaqList, faqLd } from "@/components/site/FaqList";
 
 const faqs = [
-  { q: "What home healthcare services do you provide in Patna?", a: "We provide ICU setup at home, nursing care at home, doctor consultation at home, physiotherapy at home and blood tests at home, alongside road, train and air ambulance services. Contact us to confirm arrangements." },
+  { q: "What home healthcare services do you provide ?", a: "We provide ICU setup at home, nursing care at home, doctor consultation at home, physiotherapy at home and blood tests at home, alongside road, train and air ambulance services. Contact us to confirm arrangements." },
   { q: "How can I book a service?", a: "Call or WhatsApp +91 9771779715, or fill in the booking form. Our team will discuss the requirement and confirm availability." },
   { q: "Are services available 24/7?", a: "Our team can be reached 24/7 for healthcare and emergency assistance. Specific services are arranged subject to availability." },
   { q: "How much do your services cost?", a: "Charges depend on the service, the patient's condition and duration. Contact us for a clear quote based on your requirement." },
-  { q: "Which areas of Patna do you serve?", a: "We are based in Kankarbagh and serve families across Patna. Call us to confirm coverage for your locality." },
+  { q: "Which areas do you serve?", a: "We are based in Kankarbagh and serve families across Bihar. Call us to confirm coverage for your locality." },
   { q: "Is home care a replacement for hospital care?", a: "No. Home healthcare supports patients who are stable enough to be cared for at home. In an emergency, go to the nearest hospital or call 112." },
 ];
 
@@ -182,7 +182,7 @@ function Index() {
         <div className="container-site grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="text-3xl font-bold">Home Healthcare Services in Patna</h2>
-            <p className="mt-3 text-muted-foreground">Based in Kankarbagh, we support families across Patna, Bihar. Call to confirm coverage for your locality.</p>
+            <p className="mt-3 text-muted-foreground">Based in Kankarbagh, we support families across Bihar. Call to confirm coverage for your locality.</p>
             <ul className="mt-5 flex flex-wrap gap-2">{SERVICE_AREAS.map((a) => <li key={a} className="rounded-full bg-card px-3 py-1.5 text-sm">{a}</li>)}</ul>
             <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
               <MapPin className="size-5" aria-hidden="true" /> {SITE.addressLine1}, Patna-{SITE.postalCode}

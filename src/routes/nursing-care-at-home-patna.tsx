@@ -1,3 +1,4 @@
+import nursingBackground from "@/assets/nursing-hero.png";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
@@ -118,14 +119,30 @@ function NursingPage() {
         </div>
       </section>
 
-      <section className="py-12">
-        <div className="container-site max-w-3xl">
-          <H2>Reliable Nursing Care in the Comfort of Your Home</H2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">Recovery can feel easier at home when patients and families have dependable healthcare support. Life Save Home Care arranges nursing care at home in Patna for people who need help after a hospital stay, during recovery from surgery, in older age or with limited mobility.</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">Our aim is to make home healthcare comfortable and convenient while keeping each patient's individual needs at the centre of care.</p>
-          <a href="#request" className={`${ctaStyles.outline} mt-6`}>Talk to Our Care Team</a>
-        </div>
-      </section>
+      
+<section
+  className="relative overflow-hidden bg-cover bg-center py-12 md:py-16"
+  style={{ backgroundImage: `url(${nursingBackground})` }}
+>
+  <div className="absolute inset-0 bg-white/35" aria-hidden="true" />
+
+  <div className="container-site relative z-10 max-w-3xl rounded-2xl bg-white/80 p-6 shadow-sm md:p-8">
+    <H2>Reliable Nursing Care in the Comfort of Your Home</H2>
+
+    <p className="mt-4 leading-relaxed text-gray-700">
+      Recovery can feel easier at home when patients and families have dependable healthcare support. Life Save Home Care arranges nursing care at home in Patna for people who need help after a hospital stay, during recovery from surgery, in older age or with limited mobility.
+    </p>
+
+    <p className="mt-4 leading-relaxed text-gray-700">
+      Our aim is to make home healthcare comfortable and convenient while keeping each patient's individual needs at the centre of care.
+    </p>
+
+    <a href="#request" className={`${ctaStyles.outline} mt-6`}>
+      Talk to Our Care Team
+    </a>
+  </div>
+</section>
+
 
       <section className="bg-card py-14">
         <div className="container-site">

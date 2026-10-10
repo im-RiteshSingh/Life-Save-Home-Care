@@ -4,7 +4,7 @@ import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { byCategory } from "@/data/services";
 import { SITE } from "@/lib/site";
 import { BookButton, CallButton, WhatsAppButton } from "./Cta";
-import logoAsset from "@/assets/logo.png.asset.json";
+import logoAsset from "@/assets/logo.png";
 
 const groups = [
   { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
@@ -15,7 +15,7 @@ const groups = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="Life Save Home Care – home">
-      <img src={logoAsset.url} alt="" width={644} height={760} className="h-14 w-auto shrink-0 transition-transform duration-300 hover:scale-105 xl:h-[72px]" aria-hidden="true" />
+      <img src={logoAsset} alt="" width={644} height={760} className="h-14 w-auto shrink-0 transition-transform duration-300 hover:scale-105 xl:h-[72px]" aria-hidden="true" />
       <span className="leading-tight">
         <span className="block whitespace-nowrap text-xl font-extrabold text-brand xl:text-2xl">LIFE SAVE</span>
         <span className="block text-xs font-medium text-muted-foreground">Home Care · Patna</span>

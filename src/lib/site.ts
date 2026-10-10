@@ -28,15 +28,19 @@ export const DISCLAIMER =
   "Life Save Home Care provides healthcare support and coordination services. Medical services are subject to patient condition, professional assessment, service availability and applicable medical guidance. In an emergency, contact appropriate emergency medical services immediately.";
 
 export const SERVICE_AREAS = [
-  "Kankarbagh",
-  "Patliputra Colony",
-  "Rajendra Nagar",
-  "Boring Road",
-  "Bailey Road",
-  "Patna City",
-  "Danapur",
-  "Phulwarisharif",
-  "Saguna More",
+  "Patna",
+  "Muzaffarpur",
+  "Gaya",
+  "Bihar Sharif",
+  "Aara",
+  "Motihari",
+  "Bhagalpur",
+  "Darbhanga",
+  "Sitamarhi",
+  "Purnia",
+  "Begusarai",
+  "Chapra",
+  "Madhepura",
 ];
 
 export const localBusinessLd = {

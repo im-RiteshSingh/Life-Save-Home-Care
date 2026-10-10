@@ -3,6 +3,7 @@ export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "a
 export type Faq = { q: string; a: string };
 
 export type Service = {
+  cities?: string[];
   slug: string;
   name: string;
   h1: string;
@@ -76,247 +77,863 @@ const SPECIALIZED_IMAGES: Record<string, ImageKey> = {
 };
 
 export const services: Service[] = [
+  
+    
   {
     slug: "icu-setup-critical-care-at-home",
     name: "ICU Setup at Home",
-    h1: "ICU Setup at Home in Patna",
+    h1: "ICU Setup at Home in Patna – Critical Care Support",
     category: "home",
-    short: "Critical care support at home with monitoring equipment and trained staff.",
+    short:
+      "Home ICU arrangements with medical equipment, monitoring and nursing support based on the patient's needs.",
     intro:
-      "When a patient needs close monitoring but the doctor agrees that home care is suitable, we help families arrange a home ICU-style setup in Patna — with the required equipment, nursing support and coordination with the treating doctor.",
-    metaTitle: "ICU Setup at Home in Patna | Critical Care at Home – Life Save",
+      "Life Save Home Care helps families explore ICU-style care at home in Patna when the treating doctor considers home care appropriate. We coordinate the required monitoring equipment, nursing support and care arrangements according to the patient's condition and medical advice.",
+    metaTitle:
+      "ICU Setup at Home in Patna | Critical Care – Life Save Home Care",
     metaDescription:
-      "Arrange ICU setup and critical care at home in Patna with monitoring equipment, nursing support and doctor coordination. Call Life Save Home Care.",
+      "Explore ICU setup at home in Patna, including monitoring equipment, oxygen support and nursing arrangements based on medical advice. Contact Life Save Home Care.",
     image: "icu",
     icon: "HeartPulse",
     confirmed: true,
     whoNeeds: [
-      "Patients discharged from hospital who still need close monitoring",
-      "Long-term bedridden patients with oxygen or tracheostomy needs",
-      "Elderly patients whose doctor advises critical care at home",
-      "Families wanting a loved one to recover in familiar surroundings",
+      "Patients returning home after hospital treatment who still require close monitoring",
+      "Patients who need prescribed oxygen or respiratory support",
+      "Bedridden patients who require ongoing nursing care",
+      "Patients recovering after major surgery, when home care is approved by their treating doctor",
+      "Families exploring critical care support for an eligible patient at home",
     ],
     provides: [
-      { title: "Monitoring setup", text: "Patient monitor, oxygen support and other equipment as advised by the doctor." },
-      { title: "Nursing & monitoring", text: "Nursing staff to watch vitals, give care as prescribed and keep records." },
-      { title: "Oxygen & suction support", text: "Oxygen concentrator or cylinder and suction support where required." },
-      { title: "Tracheostomy support", text: "Routine tracheostomy care by trained nursing staff." },
-      { title: "Doctor coordination", text: "Regular updates to the treating doctor and doctor visits when needed." },
-      { title: "Emergency escalation", text: "A clear plan for hospital transfer and ambulance support if the condition changes." },
+      {
+        title: "Patient monitoring equipment",
+        text: "Monitoring equipment can be discussed and arranged according to the patient's condition and the treating doctor's recommendations.",
+      },
+      {
+        title: "Nursing care and observation",
+        text: "Nursing support for prescribed care, observation and recording relevant vital signs, according to the agreed care plan.",
+      },
+      {
+        title: "Oxygen and suction support",
+        text: "Oxygen and suction equipment may be arranged when required, prescribed or advised by the treating medical team, subject to availability.",
+      },
+      {
+        title: "Ventilator support enquiries",
+        text: "Discuss ventilator requirements with our team. Suitability, equipment and trained support must be confirmed before arranging care.",
+      },
+      {
+        title: "Tracheostomy care",
+        text: "Nursing support for routine tracheostomy care when included in the agreed care plan and provided by appropriately trained staff.",
+      },
+      {
+        title: "Doctor coordination and escalation planning",
+        text: "Coordinate care requirements with the treating doctor and discuss a plan for obtaining hospital care if the patient's condition worsens.",
+      },
     ],
-    options: ["Basic home ICU", "Ventilator-support setup (on doctor's advice)", "Post-surgery critical care", "Elderly critical care", "Short-term critical care"],
-    included: ["Requirement discussion with family", "Equipment arrangement as agreed", "Nursing shifts as agreed", "Family guidance on daily care"],
+    options: [
+      "Basic home ICU arrangement",
+      "Ventilator-support enquiry",
+      "Post-surgery critical care support",
+      "Elderly patient care",
+      "Short-term critical care support",
+    ],
+    included: [
+      "Discussion of the patient's care requirements",
+      "Equipment arrangements as agreed and confirmed",
+      "Nursing shifts according to the confirmed care plan",
+      "Guidance for family members on the agreed daily care routine",
+    ],
     notIncluded: HOME_NOT_INCLUDED,
     faqs: [
-      { q: "Do you provide ICU setup at home in Patna?", a: "Yes. We help arrange an ICU-style setup at home when the treating doctor considers home care suitable. The exact equipment and staffing depend on the patient's condition." },
-      { q: "Is home ICU the same as a hospital ICU?", a: "No. Home ICU care supports stable patients who need monitoring. Patients who need emergency procedures or intensive hospital treatment should remain in, or be moved to, a hospital." },
-      { q: "How much does ICU setup at home cost?", a: "Cost depends on equipment, the number of nursing shifts and duration. Call or WhatsApp us for a quote based on your requirement." },
+      {
+        q: "Can I arrange ICU setup at home in Patna?",
+        a: "You can contact Life Save Home Care to discuss the patient's condition, prescribed equipment and nursing requirements. Home care should be arranged only after the treating doctor determines that it is appropriate.",
+      },
+      {
+        q: "What equipment may be needed for a home ICU?",
+        a: "Depending on the patient's needs, equipment may include a hospital bed, patient monitor, oxygen equipment or suction equipment. Ventilator support and other requirements must be assessed and confirmed separately.",
+      },
+      {
+        q: "Is a home ICU the same as a hospital ICU?",
+        a: "No. Home care cannot provide every facility available in a hospital ICU. Patients who need emergency intervention or intensive hospital treatment should receive care at an appropriate hospital.",
+      },
+      {
+        q: "How much does ICU setup at home cost?",
+        a: "The cost depends on the equipment required, nursing hours, duration and the patient's care needs. Contact us for a quote after discussing the requirements.",
+      },
+      {
+        q: "Can ventilator support be arranged at home?",
+        a: "Contact us to discuss the requirement. Ventilator arrangements depend on medical assessment, equipment and trained staff availability. The treating doctor must guide the care plan.",
+      },
     ],
-    related: ["nursing-care-at-home-patna", "doctor-visit-at-home-patna"],
+    related: [
+      "nursing-care-at-home-patna",
+      "doctor-visit-at-home-patna",
+      "tracheostomy-care-at-home",
+    ],
   },
+
+  
   {
     slug: "nursing-care-at-home-patna",
     name: "Nursing Care at Home",
-    h1: "Home Nursing Care Services in Patna",
+    h1: "Professional Nursing Care at Home in Patna",
     category: "home",
-    short: "Nurses at home for post-surgery, chronic illness and daily health needs.",
+    short:
+      "Professional home nursing support for elderly patients, post-surgery recovery, chronic illnesses and bedridden patients.",
     intro:
-      "Our home nursing service brings nursing staff to your home in Patna for patients who need regular medical attention — after surgery, during long illness, or for elderly family members who need daily support.",
-    metaTitle: "Home Nursing Care in Patna | Nurse at Home – Life Save Home Care",
+      "Life Save Home Care helps families arrange nursing care at home in Patna for patients who need medical attention and day-to-day support. Whether your loved one is recovering after hospital discharge, managing a long-term illness or needs assistance while bedridden, we help you discuss suitable nursing arrangements based on the patient's condition and care requirements.",
+    metaTitle:
+      "Nursing Care at Home in Patna | Home Nurse Services – Life Save",
     metaDescription:
-      "Book home nursing care in Patna: 8, 12 and 24-hour nursing shifts for post-surgery, elderly and bedridden patients. Call or WhatsApp Life Save Home Care.",
+      "Looking for nursing care at home in Patna? Explore 8, 12 and 24-hour nursing options for elderly, bedridden and post-surgery patients. Call Life Save Home Care.",
     image: "nursing",
     icon: "Stethoscope",
     confirmed: true,
     whoNeeds: [
       "Patients recovering after surgery or hospital discharge",
-      "Bedridden patients needing regular nursing attention",
-      "People living with chronic conditions",
-      "Elderly family members needing medication and vital checks",
+      "Elderly patients who need regular nursing assistance",
+      "Bedridden patients requiring personal care and repositioning",
+      "Patients living with chronic illnesses who need ongoing support",
+      "Patients who require prescribed medication assistance and vital-sign monitoring",
+      "Families seeking nursing support for doctor-recommended care at home",
     ],
     provides: [
-      { title: "Vital monitoring", text: "Regular checks of BP, pulse, temperature, oxygen and sugar levels as advised." },
-      { title: "Medication support", text: "Giving medicines on time as per the prescription." },
-      { title: "Wound & catheter care", text: "Dressing, catheter care and related nursing procedures." },
-      { title: "Personal hygiene", text: "Help with bathing, changing and positioning to prevent bed sores." },
-      { title: "Chronic disease support", text: "Day-to-day support for diabetes, heart and lung conditions." },
-      { title: "Family updates", text: "Keeping the family and treating doctor informed about progress." },
+      {
+        title: "Vital Sign Monitoring",
+        text:
+          "Monitoring blood pressure, pulse, temperature, oxygen saturation and blood sugar when required and according to the care plan.",
+      },
+      {
+        title: "Medication Assistance",
+        text:
+          "Support with prescribed medicines according to the treating doctor's instructions and the nurse's professional scope of practice.",
+      },
+      {
+        title: "Post-Surgery Nursing Care",
+        text:
+          "Assistance with recovery routines, observation and wound-care needs according to the discharge instructions and prescribed care plan.",
+      },
+      {
+        title: "Wound and Catheter Care",
+        text:
+          "Nursing assistance with wound dressings and catheter-related care when clinically appropriate and provided by qualified staff.",
+      },
+      {
+        title: "Personal Hygiene and Bedside Care",
+        text:
+          "Help with bathing, changing clothes, toileting, comfortable positioning and skin care for patients who need bedside assistance.",
+      },
+      {
+        title: "Elderly and Chronic Illness Support",
+        text:
+          "Regular care and observation for elderly patients and people living with long-term conditions, based on their individual needs.",
+      },
+      {
+        title: "Bedridden Patient Care",
+        text:
+          "Assistance with daily routines, repositioning and pressure-area care to help reduce the risk of bed sores.",
+      },
+      {
+        title: "Care Updates for Families",
+        text:
+          "Communication with family members about routine care and notable changes, with escalation to the treating medical team when needed.",
+      },
     ],
-    options: ["24-hour nursing care", "12-hour nursing care", "8-hour nursing care", "Post-surgery nursing", "Bedridden patient nursing", "Critical care nursing"],
-    included: ["Care plan discussion", "Nursing shift as agreed", "Daily care record", "Replacement coordination when needed"],
+    options: [
+      "8-hour nursing care",
+      "12-hour nursing care",
+      "24-hour nursing care",
+      "Post-surgery nursing care",
+      "Elderly patient nursing care",
+      "Bedridden patient care",
+      "Critical care nursing enquiries",
+    ],
+    included: [
+      "Discussion of the patient's condition and care requirements",
+      "Nursing shift arrangements as agreed and confirmed",
+      "Routine care records according to the agreed service",
+      "Coordination regarding staffing changes when available",
+      "Care assistance based on the confirmed care plan",
+    ],
     notIncluded: HOME_NOT_INCLUDED,
     faqs: [
-      { q: "How can I book a home nurse in Patna?", a: "Call or WhatsApp us on +91 9771779715, or use the booking form. Share the patient's condition and the shift you need, and we will coordinate the next steps." },
-      { q: "Which nursing shifts are available?", a: "We generally arrange 8-hour, 12-hour and 24-hour shifts. Availability depends on the requirement and location." },
-      { q: "Can the nurse stay at our home?", a: "For 24-hour care, live-in arrangements can be discussed. Please share your requirement so we can confirm." },
+      {
+        q: "How can I book nursing care at home in Patna?",
+        a:
+          "Call or WhatsApp Life Save Home Care at +91 9771779715. Share the patient's condition, location and preferred nursing shift so the team can discuss your requirements and confirm availability.",
+      },
+      {
+        q: "What nursing shifts are available?",
+        a:
+          "You can enquire about 8-hour, 12-hour and 24-hour nursing arrangements. Actual availability depends on the patient's needs, location and staffing.",
+      },
+      {
+        q: "Can I arrange a nurse for an elderly family member?",
+        a:
+          "Yes, you can enquire about home nursing support for elderly family members who need assistance with prescribed care, routine observation, personal hygiene or recovery.",
+      },
+      {
+        q: "Is home nursing available for bedridden patients?",
+        a:
+          "You can discuss nursing support for bedridden patients, including personal hygiene, repositioning, skin care and other tasks included in the agreed care plan.",
+      },
+      {
+        q: "Can I arrange nursing care after surgery?",
+        a:
+          "Yes, you can enquire about post-surgery nursing care at home. Share the discharge instructions and the treating doctor's recommendations so the required support can be discussed.",
+      },
+      {
+        q: "How much does home nursing care cost in Patna?",
+        a:
+          "The cost depends on the nursing shift, duration, patient's care needs and staff requirements. Contact Life Save Home Care for a quote based on your specific requirements.",
+      },
+      {
+        q: "Does home nursing replace hospital care?",
+        a:
+          "No. Home nursing is suitable only when the patient's condition can be safely managed at home. Patients who need emergency treatment or hospital-level intensive care should receive appropriate medical attention.",
+      },
     ],
-    related: ["icu-setup-critical-care-at-home", "physiotherapy-at-home-patna"],
+    related: [
+      "icu-setup-critical-care-at-home",
+      "physiotherapy-at-home-patna",
+    ],
   },
+
+    
+  
+    {
+  slug: "doctor-visit-at-home-patna",
+  name: "Doctor Consultation at Home",
+  h1: "Doctor Consultation at Home in Patna",
+
+  category: "home",
+
+  short:
+    "Book a doctor visit at home in Patna for routine check-ups, elderly care and post-hospital follow-ups.",
+
+  intro:
+    "Life Save Home Care helps patients and families arrange doctor consultations at home in Patna. Whether an elderly family member has difficulty travelling, a patient needs a post-discharge follow-up, or you require a routine health assessment, we help you enquire about a suitable home visit based on your needs and doctor availability.",
+
+  metaTitle:
+    "Doctor Consultation at Home in Patna | Life Save Home Care",
+
+  metaDescription:
+    "Arrange a doctor consultation at home in Patna for elderly health check-ups, routine assessments and post-discharge follow-ups. Contact Life Save Home Care to enquire.",
+
+  image: "doctor",
+  icon: "UserRound",
+  confirmed: true,
+
+  whoNeeds: [
+    "Elderly people who find travelling to a clinic difficult",
+    "Bedridden patients who need a medical consultation at home",
+    "Patients requiring follow-up after hospital discharge",
+    "People seeking routine health assessments at home",
+    "Families looking for convenient medical consultations for loved ones",
+  ],
+
+  provides: [
+    {
+      title: "General Physician Consultation",
+      text:
+        "Arrange a home visit for assessment of common health concerns and medical advice, subject to availability.",
+    },
+    {
+      title: "Post-Discharge Follow-Up",
+      text:
+        "Follow-up consultations to review recovery after a hospital stay and discuss the next steps in care.",
+    },
+    {
+      title: "Elderly Health Check-Ups",
+      text:
+        "Home consultations for senior citizens who may need assistance travelling to a clinic.",
+    },
+    {
+      title: "Specialist Consultation Enquiry",
+      text:
+        "Tell us which specialist you need, and our team can check whether a home visit can be arranged.",
+    },
+  ],
+
+  included: [
+    "Doctor consultation at home, subject to availability",
+    "Review of existing medical reports and prescriptions",
+    "Medical advice and recommendations for further care",
+  ],
+
+  notIncluded: [
+    "Emergency medical treatment",
+    "Medicines, laboratory tests and additional procedures, which may incur separate charges",
+    "Guaranteed diagnosis, treatment outcome or recovery",
+  ],
+
+  faqs: [
+    {
+      q: "Can I book a doctor consultation at home in Patna?",
+      a:
+        "Yes, you can contact Life Save Home Care to enquire about a doctor visit at home in Patna. Visits depend on your requirements and doctor availability.",
+    },
+    {
+      q: "Can elderly or bedridden patients receive a home consultation?",
+      a:
+        "You can enquire about home consultations for elderly people, bedridden patients and others who find travelling difficult. Availability depends on the patient's needs and the doctor.",
+    },
+    {
+      q: "Can I arrange a follow-up after hospital discharge?",
+      a:
+        "Yes, you can enquire about a follow-up consultation to review recovery and discuss further care after hospital discharge.",
+    },
+    {
+      q: "Can I request a specialist doctor?",
+      a:
+        "Please tell us which specialty you require. Our team can check whether a suitable specialist home visit is available.",
+    },
+    {
+      q: "When should I go to a hospital instead of booking a home visit?",
+      a:
+        "For chest pain, severe breathing difficulty, unconsciousness, severe bleeding or signs of stroke, seek emergency medical care immediately rather than waiting for a home consultation.",
+    },
+  ],
+
+  related: [
+    "nursing-care-at-home-patna",
+    "blood-test-at-home-patna",
+    "physiotherapy-at-home-patna",
+  ],
+},
+  
   {
-    slug: "doctor-visit-at-home-patna",
-    name: "Doctor Consultation at Home",
-    h1: "Doctor Consultation at Home in Patna",
-    category: "home",
-    short: "Doctor consultations at home for routine check-ups and follow-ups.",
-    intro:
-      "For patients who find it difficult to travel, we arrange doctor visits at home in Patna for routine assessments, post-discharge follow-ups and elderly health check-ups.",
-    metaTitle: "Doctor Consultation at Home in Patna | Home Consultation – Life Save",
-    metaDescription:
-      "Arrange a doctor visit at home in Patna for elderly check-ups, post-discharge follow-ups and routine consultations. Call Life Save Home Care.",
-    image: "doctor",
-    icon: "UserRound",
-    confirmed: true,
-    whoNeeds: ["Elderly people who find travel difficult", "Bedridden patients", "Patients needing post-discharge follow-up", "Families wanting a routine health check at home"],
-    provides: [
-      { title: "General physician visit", text: "Consultation at home for common health concerns." },
-      { title: "Post-discharge follow-up", text: "Review of recovery after a hospital stay." },
-      { title: "Elderly health consultation", text: "Routine check-ups for senior family members." },
-      { title: "Specialist opinion", text: "Specialist visits can be enquired about, subject to availability." },
-    ],
-    included: ["Consultation at home", "Review of existing reports", "Advice on next steps"],
-    notIncluded: ["Emergency treatment", "Medicines and tests (charged separately)", "Guaranteed diagnosis or outcome"],
-    faqs: [
-      { q: "Do you provide doctor visits at home?", a: "Yes, we arrange doctor visits at home in Patna, subject to doctor availability." },
-      { q: "When should I go to a hospital instead?", a: "For chest pain, breathing difficulty, unconsciousness, severe bleeding or stroke signs, go to the nearest hospital or call emergency services immediately." },
-      { q: "Can I book a specialist?", a: "Please tell us the specialty you need and we will let you know whether a home visit can be arranged." },
-    ],
-    related: ["nursing-care-at-home-patna", "blood-test-at-home-patna", "physiotherapy-at-home-patna"],
-  },
+  slug: "physiotherapy-at-home-patna",
+  name: "Physiotherapy at Home",
+  h1: "Physiotherapy at Home in Patna – Expert Care at Your Doorstep",
+  category: "home",
+  short:
+    "Personalised home physiotherapy for stroke recovery, post-surgery rehabilitation, joint pain, back pain and improved mobility.",
+
+  intro:
+    "Life Save Home Care provides physiotherapy at home in Patna for patients who need support with movement, strength, balance and everyday activities. Home sessions are planned according to the patient's condition, comfort and rehabilitation goals. Whether recovering after surgery, managing joint pain or working towards better mobility after a stroke, a physiotherapist can help create a suitable exercise plan following an initial assessment and medical advice.",
+
+  metaTitle:
+    "Physiotherapy at Home in Patna | Home Physiotherapist – Life Save",
+
+  metaDescription:
+    "Looking for physiotherapy at home in Patna? Get personalised home physiotherapy for stroke rehabilitation, post-surgery recovery, back pain, joint pain and elderly mobility. Contact Life Save Home Care.",
+
+  image: "physio",
+  icon: "Activity",
+  confirmed: true,
+
+  whoNeeds: [
+    "Patients recovering from stroke or paralysis",
+    "Patients needing rehabilitation after knee, hip or spine surgery",
+    "People experiencing back, neck, muscle or joint pain",
+    "Elderly people who need help with walking, balance or mobility",
+    "Patients recovering from injuries or prolonged illness",
+    "People who find travelling to a physiotherapy clinic difficult",
+  ],
+
+  provides: [
+    {
+      title: "Initial Physiotherapy Assessment",
+      text: "Review of mobility, strength, balance, pain and rehabilitation goals to help plan appropriate sessions.",
+    },
+    {
+      title: "Personalised Exercise Programme",
+      text: "Exercises selected according to the patient's condition, abilities and stage of recovery.",
+    },
+    {
+      title: "Stroke Rehabilitation Support",
+      text: "Movement, balance and functional exercises as appropriate, following the treating doctor's recommendations.",
+    },
+    {
+      title: "Post-Surgery Rehabilitation",
+      text: "Guided rehabilitation exercises following procedures such as knee or hip surgery, according to medical advice.",
+    },
+    {
+      title: "Pain and Mobility Management",
+      text: "Suitable exercises and movement guidance for back pain, neck pain, joint stiffness and reduced mobility.",
+    },
+    {
+      title: "Strength and Balance Training",
+      text: "Exercises designed to support stability, walking and everyday activities where appropriate.",
+    },
+    {
+      title: "Home Exercise Guidance",
+      text: "Instructions for suitable exercises that patients or caregivers can practise between sessions.",
+    },
+    {
+      title: "Progress Monitoring",
+      text: "Periodic review of movement, exercise tolerance and rehabilitation goals, with adjustments when needed.",
+    },
+  ],
+
+  options: [
+    "Physiotherapy after surgery",
+    "Stroke and neurological rehabilitation",
+    "Orthopaedic physiotherapy",
+    "Back and neck pain management",
+    "Joint stiffness and mobility exercises",
+    "Elderly mobility and balance training",
+    "Injury recovery support",
+    "Daily, alternate-day or weekly sessions, subject to assessment and availability",
+  ],
+
+  
+
+  faqs: [
+    {
+      q: "Do you provide physiotherapy at home in Patna?",
+      a: "Home physiotherapy can be arranged through Life Save Home Care in Patna, subject to service availability. Contact our team to discuss the patient's needs and arrange an assessment.",
+    },
+    {
+      q: "Which conditions can benefit from home physiotherapy?",
+      a: "Home physiotherapy may support rehabilitation after a stroke or surgery, recovery from certain injuries, management of joint stiffness and improvement in strength, balance and mobility. The appropriate treatment depends on an individual assessment.",
+    },
+    {
+      q: "How many physiotherapy sessions will be required?",
+      a: "The number of sessions depends on the patient's condition, goals and progress. A physiotherapist can recommend a suitable schedule after assessing the patient.",
+    },
+    {
+      q: "Can physiotherapy help after a stroke?",
+      a: "Physiotherapy is often an important part of stroke rehabilitation. Exercises may focus on movement, balance and everyday activities. Treatment should be tailored to the patient and coordinated with the treating medical team.",
+    },
+    {
+      q: "Is home physiotherapy suitable for elderly patients?",
+      a: "It may be suitable for older adults who need help with mobility, balance, strength or movement. The exercise plan should be adapted to their abilities and safety needs.",
+    },
+    {
+      q: "What should we prepare before the physiotherapist arrives?",
+      a: "Keep relevant medical reports, prescriptions and discharge summaries available. Prepare a clear, well-lit space for exercises and inform the physiotherapist about any pain, movement restrictions or recent surgery.",
+    },
+  ],
+
+  related: ["nursing-care-at-home-patna"],
+},
+ {
+  slug: "blood-test-at-home-patna",
+  name: "Blood Test at Home",
+  h1: "Blood Test at Home in Patna – Convenient Sample Collection",
+  category: "home",
+
+  short:
+    "Convenient home blood sample collection for prescribed diagnostic tests, subject to availability.",
+
+  intro:
+    "Life Save Home Care helps arrange blood sample collection at home in Patna for patients who prefer the convenience of testing at home. This service can be useful for elderly individuals, bedridden patients and people who need regular health monitoring. Share your doctor's prescription and required tests with our team so we can confirm availability, collection arrangements and any preparation needed before the sample is collected.",
+
+  metaTitle:
+    "Blood Test at Home in Patna | Home Sample Collection – Life Save",
+
+  metaDescription:
+    "Looking for a blood test at home in Patna? Contact Life Save Home Care to arrange home blood sample collection for prescribed diagnostic tests, subject to availability.",
+
+  image: "blood",
+  icon: "TestTube",
+  confirmed: true,
+
+  whoNeeds: [
+    "Elderly people who find travelling to a diagnostic centre difficult",
+    "Bedridden patients who need diagnostic testing",
+    "Patients requiring regular blood tests for health monitoring",
+    "People recovering at home who need prescribed tests",
+    "Busy individuals seeking convenient home sample collection",
+  ],
+
+  provides: [
+    {
+      title: "Home Blood Sample Collection",
+      text: "Arrange blood sample collection at home, subject to service availability and the required test.",
+    },
+    {
+      title: "Prescription-Based Testing",
+      text: "Share the doctor's prescription or test list so the required collection arrangements can be confirmed.",
+    },
+    {
+      title: "Collection Scheduling",
+      text: "Coordinate a suitable collection time with the team, subject to availability.",
+    },
+    {
+      title: "Test Preparation Guidance",
+      text: "Check whether fasting or any other preparation is required for your prescribed tests before sample collection.",
+    },
+    {
+      title: "Sample Handling",
+      text: "Sample collection and handling should follow the applicable diagnostic laboratory procedures.",
+    },
+  ],
+
+  options: [
+    "Routine blood tests",
+    "Blood sugar testing",
+    "Complete blood count (CBC)",
+    "Lipid profile",
+    "Thyroid function tests",
+    "Kidney and liver function tests",
+    "Other doctor-prescribed blood tests, subject to availability",
+  ],
+
+  faqs: [
+    {
+      q: "Can I book a blood test at home in Patna?",
+      a: "You can contact Life Save Home Care to enquire about home blood sample collection in Patna. Availability depends on the requested tests and collection arrangements.",
+    },
+    {
+      q: "Which blood tests can be collected at home?",
+      a: "Routine blood tests and other prescribed diagnostic tests may be available. Share your prescription or test list with the team to confirm which tests can be arranged.",
+    },
+    {
+      q: "Do I need to fast before a blood test?",
+      a: "Some blood tests require fasting, while others do not. Follow your doctor's or diagnostic laboratory's instructions for the specific tests prescribed to you.",
+    },
+    {
+      q: "Is home blood sample collection suitable for elderly patients?",
+      a: "Home sample collection can be convenient for elderly people and patients with limited mobility who find travelling to a diagnostic centre difficult, subject to availability.",
+    },
+    {
+      q: "When will I receive my blood test reports?",
+      a: "Report turnaround times depend on the tests and the diagnostic laboratory. Confirm the expected reporting time when arranging your collection.",
+    },
+    {
+      q: "What information should I provide when booking?",
+      a: "Share the patient's location in Patna, the doctor's prescription or required test list, and any preparation instructions you have received. The team can then confirm the available arrangements.",
+    },
+  ],
+
+  related: [
+    "doctor-visit-at-home-patna",
+    "nursing-care-at-home-patna",
+  ],
+},
   {
-    slug: "physiotherapy-at-home-patna",
-    name: "Physiotherapy at Home",
-    h1: "Physiotherapy at Home in Patna",
-    category: "home",
-    short: "Personalised home rehab for stroke, surgery, injury and chronic pain.",
-    intro:
-      "Home physiotherapy helps patients in Patna regain strength and mobility without travelling to a clinic. Sessions are planned after an initial assessment and adjusted as the patient progresses.",
-    metaTitle: "Physiotherapy at Home in Patna | Home Physio – Life Save Home Care",
-    metaDescription:
-      "Book physiotherapy at home in Patna for stroke recovery, post-surgery rehab, joint and back pain and elderly mobility. Call Life Save Home Care.",
-    image: "physio",
-    icon: "Activity",
-    confirmed: true,
-    whoNeeds: ["Stroke and paralysis patients", "Patients after knee, hip or spine surgery", "People with back, neck or joint pain", "Elderly people with reduced mobility"],
-    provides: [
-      { title: "Initial assessment", text: "Understanding the condition, pain and mobility goals." },
-      { title: "Personal exercise plan", text: "Exercises planned for the patient's condition and stage." },
-      { title: "Mobility & balance training", text: "Safe walking, transfers and balance work." },
-      { title: "Strengthening", text: "Gradual strengthening to support daily activities." },
-      { title: "Home exercise guidance", text: "Simple exercises the family can help with between sessions." },
-      { title: "Progress tracking", text: "Regular review and updates to the plan." },
-    ],
-    options: ["Post-surgery physiotherapy", "Stroke rehabilitation", "Orthopaedic physiotherapy", "Back & neck pain", "Elderly mobility", "Daily, alternate-day or weekly sessions"],
-    notIncluded: ["Surgical or medical treatment", "Guaranteed recovery timelines"],
-    faqs: [
-      { q: "Do you provide physiotherapy at home in Patna?", a: "Yes. A physiotherapist visits your home and sessions are planned after an initial assessment." },
-      { q: "How many sessions will be needed?", a: "It depends on the condition and progress. The physiotherapist will suggest a plan after assessment." },
-      { q: "Can physiotherapy help after a stroke?", a: "Physiotherapy is commonly part of stroke rehabilitation. Progress varies for each patient and should follow the treating doctor's advice." },
-    ],
-    related: ["nursing-care-at-home-patna"],
-  },
+  slug: "road-ambulance-patna",
+  name: "Road Ambulance Service",
+  h1: "24/7 Road Ambulance Service in Patna – ALS & Patient Transport",
+  category: "ambulance",
+  short:
+    "24/7 road ambulance service in Patna for emergency transport, hospital transfers, and patient transportation with oxygen support when required.",
+  intro:
+    "Life Save Home Care provides 24/7 road ambulance booking services in Patna for patients who need assistance during transportation. Whether you need an ambulance for emergency hospital transport, a hospital-to-hospital transfer, or discharge from hospital to home, contact our team at any time. Share the patient's condition, pickup location, destination, and medical support requirements so we can help arrange a suitable ambulance.",
+
+  metaTitle:
+    "24/7 Road Ambulance Service in Patna | ALS Ambulance | Life Save Home Care",
+  metaDescription:
+    "Need a road ambulance in Patna? Contact Life Save Home Care 24/7 for emergency transport, hospital transfers, discharge-to-home journeys, and ALS ambulance enquiries. Call +91 9771779715.",
+
+  image: "ambulance",
+  icon: "Ambulance",
+  confirmed: true,
+
+  whoNeeds: [
+    "Patients who need transportation between hospitals",
+    "Patients being discharged from hospital and returning home",
+    "Bedridden or mobility-limited patients who cannot travel comfortably by car",
+    "Patients who require stretcher transport or oxygen support during travel",
+    "Families arranging planned or outstation patient transfers",
+    "Patients requiring ambulance booking assistance at any time of day or night",
+  ],
+
+  provides: [
+    {
+      title: "24/7 Road Ambulance Service",
+      text: "Contact our team at any time to enquire about road ambulance arrangements in Patna. Ambulance type and dispatch availability should be confirmed when booking.",
+    },
+    {
+      title: "Emergency Patient Transport",
+      text: "Enquire about ambulance transport when a patient needs prompt medical attention. In a life-threatening emergency, call 112 or the appropriate local emergency service without delay.",
+    },
+    {
+      title: "Hospital-to-Hospital Transfer",
+      text: "Arrange road transport for patients moving between hospitals in Patna or to another destination, based on the patient's needs and confirmed availability.",
+    },
+    {
+      title: "Hospital Discharge to Home",
+      text: "Arrange transportation from hospital to home for patients who need assistance travelling after discharge, including stretcher transport where available.",
+    },
+    {
+      title: "Oxygen Support",
+      text: "Oxygen-equipped ambulance options may be available when required. Share the patient's oxygen needs during booking so the appropriate arrangements can be confirmed.",
+    },
+    {
+      title: "ALS Ambulance Service",
+      text: "For patients who may need Advanced Life Support during transport, discuss the patient's condition and medical support requirements with our team to confirm a suitable ambulance.",
+    },
+    {
+      title: "Outstation Patient Transfers",
+      text: "Enquire about longer-distance road ambulance journeys. Share the pickup location, destination, patient condition, and preferred travel time to confirm coverage and arrangements.",
+    },
+  ],
+
+  steps: AMB_STEPS,
+  preparation: AMB_PREP,
+
+  faqs: [
+    {
+      q: "Is road ambulance service available 24/7 in Patna?",
+      a: "Yes, road ambulance booking assistance is available 24/7. Call or WhatsApp +91 9771779715 with the pickup location, destination, patient's condition, and medical support requirements. Confirm the ambulance type and dispatch availability when booking.",
+    },
+    {
+      q: "How do I book a road ambulance in Patna?",
+      a: "Call or WhatsApp +91 9771779715 at any time. Share the pickup address, destination, patient's condition, preferred timing, and any stretcher or oxygen requirements.",
+    },
+    {
+      q: "Do you provide ALS ambulance services in Patna?",
+      a: "You can enquire about Advanced Life Support ambulance arrangements. Share the patient's condition and required medical support so our team can confirm availability and suitability.",
+    },
+    {
+      q: "Can I arrange an ambulance for hospital discharge?",
+      a: "Yes, you can enquire about transport from hospital to home. Mention the patient's mobility, whether stretcher transport is required, the destination, and the preferred pickup time.",
+    },
+    {
+      q: "Is oxygen support available in a road ambulance?",
+      a: "Oxygen-equipped ambulance options may be available. Tell the team about the patient's oxygen requirements when booking so availability can be confirmed.",
+    },
+    {
+      q: "Can I book a road ambulance for an outstation transfer?",
+      a: "Outstation transport can be enquired about. Provide the pickup location, destination, patient's condition, and preferred travel time so coverage and arrangements can be confirmed.",
+    },
+    {
+      q: "What details should I provide when booking?",
+      a: "Provide the patient's condition, pickup and drop-off addresses, contact number, preferred timing, mobility needs, and any oxygen or medical-support requirements.",
+    },
+    {
+      q: "What should I do in a life-threatening emergency?",
+      a: "Call 112 or the appropriate local emergency service immediately. Do not delay emergency medical care while waiting for a private ambulance arrangement.",
+    },
+  ],
+
+  related: [
+    "train-ambulance-patna",
+    "air-ambulance-patna",
+    "icu-setup-critical-care-at-home",
+    "nursing-care-at-home-patna",
+  ],
+},
+  
   {
-    slug: "blood-test-at-home-patna",
-    name: "Blood Test at Home",
-    h1: "Blood Test & Sample Collection at Home in Patna",
-    category: "home",
-    short: "Blood sample collection at home for prescribed diagnostic tests.",
-    intro:
-      "We arrange blood sample collection at home in Patna for patients who find it difficult to travel. Contact us with the prescribed tests to confirm arrangements.",
-    metaTitle: "Blood Test at Home in Patna | Sample Collection – Life Save",
-    metaDescription:
-      "Book blood test and diagnostic sample collection at home in Patna. Contact Life Save Home Care to check availability.",
-    image: "blood",
-    icon: "TestTube",
-    confirmed: true,
-    whoNeeds: ["Elderly and bedridden patients", "Patients needing regular monitoring tests"],
-    provides: [{ title: "Sample collection", text: "Collection at home, subject to availability." }],
-    faqs: [{ q: "Is blood test at home available?", a: "Please contact us to confirm whether sample collection can be arranged for you." }],
-    related: ["doctor-visit-at-home-patna", "nursing-care-at-home-patna"],
-  },
-  {
-    slug: "road-ambulance-patna",
-    name: "Road Ambulance Service",
-    h1: "Road Ambulance Service in Patna",
-    category: "ambulance",
-    short: "Advanced Life Support ambulance for emergencies and hospital transfers.",
-    intro:
-      "We arrange ALS (Advanced Life Support) ambulance services in Patna for patient transport — hospital-to-hospital transfers, discharge to home, and emergency movement to a hospital.",
-    metaTitle: "Road & ALS Ambulance in Patna | Life Save Home Care",
-    metaDescription:
-      "Book an ALS ambulance in Patna for emergencies, hospital transfers and discharge-to-home transport. Call +91 9771779715.",
-    image: "ambulance",
-    icon: "Ambulance",
-    confirmed: true,
-    whoNeeds: ["Patients needing transfer between hospitals", "Patients going home after discharge", "Bedridden patients who cannot travel by car"],
-    provides: [
-      { title: "Emergency transport", text: "Moving a patient to the nearest suitable hospital." },
-      { title: "Hospital-to-hospital transfer", text: "Transfers within Patna and outstation, as arranged." },
-      { title: "Discharge to home", text: "Safe transport from hospital to home on a stretcher." },
-      { title: "Oxygen support", text: "Oxygen-equipped vehicle where required." },
-    ],
-    steps: AMB_STEPS,
-    preparation: AMB_PREP,
-    faqs: [
-      { q: "How can I book an ambulance in Patna?", a: "Call or WhatsApp +91 9771779715 with the pickup location, destination and patient condition." },
-      { q: "Do you provide outstation road ambulance?", a: "Outstation transfers can be enquired about. Please share the destination so we can confirm." },
-      { q: "What should I do in a life-threatening emergency?", a: "Call us and also call the national emergency number 112 if needed. Do not delay hospital care." },
-    ],
-    related: ["icu-setup-critical-care-at-home", "nursing-care-at-home-patna"],
-  },
-  {
-    slug: "train-ambulance-patna",
-    name: "Train Ambulance Service",
-    h1: "Train Ambulance Service in Patna",
-    category: "ambulance",
-    short: "Patient transfer by rail, planned around the route and medical needs.",
-    intro: "Contact Life Save Home Care to discuss a train ambulance transfer from Patna. Arrangements depend on the patient's condition, the treating doctor's advice, the rail route and availability. Confirm all travel and medical support before departure.",
-    metaTitle: "Train Ambulance Service in Patna | Life Save Home Care",
-    metaDescription: "Discuss train ambulance transfers from Patna with Life Save Home Care. Share the destination and patient needs to confirm arrangements and a quote.",
-    image: "train",
-    icon: "TrainFront",
-    confirmed: true,
-    whoNeeds: ["Patients whose doctor considers rail travel suitable", "Families planning a longer-distance hospital transfer"],
-    provides: [
-      { title: "Transfer planning", text: "Discuss the pickup, destination, travel date and patient requirements." },
-      { title: "Route discussion", text: "Confirm whether a suitable rail route and travel arrangement are available." },
-      { title: "Medical support discussion", text: "Confirm the support required with the treating doctor and our team before booking." },
-    ],
-    steps: AMB_STEPS,
-    preparation: AMB_PREP,
-    faqs: [
-      { q: "How do I arrange a train ambulance?", a: "Call or WhatsApp with the pickup city, destination, travel date and patient's condition. Our team will discuss what can be arranged." },
-      { q: "Is train transport suitable for every patient?", a: "No. The treating doctor should assess travel suitability. Arrangements depend on the route, availability and medical support required." },
-      { q: "How much does a train ambulance cost?", a: "Request a quote based on the route and agreed support. Confirm all charges and arrangements before booking." },
-    ],
-    related: ["road-ambulance-patna", "air-ambulance-patna"],
-  },
-  {
-    slug: "air-ambulance-patna",
-    name: "Air Ambulance Service",
-    h1: "Air Ambulance Service in Patna",
-    category: "ambulance",
-    short: "Patient transfer by air, subject to medical assessment and flight availability.",
-    intro: "Contact Life Save Home Care to discuss an air ambulance transfer from Patna. Flight arrangements, required medical support and ground transfers must be confirmed for each patient's needs. Travel is subject to medical suitability and availability.",
-    metaTitle: "Air Ambulance Service in Patna | Life Save Home Care",
-    metaDescription: "Enquire about air ambulance transfers from Patna. Discuss patient needs, destination, flight availability and a quote with Life Save Home Care.",
-    image: "air",
-    icon: "Plane",
-    confirmed: true,
-    whoNeeds: ["Patients whose doctor advises an air transfer", "Families discussing transfer to a distant receiving hospital"],
-    provides: [
-      { title: "Transfer discussion", text: "Share the current hospital, receiving hospital and patient's condition." },
-      { title: "Flight arrangement check", text: "Confirm the proposed route, flight availability and required approvals before booking." },
-      { title: "Medical and ground support", text: "Discuss and confirm the medical support and ground transport needed for the complete journey." },
-    ],
-    steps: AMB_STEPS,
-    preparation: AMB_PREP,
-    faqs: [
-      { q: "How do I enquire about an air ambulance?", a: "Call or WhatsApp with the current hospital, destination and patient needs. Our team will discuss availability and arrangements." },
-      { q: "Is an air ambulance available immediately?", a: "Timing depends on flight availability, medical suitability, approvals and the route. Do not delay emergency hospital care while waiting for a transfer." },
-      { q: "How is the price confirmed?", a: "Request a quote for the route and agreed support, including any ground transfers. Confirm the arrangements and charges before booking." },
-    ],
-    related: ["road-ambulance-patna", "train-ambulance-patna"],
-  },
+  slug: "train-ambulance-patna",
+  name: "Train Ambulance Service",
+  h1: "Train Ambulance Service in Patna – Across India",
+  category: "ambulance",
+  short:
+    "Train ambulance transfer arrangements from Patna and across India, planned around the route and patient's medical needs.",
+  intro:
+    "Life Save Home Care provides 24/7 enquiry and booking assistance for train ambulance transfers. We help families discuss long-distance patient transfers, travel routes, preferred dates, and medical support requirements. Our service covers enquiries for major cities across India, subject to railway connectivity, patient suitability, and confirmed arrangements. The treating doctor's advice and all travel and medical support details should be confirmed before departure.",
+
+  metaTitle:
+    "Train Ambulance Service Across India | Life Save Home Care",
+  metaDescription:
+    "Enquire 24/7 about train ambulance services across India, including Patna, Delhi, Mumbai, Hyderabad, Kolkata and more. Call +91 9771779715.",
+
+  image: "train",
+  icon: "TrainFront",
+  confirmed: true,
+
+  whoNeeds: [
+    "Patients whose treating doctor considers rail travel suitable",
+    "Patients requiring long-distance transfers between cities",
+    "Families arranging travel to another city for medical treatment",
+    "Patients who need assistance planning medical support during rail travel",
+    "Families looking for train ambulance transfer options across India",
+  ],
+
+  provides: [
+    {
+      title: "24/7 Booking Assistance",
+      text: "Contact our team at any time to discuss your train ambulance requirements, destination, preferred travel date, and patient condition.",
+    },
+    {
+      title: "Long-Distance Patient Transfer",
+      text: "Discuss rail-based patient transfer options for longer journeys when the treating doctor considers train travel appropriate.",
+    },
+    {
+      title: "Pan-India City Coverage",
+      text: "Enquire about train ambulance transfers involving cities across India. Routes, railway availability, and medical support must be confirmed for each journey.",
+    },
+    {
+      title: "Route and Travel Planning",
+      text: "Share the pickup city, destination, and preferred date so suitable rail routes and travel arrangements can be discussed.",
+    },
+    {
+      title: "Medical Support Planning",
+      text: "Discuss the patient's condition, mobility, and support requirements with the treating doctor and our team before finalising the journey.",
+    },
+    {
+      title: "Transfer Coordination",
+      text: "Discuss coordination for pickup, railway station transfers, the train journey, and arrival at the destination, subject to confirmed arrangements.",
+    },
+  ],
+
+  cities: [
+    "Amritsar",
+    "Hyderabad",
+    "Mumbai",
+    "Raipur",
+    "Ahmedabad",
+    "Prayagraj (Allahabad)",
+    "Bengaluru (Bangalore)",
+    "Belgaum",
+    "Bhavnagar",
+    "Bhopal",
+    "Bhubaneswar",
+    "Chandigarh",
+    "Chennai",
+    "Kochi (Cochin)",
+    "Coimbatore",
+    "Delhi",
+    "Dibrugarh",
+    "Durgapur",
+    "Rajkot",
+    "Vellore",
+    "Guwahati",
+    "Hubli",
+    "Indore",
+    "Jabalpur",
+    "Jaipur",
+    "Jamshedpur",
+    "Nagpur",
+    "Patna",
+    "Darbhanga",
+    "Goa",
+    "Ranchi",
+    "Siliguri",
+    "Srinagar",
+    "Thiruvananthapuram (Trivandrum)",
+    "Udaipur",
+    "Varanasi",
+    "Visakhapatnam (Vishakhapatnam)",
+    "Gangtok",
+    "Kolkata",
+    "Pune",
+  ],
+
+  steps: AMB_STEPS,
+  preparation: AMB_PREP,
+
+  faqs: [
+    {
+      q: "Is train ambulance booking assistance available 24/7?",
+      a: "Yes, you can contact Life Save Home Care 24/7 to enquire about train ambulance arrangements. Call or WhatsApp +91 9771779715. Actual routes, railway availability, and medical support must be confirmed.",
+    },
+    {
+      q: "Which cities do you serve for train ambulance transfers?",
+      a: "We accept enquiries for train ambulance transfers involving cities such as Patna, Delhi, Mumbai, Hyderabad, Kolkata, Bengaluru, Chennai, Jaipur, and other listed cities across India. Confirm the specific route and arrangements with our team.",
+    },
+    {
+      q: "Can I arrange a train ambulance from one state to another?",
+      a: "You can enquire about intercity and interstate transfers. Arrangements depend on the route, railway availability, the patient's condition, and required medical support.",
+    },
+    {
+      q: "Is train ambulance transport suitable for every patient?",
+      a: "No. Rail travel may not be suitable for every patient. The treating doctor should assess the patient's fitness to travel and advise on the required medical support.",
+    },
+    {
+      q: "How much does a train ambulance transfer cost?",
+      a: "The cost depends on the route, travel date, patient requirements, and agreed services. Request a quote and confirm all charges before booking.",
+    },
+    {
+      q: "How do I book a train ambulance?",
+      a: "Call or WhatsApp +91 9771779715 with the pickup city, destination, preferred travel date, patient's condition, and medical support requirements.",
+    },
+  ],
+
+  related: [
+    "road-ambulance-patna",
+    "air-ambulance-patna",
+    "icu-setup-critical-care-at-home",
+    "nursing-care-at-home-patna",
+  ],
+},
+ 
+{
+  slug: "air-ambulance-patna",
+  name: "Air Ambulance Service",
+  h1: "Air Ambulance Service in Patna",
+  category: "ambulance",
+  short:
+    "Long-distance patient transfers by air, planned according to medical needs and flight availability.",
+  intro:
+    "Contact Life Save Home Care to enquire about air ambulance transfers to or from Patna. Arrangements depend on the patient's medical condition, the treating doctor's advice, the destination, flight availability and the medical support required during travel. Contact our team to discuss your requirements, confirm the proposed arrangements and request a quotation before booking.",
+  metaTitle: "Air Ambulance Service in Patna | Life Save Home Care",
+  metaDescription:
+    "Enquire about air ambulance services to and from Patna. Discuss patient condition, destination, flight availability, medical support and transfer costs.",
+  image: "air",
+  icon: "Plane",
+  confirmed: true,
+
+  whoNeeds: [
+    "Patients whose treating doctor recommends transfer by air.",
+    "Patients who may need transfer to a hospital in another city for further treatment.",
+    "Families arranging long-distance transfers for patients who require medical support during travel.",
+    "Patients whose condition and travel requirements need assessment before an air transfer.",
+  ],
+
+  provides: [
+    {
+      title: "Patient Transfer Planning",
+      text:
+        "Share the patient's current location, destination, medical condition and proposed transfer date so the requirements can be discussed.",
+    },
+    {
+      title: "Flight and Route Availability",
+      text:
+        "Check the proposed route, flight availability and required approvals before confirming the transfer.",
+    },
+    {
+      title: "Medical Support Coordination",
+      text:
+        "Discuss the medical team, equipment and monitoring required according to the patient's condition.",
+    },
+    {
+      title: "Ground Ambulance Coordination",
+      text:
+        "Confirm whether ground ambulance transfers are needed between the hospital, airport and receiving facility.",
+    },
+    {
+      title: "Cost and Arrangement Confirmation",
+      text:
+        "Request a quotation and confirm the agreed services, travel arrangements and charges before booking.",
+    },
+  ],
+
+  steps: AMB_STEPS,
+
+  preparation: AMB_PREP,
+
+  faqs: [
+    {
+      q: "How can I book an air ambulance in Patna?",
+      a:
+        "Contact Life Save Home Care by phone or WhatsApp with the patient's current location, destination, medical condition and preferred transfer date. Flight availability, medical requirements and arrangements must be confirmed before booking.",
+    },
+    {
+      q: "Can an air ambulance transfer a patient to another city?",
+      a:
+        "You can enquire about transfers from Patna to other cities in India. The proposed route, flight availability, medical suitability and receiving hospital arrangements must be confirmed.",
+    },
+    {
+      q: "Is an air ambulance available immediately?",
+      a:
+        "Availability and departure timing depend on the route, flight arrangements, medical suitability and required approvals. Do not delay emergency medical care while waiting for a transfer.",
+    },
+    {
+      q: "Is a medical team provided during the flight?",
+      a:
+        "The medical team and equipment required depend on the patient's condition and the agreed transfer arrangements. Confirm the available support before booking.",
+    },
+    {
+      q: "How much does an air ambulance cost?",
+      a:
+        "The cost depends on the route, flight availability, patient condition, medical support and any ground ambulance transfers. Contact us for a quotation and confirm the inclusions and charges before booking.",
+    },
+    {
+      q: "What information is required for an enquiry?",
+      a:
+        "Please share the patient's current hospital or location, destination hospital, medical condition, preferred date and the medical support recommended by the treating doctor.",
+    },
+  ],
+
+  related: ["road-ambulance-patna", "train-ambulance-patna"],
+},
+
 
   // Specialized
   ...(
