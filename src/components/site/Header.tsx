@@ -31,8 +31,8 @@ export function Header() {
       <div className="bg-emergency text-emergency-foreground">
         <div className="container-site flex min-h-9 items-center justify-center gap-2 text-center text-xs font-semibold sm:text-sm">
           <span>24/7 Healthcare & Emergency Assistance</span>
-          <span aria-hidden="true">·</span>
-          <a href={SITE.phoneTel} className="underline underline-offset-2">Call {SITE.phoneDisplay}</a>
+          
+          
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">

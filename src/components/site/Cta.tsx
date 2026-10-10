@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, Phone } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { SITE, waLink, WA_GENERAL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -22,10 +24,24 @@ export function CallButton({ className, label = "Call Now" }: { className?: stri
   );
 }
 
-export function WhatsAppButton({ className, message = WA_GENERAL, label = "WhatsApp Us" }: { className?: string; message?: string; label?: string }) {
+export function WhatsAppButton({
+  className,
+  message = WA_GENERAL,
+  label = "WhatsApp Us",
+}: {
+  className?: string;
+  message?: string;
+  label?: string;
+}) {
   return (
-    <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className={cn(ctaStyles.whatsapp, className)}>
-      <MessageCircle className="size-4" aria-hidden="true" /> {label}
+    <a
+      href={waLink(message)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(ctaStyles.whatsapp, className)}
+    >
+      <FontAwesomeIcon icon={faWhatsapp} className="size-5" aria-hidden="true" />
+      {label}
     </a>
   );
 }

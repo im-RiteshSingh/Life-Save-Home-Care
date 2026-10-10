@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { byCategory } from "@/data/services";
 import { DISCLAIMER, SITE, waLink } from "@/lib/site";
 import { Logo } from "./Header";
@@ -92,7 +94,7 @@ export function MobileBar() {
           className={`${floatBtn} bg-whatsapp text-whatsapp-foreground`}
         >
           <FloatRing color="var(--color-whatsapp)" />
-          <MessageCircle className="size-6" aria-hidden="true" />
+          <FontAwesomeIcon icon={faWhatsapp} className="size-7" aria-hidden="true" />
         </a>
         <span className="rounded-full bg-card/95 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-foreground shadow-lift">
           WhatsApp
