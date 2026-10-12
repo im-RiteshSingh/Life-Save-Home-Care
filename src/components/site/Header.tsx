@@ -66,7 +66,7 @@ export function Header() {
                     event.preventDefault();
                     const group = event.currentTarget.parentElement;
                     setActiveGroup(g.label);
-                    requestAnimationFrame(() => group?.querySelector<HTMLAnchorElement>("ul a")?.focus());
+                    window.setTimeout(() => group?.querySelector<HTMLAnchorElement>("ul a")?.focus(), 180);
                   }
                 }}>
                   {g.label} <ChevronDown className={`size-4 transition-transform ${activeGroup === g.label ? "rotate-180" : ""}`} aria-hidden="true" />
