@@ -64,8 +64,9 @@ export function Header() {
                 <Button type="button" variant="ghost" className="h-auto gap-1 rounded-lg px-3 py-2" aria-expanded={activeGroup === g.label} aria-controls={`nav-${g.label.replaceAll(" ", "-")}`} onClick={() => setActiveGroup(activeGroup === g.label ? null : g.label)} onKeyDown={(event) => {
                   if (event.key === "ArrowDown") {
                     event.preventDefault();
+                    const group = event.currentTarget.parentElement;
                     setActiveGroup(g.label);
-                    requestAnimationFrame(() => event.currentTarget?.parentElement?.querySelector<HTMLAnchorElement>("ul a")?.focus());
+                    requestAnimationFrame(() => group?.querySelector<HTMLAnchorElement>("ul a")?.focus());
                   }
                 }}>
                   {g.label} <ChevronDown className={`size-4 transition-transform ${activeGroup === g.label ? "rotate-180" : ""}`} aria-hidden="true" />
