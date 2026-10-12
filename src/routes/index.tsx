@@ -45,44 +45,43 @@ function Index() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-card">
-        <div className="container-site grid gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-20">
-          <div>
-            <p className="eyebrow">Home Healthcare & Ambulance · Patna, Bihar</p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
+      <section className="home-hero relative bg-ink text-hero-foreground">
+        <img src={hero} alt="Nurse checking an elderly patient's blood pressure at home in Patna" width={1600} height={1104} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right" />
+        <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="container-site py-7 sm:py-12 lg:py-14">
+          <div className="hero-copy max-w-2xl">
+            <p className="text-xs font-bold uppercase">Home Healthcare & Ambulance · Patna, Bihar</p>
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.12] sm:text-5xl">
               Professional Home Healthcare Services in Patna
             </h1>
-            <p className="mt-5 text-lg font-medium text-foreground/85">
+            <p className="mt-4 max-w-xl text-base font-medium text-hero-foreground/90 sm:text-lg">
               Compassionate medical care, nursing, critical care & ambulance services at your doorstep.
             </p>
-            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-hero-foreground/80 sm:text-base">
               Life Save Home Care provides professional healthcare support at home for patients, elderly family members, people recovering after hospitalization, and families who need dependable medical assistance.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <BookButton />
+            <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
               <CallButton />
               <WhatsAppButton />
+              <BookButton />
             </div>
-            <a href={SITE.phoneTel} className="mt-6 inline-flex items-center gap-2 text-2xl font-extrabold text-primary">
+            <a href={SITE.phoneTel} className="mt-4 inline-flex items-center gap-2 text-2xl font-extrabold text-hero-foreground hover:underline sm:mt-6">
               <Phone className="size-6" aria-hidden="true" /> {SITE.phoneDisplay}
             </a>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted-foreground">
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-hero-foreground/90 sm:mt-6 sm:text-sm">
               {["Qualified Medical Staff", "24/7 Availability", "500+ Families Served"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-teal" aria-hidden="true" />{t}</li>
+                 <li key={t} className="flex items-center gap-1.5"><Check className="size-4 shrink-0" aria-hidden="true" />{t}</li>
               ))}
             </ul>
           </div>
-          <div className="relative">
-            <img src={hero} alt="Nurse checking an elderly patient's blood pressure at home in Patna" width={1600} height={1104} fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
-            <a href="/ambulance-services-patna" className="absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border bg-card p-4 shadow-lift sm:left-auto sm:right-6 sm:w-80">
+            <a href="/ambulance-services-patna" className="mt-5 flex max-w-sm items-center justify-between gap-3 border-t border-hero-foreground/30 pt-4 sm:mt-8 sm:pt-5">
               <span>
-                <span className="block text-xs font-bold uppercase tracking-wider text-emergency">Emergency</span>
+                <span className="block text-xs font-bold uppercase">Emergency</span>
                 <span className="block font-bold">Need an ambulance?</span>
-                <span className="block text-sm text-muted-foreground">Road · Train · Air</span>
+                <span className="block text-sm text-hero-foreground/80">Road · Train · Air</span>
               </span>
               <span className="rounded-full bg-emergency px-4 py-2 text-sm font-semibold text-emergency-foreground">Get help</span>
             </a>
-          </div>
         </div>
       </section>
 

@@ -16,4 +16,4 @@
 - Retain existing URLs for the selected services when changing display names — avoids breaking existing links.
 - Keep bottom floating contact controls in the shared footer with reserved bottom space — makes them available on every page without covering footer links.
 - Keep the passenger gallery in a separate route backed by a curated photo data module — only owner-supplied, consented images appear publicly, without collecting patient photos on the site.
-- Observe section entrances in the shared layout with IntersectionObserver and route-resolution events; keep content visible without JavaScript and disable motion for reduced-motion users.
+- Observe individual headings, images and service cards in the shared layout with IntersectionObserver and route-resolution events; keep content visible without JavaScript, avoid nested entrance animations, and disable motion for reduced-motion users — lightweight shared motion preserves loading and accessibility across every page.

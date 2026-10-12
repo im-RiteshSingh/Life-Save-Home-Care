@@ -5,7 +5,7 @@ import { images } from "./links";
 
 export function ServiceCard({ s, showImage }: { s: Service; showImage?: boolean }) {
   return (
-    <a href={`/${s.slug}`} className="group flex h-full flex-col rounded-2xl border bg-card p-6 shadow-card transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift">
+    <a href={`/${s.slug}`} data-entrance className="service-card group flex h-full min-w-0 flex-col rounded-2xl border bg-card p-6 shadow-card hover:border-primary/40 hover:shadow-lift">
       {showImage && <img src={images[s.image]} alt={s.name} loading="lazy" width={1200} height={900} className="-mx-6 -mt-6 mb-5 aspect-[4/3] w-[calc(100%+3rem)] max-w-none rounded-t-2xl object-cover" />}
       <div className="flex items-start justify-between gap-3">
         <span className={`grid size-12 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${s.category === "ambulance" ? "bg-emergency/10 text-emergency" : "bg-primary-soft text-primary"}`}>

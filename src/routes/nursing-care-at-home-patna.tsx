@@ -202,7 +202,7 @@ function NursingPage() {
       <section className="bg-card py-14">
         <div className="container-site">
           <H2>How to Book Nursing Care at Home</H2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-5">
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {steps.map(([t, d], i) => (
               <li key={t} className="rounded-2xl border bg-background p-5">
                 <span className="grid size-9 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
