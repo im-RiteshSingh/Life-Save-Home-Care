@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
+import { Instagram, Facebook } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { byCategory } from "@/data/services";
@@ -7,10 +8,37 @@ import { DISCLAIMER, SITE, waLink } from "@/lib/site";
 import { Logo } from "./Header";
 
 const cols = [
-  { title: "Company", links: [["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/gallery", "Gallery"], ["/contact", "Contact"], ["/blog", "Blog"]] },
-  { title: "Specialized Care", links: [["/specialized-care", "All Specialized Care"], ...byCategory("specialized").map((s) => [`/${s.slug}`, s.name])] },
-  { title: "Home Healthcare", links: byCategory("home").filter((s) => s.confirmed).map((s) => [`/${s.slug}`, s.name]) },
-  { title: "Ambulance", links: [["/ambulance-services-patna", "Ambulance Services"], ...byCategory("ambulance").map((s) => [`/${s.slug}`, s.name])] },
+  {
+    title: "Company",
+    links: [
+      ["/", "Home"],
+      ["/about-us", "About Us"],
+      ["/services", "All Services"],
+      ["/gallery", "Gallery"],
+      ["/contact", "Contact"],
+      ["/blog", "Blog"],
+    ],
+  },
+  {
+    title: "Specialized Care",
+    links: [
+      ["/specialized-care", "All Specialized Care"],
+      ...byCategory("specialized").map((s) => [`/${s.slug}`, s.name]),
+    ],
+  },
+  {
+    title: "Home Healthcare",
+    links: byCategory("home")
+      .filter((s) => s.confirmed)
+      .map((s) => [`/${s.slug}`, s.name]),
+  },
+  {
+    title: "Ambulance",
+    links: [
+      ["/ambulance-services-patna", "Ambulance Services"],
+      ...byCategory("ambulance").map((s) => [`/${s.slug}`, s.name]),
+    ],
+  },
 ];
 
 export function Footer() {
@@ -18,34 +46,102 @@ export function Footer() {
     <footer className="bg-ink pb-24 text-ink-foreground">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-6">
         <div className="lg:col-span-2">
-          <div className="inline-block rounded-xl bg-card p-2 text-card-foreground"><Logo /></div>
+          <div className="inline-block rounded-xl bg-card p-2 text-card-foreground">
+            <Logo />
+          </div>
+
           <address className="mt-5 space-y-1 text-sm not-italic text-ink-foreground/80">
             <p className="font-semibold text-ink-foreground">{SITE.name}</p>
             <p>{SITE.addressLine1}, Patna-{SITE.postalCode}</p>
             <p>{SITE.addressLine2}</p>
-            <p className="pt-2"><a href={SITE.phoneTel} className="hover:underline">{SITE.phoneDisplay}</a></p>
-            <p><a href={`mailto:${SITE.email}`} className="break-all hover:underline">{SITE.email}</a></p>
+            <p className="pt-2">
+              <a href={SITE.phoneTel} className="hover:underline">
+                {SITE.phoneDisplay}
+              </a>
+            </p>
+            <p>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="break-all hover:underline"
+              >
+                {SITE.email}
+              </a>
+            </p>
             <p className="pt-2 text-xs">GSTIN: {SITE.gstin}</p>
           </address>
+
+          {/* Social Media Links */}
+          <div className="mt-6">
+            <h2 className="mb-3 text-sm font-bold uppercase tracking-wider">
+              Follow Us
+            </h2>
+
+            <div className="flex items-center gap-3">
+              <a
+                href="https://www.instagram.com/lifesavehomecare/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Life Save Home Care on Instagram"
+                title="Instagram"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-ink-foreground/25 text-ink-foreground transition-colors hover:border-pink-500 hover:bg-pink-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Instagram size={20} aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://www.facebook.com/lifesavehomecare/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Life Save Home Care on Facebook"
+                title="Facebook"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-ink-foreground/25 text-ink-foreground transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Facebook size={20} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
+
         {cols.map((c) => (
           <div key={c.title}>
-            <h2 className="text-sm font-bold uppercase tracking-wider">{c.title}</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider">
+              {c.title}
+            </h2>
             <ul className="mt-4 space-y-2 text-sm text-ink-foreground/75">
-              {c.links.map(([to, l]) => <li key={to}><a href={to} className="hover:text-ink-foreground hover:underline">{l}</a></li>)}
+              {c.links.map(([to, l]) => (
+                <li key={to}>
+                  <a
+                    href={to}
+                    className="hover:text-ink-foreground hover:underline"
+                  >
+                    {l}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         ))}
       </div>
+
       <div className="border-t border-ink-foreground/15">
         <div className="container-site space-y-4 py-6 text-xs text-ink-foreground/65">
           <p className="max-w-4xl">{DISCLAIMER}</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <span>© {new Date().getFullYear()} {SITE.name}</span>
-            <Link to="/privacy-policy" className="hover:underline">Privacy Policy</Link>
-            <Link to="/terms" className="hover:underline">Terms & Conditions</Link>
-            <Link to="/disclaimer" className="hover:underline">Disclaimer</Link>
-            <a href="/sitemap.xml" className="hover:underline">Sitemap</a>
+            <span>
+              © {new Date().getFullYear()} {SITE.name}
+            </span>
+            <Link to="/privacy-policy" className="hover:underline">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:underline">
+              Terms &amp; Conditions
+            </Link>
+            <Link to="/disclaimer" className="hover:underline">
+              Disclaimer
+            </Link>
+            <a href="/sitemap.xml" className="hover:underline">
+              Sitemap
+            </a>
           </div>
         </div>
       </div>
@@ -81,10 +177,9 @@ export function MobileBar() {
           <FloatRing color="var(--color-emergency)" />
           <Phone className="size-6" aria-hidden="true" />
         </a>
-        <span className="rounded-full bg-card/95 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-foreground shadow-lift">
-          Call Now
-        </span>
+       
       </span>
+
       <span className="pointer-events-auto mr-3 flex flex-col items-center gap-1.5 lg:mr-6 lg:mb-5">
         <a
           href={waLink()}
@@ -94,11 +189,13 @@ export function MobileBar() {
           className={`${floatBtn} bg-whatsapp text-whatsapp-foreground`}
         >
           <FloatRing color="var(--color-whatsapp)" />
-          <FontAwesomeIcon icon={faWhatsapp} className="size-7" aria-hidden="true" />
+          <FontAwesomeIcon
+            icon={faWhatsapp}
+            className="size-7"
+            aria-hidden="true"
+          />
         </a>
-        <span className="rounded-full bg-card/95 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-foreground shadow-lift">
-          WhatsApp
-        </span>
+      
       </span>
     </nav>
   );
