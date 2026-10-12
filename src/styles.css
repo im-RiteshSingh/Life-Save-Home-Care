@@ -33,6 +33,7 @@
   --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
+  --color-hero-foreground: var(--hero-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -81,6 +82,8 @@
   --ring: oklch(0.55 0.13 255);
   --shadow-card-v: 0 1px 2px oklch(0.3 0.05 255 / 0.05), 0 4px 16px -6px oklch(0.3 0.05 255 / 0.08);
   --shadow-lift-v: 0 12px 32px -12px oklch(0.35 0.1 255 / 0.22);
+  --hero-foreground: oklch(0.99 0 0);
+  --hero-scrim: linear-gradient(90deg, oklch(0.2 0.05 255 / 0.94) 0%, oklch(0.2 0.05 255 / 0.85) 40%, oklch(0.2 0.05 255 / 0.22) 100%);
 }
 
 @keyframes float-ring {
@@ -109,6 +112,7 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
   }
   body {
     background-color: var(--color-background);
@@ -116,6 +120,9 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  #main { min-width: 0; }
+  #main :where(h1, h2, h3, p, li) { overflow-wrap: anywhere; }
+  #main :where(input, select, textarea) { min-width: 0; }
   h1,
   h2,
   h3,
@@ -148,21 +155,45 @@
 }
 
 @keyframes section-arrive {
-  from { opacity: 0.45; transform: translateY(18px); }
+  from { opacity: 0.65; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .section-arrive {
-  animation: section-arrive 650ms ease-out both;
+  animation: section-arrive 550ms ease-out both;
 }
 
-#main a[class*="min-h-"] {
+.home-hero { isolation: isolate; }
+.hero-scrim { background: var(--hero-scrim); }
+.hero-copy > * { animation: section-arrive 600ms ease-out both; }
+.hero-copy > :nth-child(2) { animation-delay: 60ms; }
+.hero-copy > :nth-child(3) { animation-delay: 120ms; }
+.hero-copy > :nth-child(4) { animation-delay: 180ms; }
+.hero-copy > :nth-child(n+5) { animation-delay: 220ms; }
+
+.service-card {
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+.service-card img { transition: filter 240ms ease; }
+.site-nav a { transition: color 180ms ease, background-color 180ms ease; }
+.site-nav a[aria-current="page"] { color: var(--primary); background: var(--primary-soft); }
+#main :where(a[class*="min-h-"], button[type="submit"]) {
   transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
 }
 
-#main a[class*="min-h-"]:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift-v);
+@media (hover: hover) and (pointer: fine) {
+  #main :where(a[class*="min-h-"], button[type="submit"]):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift-v);
+  }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-card:hover img { filter: saturate(1.08); }
+}
+@media (max-width: 767px) {
+  .hero-scrim { background: oklch(0.2 0.05 255 / 0.83); }
+}
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -171,5 +202,5 @@
     animation: none !important;
     transition: none !important;
   }
-  #main a[class*="min-h-"]:hover { transform: none; }
+  #main a[class*="min-h-"]:hover, .service-card:hover { transform: none; }
 }

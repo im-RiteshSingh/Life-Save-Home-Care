@@ -116,7 +116,8 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
@@ -124,15 +125,27 @@ function RootComponent() {
           observer.unobserve(entry.target);
         }
       }
-    }, { threshold: 0.08 });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
     const observeSections = () => {
-      document.querySelectorAll("#main section").forEach((section) => observer.observe(section));
+      document.querySelectorAll("#main :is(h1, h2, img, [data-entrance])").forEach((element) => {
+        if (!element.closest(".home-hero") && !element.classList.contains("section-arrive") && !element.closest("[data-entrance]")?.isSameNode(element.parentElement?.closest("[data-entrance]") ?? null)) {
+          if (element.closest("[data-entrance]") && !element.hasAttribute("data-entrance")) return;
+          observer.observe(element);
+        }
+      });
     };
     observeSections();
     const unsubscribe = router.subscribe("onResolved", () => {
       requestAnimationFrame(observeSections);
     });
-    return () => { observer.disconnect(); unsubscribe(); };
+    const stopMotion = () => {
+      if (motion.matches) {
+        observer.disconnect();
+        document.querySelectorAll(".section-arrive").forEach((element) => element.classList.remove("section-arrive"));
+      } else observeSections();
+    };
+    motion.addEventListener("change", stopMotion);
+    return () => { observer.disconnect(); unsubscribe(); motion.removeEventListener("change", stopMotion); };
   }, [router]);
 
   return (
