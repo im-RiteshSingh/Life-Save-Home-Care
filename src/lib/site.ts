@@ -9,7 +9,7 @@ export const SITE = {
   city: "Patna",
   region: "Bihar",
   postalCode: "800020",
-  gstin: "10AAMFL7180Q1ZS",
+  gstin: "10AAGCL7409R1Z6",
   mapsUrl: "https://maps.app.goo.gl/nGwnYptM2Hr4pQDQ7",
   mapsEmbed:
     "https://www.google.com/maps?q=P.+C.+Colony+Kankarbagh+Patna+800020&output=embed",

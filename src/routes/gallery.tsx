@@ -37,27 +37,9 @@ const galleryItems = [
     alt: "Life Save Home Care original photo 4",
     caption: "I.C.U. SET-UP at Home",
   },
-  {
-    id: "photo-5",
-    type: "image",
-    src: "/gallery/photo-5.jpg",
-    alt: "Life Save Home Care original photo 5",
-    caption: "An elderly patient receiving intensive medical care and continuous vital monitoring",
-  },
-  {
-    id: "photo-6",
-    type: "image",
-    src: "/gallery/photo-6.jpg",
-    alt: "Life Save Home Care original photo 6",
-    caption: "An elderly patient receiving intensive medical care and continuous vital monitoring",
-  },
-  {
-    id: "photo-7",
-    type: "image",
-    src: "/gallery/photo-7.jpg",
-    alt: "Life Save Home Care original photo 7",
-    caption: "Patient lying in bed with ECG leads attached to his chest and medical tubing for supportive care.",
-  },
+  
+  
+
   {
     id: "photo-8",
     type: "image",
@@ -65,13 +47,7 @@ const galleryItems = [
     alt: "Life Save Home Care original photo 8",
     caption: "An elderly patient receiving intensive medical care and continuous vital monitoring",
   },
-  {
-    id: "photo-9",
-    type: "image",
-    src: "/gallery/photo-9.jpg",
-    alt: "Life Save Home Care original photo 9",
-    caption: "Patient sitting upright in bed while receiving supportive medical care via nasogastric tubing and a tracheostomy.",
-  },
+ 
   {
     id: "photo-10",
     type: "image",
