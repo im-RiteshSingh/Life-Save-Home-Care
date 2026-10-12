@@ -1,10 +1,11 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { Link, useRouter } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { byCategory } from "@/data/services";
 import { SITE } from "@/lib/site";
 import { BookButton, CallButton, WhatsAppButton } from "./Cta";
 import logoAsset from "@/assets/logo.png";
+import { Button } from "@/components/ui/button";
 
 const groups = [
   { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
@@ -26,6 +27,13 @@ export function Logo() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [activeGroup, setActiveGroup] = useState<string | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const router = useRouter();
+  useEffect(() => router.subscribe("onResolved", () => {
+    setOpen(false);
+    setActiveGroup(null);
+  }), [router]);
   return (
     <>
       <div className="bg-emergency text-emergency-foreground">
@@ -35,18 +43,34 @@ export function Header() {
           
         </div>
       </div>
-      <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur" onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        setOpen(false);
+        setActiveGroup(null);
+        const target = event.target as HTMLElement;
+        const trigger = target.closest("[data-nav-group]")?.querySelector<HTMLButtonElement>("button");
+        if (trigger) trigger.focus();
+        else if (open) menuButton.current?.focus();
+      }}>
         <div className="container-site flex h-20 items-center justify-between gap-4 xl:h-24">
           <Logo />
-          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+          <nav aria-label="Main" className="site-nav hidden items-center gap-1 xl:flex">
             <Link to="/" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>Home</Link>
             <Link to="/about-us" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>About Us</Link>
             {groups.map((g) => (
-              <div key={g.label} className="group relative">
-                <button type="button" className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" aria-haspopup="true">
-                  {g.label} <ChevronDown className="size-4" aria-hidden="true" />
-                </button>
-                <div className="invisible absolute left-0 top-full w-72 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div key={g.label} data-nav-group className="relative" onMouseEnter={() => setActiveGroup(g.label)} onMouseLeave={() => setActiveGroup(null)} onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveGroup(null);
+              }}>
+                <Button type="button" variant="ghost" className="h-auto gap-1 rounded-lg px-3 py-2" aria-expanded={activeGroup === g.label} aria-controls={`nav-${g.label.replaceAll(" ", "-")}`} onClick={() => setActiveGroup(activeGroup === g.label ? null : g.label)} onKeyDown={(event) => {
+                  if (event.key === "ArrowDown") {
+                    event.preventDefault();
+                    setActiveGroup(g.label);
+                    requestAnimationFrame(() => event.currentTarget?.parentElement?.querySelector<HTMLAnchorElement>("ul a")?.focus());
+                  }
+                }}>
+                  {g.label} <ChevronDown className={`size-4 transition-transform ${activeGroup === g.label ? "rotate-180" : ""}`} aria-hidden="true" />
+                </Button>
+                <div id={`nav-${g.label.replaceAll(" ", "-")}`} className={`absolute left-0 top-full w-72 pt-2 transition-[opacity,transform,visibility] duration-150 ${activeGroup === g.label ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}>
                   <ul className="rounded-xl border bg-popover p-2 shadow-lift">
                     {g.items.map((i) => (
                       <li key={i.to}><a href={i.to} className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary">{i.label}</a></li>
@@ -68,13 +92,13 @@ export function Header() {
             <a href={SITE.phoneTel} className="grid size-11 place-items-center rounded-full bg-emergency text-emergency-foreground" aria-label="Call now">
               <Phone className="size-5" aria-hidden="true" />
             </a>
-            <button type="button" onClick={() => setOpen((o) => !o)} className="grid size-11 place-items-center rounded-full border" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
+            <Button ref={menuButton} variant="outline" size="icon" type="button" onClick={() => setOpen((o) => !o)} className="size-11 rounded-full" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
+            </Button>
           </div>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="max-h-[75vh] overflow-y-auto border-t bg-card xl:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="site-nav max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain border-t bg-card xl:hidden">
             <div className="container-site space-y-1 py-4" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
               {[["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/blog", "Blog"], ["/gallery", "Gallery"], ["/contact", "Contact"]].map(([to, l]) => (
                 <a key={to} href={to} className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary">{l}</a>

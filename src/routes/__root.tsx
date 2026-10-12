@@ -128,7 +128,7 @@ function RootComponent() {
     }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
     const observeSections = () => {
       document.querySelectorAll("#main :is(h1, h2, img, [data-entrance])").forEach((element) => {
-        if (!element.closest(".home-hero") && !element.classList.contains("section-arrive") && !element.closest("[data-entrance]")?.isSameNode(element.parentElement?.closest("[data-entrance]") ?? null)) {
+        if (!element.closest(".home-hero") && !element.classList.contains("section-arrive")) {
           if (element.closest("[data-entrance]") && !element.hasAttribute("data-entrance")) return;
           observer.observe(element);
         }
