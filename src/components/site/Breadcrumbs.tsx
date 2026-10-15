@@ -32,6 +32,7 @@ export function breadcrumbLd(items: Crumb[], path: string) {
 }
 
 
+
 export function pageMeta(
   title: string,
   description: string,
@@ -41,18 +42,33 @@ export function pageMeta(
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `https://lifesavehomecare.com${canonicalPath}`;
 
+  const socialImage = "https://lifesavehomecare.com/og-image.png";
+
   return {
     meta: [
       { title },
       { name: "description", content: description },
+
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: type },
       { property: "og:url", content: canonicalUrl },
+      { property: "og:image", content: socialImage },
+      {
+        property: "og:image:alt",
+        content: "Life Save Home Care home healthcare and ambulance services in Patna",
+      },
+
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { name: "twitter:image", content: socialImage },
+      {
+        name: "twitter:image:alt",
+        content: "Life Save Home Care home healthcare and ambulance services in Patna",
+      },
     ],
     links: [{ rel: "canonical", href: canonicalUrl }],
   };
 }
+
