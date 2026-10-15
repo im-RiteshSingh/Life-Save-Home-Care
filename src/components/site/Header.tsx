@@ -15,11 +15,28 @@ const groups = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="Life Save Home Care – home">
-      <img src={logoAsset} alt="" width={644} height={760} className="h-14 w-auto shrink-0 transition-transform duration-300 hover:scale-105 xl:h-[72px]" aria-hidden="true" />
+    <Link
+      to="/"
+      className="flex items-center gap-2.5"
+      aria-label="Life Save Home Care – home"
+    >
+      <img
+        src={logoAsset}
+        alt=""
+        width={644}
+        height={760}
+        className="h-18 w-auto shrink-0 transition-transform duration-300 hover:scale-105 xl:h-[72px]"
+        aria-hidden="true"
+      />
+
       <span className="leading-tight">
-        <span className="block whitespace-nowrap text-xl font-extrabold text-brand xl:text-2xl">LIFE SAVE</span>
-        <span className="block text-xs font-medium text-muted-foreground">Home Care · Patna</span>
+        <span className="block whitespace-nowrap text-xl font-extrabold text-brand xl:text-2xl">
+          LIFE SAVE
+        </span>
+
+        <span className="block text-base font-bold text-foreground xl:text-lg">
+          Home Care
+        </span>
       </span>
     </Link>
   );

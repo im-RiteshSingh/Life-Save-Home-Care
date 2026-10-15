@@ -58,7 +58,7 @@ function Index() {
               Compassionate medical care, nursing, critical care & ambulance services at your doorstep.
             </p>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-hero-foreground/80 sm:text-base">
-              Life Save Home Care provides professional healthcare support at home for patients, elderly family members, people recovering after hospitalization, and families who need dependable medical assistance.
+              Life Save Home Care offers Home Healthcare Services in Patna, including ICU setup, nursing, doctor visits, physiotherapy, blood tests, and ambulance services
             </p>
             <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
               <CallButton />
