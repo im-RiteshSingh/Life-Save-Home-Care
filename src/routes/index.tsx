@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageMeta(
       "Home Healthcare Services in Patna | Life Save Home Care",
-      "Life Save Home Care provides ICU setup, nursing, doctor consultation, physiotherapy and blood tests at home in Patna, plus road, train and air ambulance services.",
+      "Life Save Home Care offers Home Healthcare Services in Patna, including ICU setup, nursing, doctor visits, physiotherapy, blood tests, and ambulance services.",
       "/",
     ),
     scripts: [faqLd(faqs)],
