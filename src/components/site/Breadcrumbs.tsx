@@ -31,7 +31,16 @@ export function breadcrumbLd(items: Crumb[], path: string) {
   };
 }
 
-export function pageMeta(title: string, description: string, path: string, type = "website") {
+
+export function pageMeta(
+  title: string,
+  description: string,
+  path: string,
+  type = "website"
+) {
+  const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl = `https://lifesavehomecare.com${canonicalPath}`;
+
   return {
     meta: [
       { title },
@@ -39,11 +48,11 @@ export function pageMeta(title: string, description: string, path: string, type 
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: type },
-      { property: "og:url", content: path },
+      { property: "og:url", content: canonicalUrl },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: canonicalUrl }],
   };
 }

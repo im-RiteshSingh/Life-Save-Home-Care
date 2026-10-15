@@ -90,6 +90,13 @@ const galleryItems = [
     alt: "Original service video 5",
     caption: "Our Services",
   },
+  {
+    id: "video-6",
+    type: "video",
+    src: "/gallery/video-6.mp4",
+    alt: "Original service video 6",
+    caption: "Our Physiotherapy Service",
+  }
 ];
 
 
