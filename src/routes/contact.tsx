@@ -136,8 +136,8 @@ function Contact() {
                   Visit Our Office
                 </span>
                 <span className="font-bold">
-                  {SITE.addressLine1}, Patna-{SITE.postalCode}
-                </span>
+  {SITE.addressLine1}, {SITE.city}, {SITE.region} - {SITE.postalCode}
+</span>
                 <span className="block text-sm text-muted-foreground">
                   {SITE.addressLine2}
                 </span>
