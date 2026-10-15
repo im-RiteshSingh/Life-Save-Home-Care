@@ -22,7 +22,7 @@ export function Logo() {
     >
       <img
         src={logoAsset}
-        alt=""
+        alt="Life Save Home Care Logo"
         width={644}
         height={760}
         className="h-18 w-auto shrink-0 transition-transform duration-300 hover:scale-105 xl:h-[72px]"
