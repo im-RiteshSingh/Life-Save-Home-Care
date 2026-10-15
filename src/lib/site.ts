@@ -10,9 +10,10 @@ export const SITE = {
   region: "Bihar",
   postalCode: "800020",
   gstin: "10AAGCL7409R1Z6",
-  mapsUrl: "https://maps.app.goo.gl/nGwnYptM2Hr4pQDQ7",
+  mapsUrl: "https://maps.app.goo.gl/MmEP25isyY8DWh3q8",
+  
   mapsEmbed:
-    "https://www.google.com/maps?q=P.+C.+Colony+Kankarbagh+Patna+800020&output=embed",
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3256.326240861452!2d85.14826997850706!3d25.593029857454134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f2a7000c421a53%3A0x11f725656b2be19a!2sLife%20Save%20Home%20Care%20Pvt.%20Ltd.!5e1!3m2!1sen!2sin!4v1792043034251!5m2!1sen!2sin",
 };
 
 export const WA_GENERAL =
