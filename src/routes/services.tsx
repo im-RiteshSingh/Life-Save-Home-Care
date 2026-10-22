@@ -1,5 +1,5 @@
 
-import servicesBanner from "@/assets/services-banner.png";
+import servicesBanner from "@/assets/services-banner.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { byCategory } from "@/data/services";
 import { pageMeta } from "@/components/site/Breadcrumbs";
@@ -20,11 +20,13 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <>
+
       <PageHeader
         crumb="Services"
         title="Home Healthcare & Ambulance Services in Patna"
         intro="Explore healthcare services arranged around the needs of patients and their families. From medical support at home to patient transportation, Life Save Home Care helps you explore suitable care options."
         backgroundImage={servicesBanner}
+        className="services-page-header"
       />
 
       {/* Home Healthcare Services */}

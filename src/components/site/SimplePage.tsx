@@ -7,19 +7,21 @@ export function PageHeader({
   intro,
   crumb,
   backgroundImage,
+  className,
 }: {
   title: string;
   intro?: string;
   crumb: string;
   backgroundImage?: string;
+   className?: string;
 }) {
   return (
     <section
-      className="relative isolate overflow-hidden border-b
-        bg-slate-50 bg-cover bg-center bg-no-repeat"
+      className={`relative isolate overflow-hidden border-b
+  bg-slate-50 bg-cover bg-center bg-no-repeat ${className ?? ""}`}
       style={{
         backgroundImage: backgroundImage
-          ? `linear-gradient(90deg, rgba(255,255,255,0.92), rgba(235,245,255,0.78)), url("${backgroundImage}")`
+          ? `linear-gradient(90deg, rgba(255,255,255,0.35), rgba(235,245,255,0.15)), url("${backgroundImage}")`
           : undefined,
         backgroundSize: "cover",
         backgroundPosition: "center",
@@ -30,7 +32,8 @@ export function PageHeader({
           w-full px-4 py-7
           sm:px-6 sm:py-10
           md:py-12
-          lg:py-16"
+          lg:py-16
+          lsh-fade-in"
       >
         <Breadcrumbs items={[{ label: crumb }]} />
 
@@ -42,7 +45,8 @@ export function PageHeader({
             sm:mt-5 sm:text-3xl
             md:text-4xl
             lg:text-5xl
-            xl:text-6xl"
+            xl:text-6xl
+            lsh-slide-up"
         >
           {title}
         </h1>
@@ -52,7 +56,8 @@ export function PageHeader({
             className="mt-3 max-w-2xl
               text-sm leading-relaxed text-slate-700
               sm:mt-4 sm:text-base
-              md:text-lg"
+              md:text-lg
+              lsh-delay-1"
           >
             {intro}
           </p>

@@ -1,16 +1,73 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import {
+  ChevronDown,
+  Menu,
+  Phone,
+  X,
+  HeartPulse,
+  HandHeart,
+  Stethoscope,
+  Activity,
+  TestTube,
+  Ambulance,
+  TrainFront,
+  Plane,
+  
+} from "lucide-react";
 import { byCategory } from "@/data/services";
 import { SITE } from "@/lib/site";
 import { BookButton, CallButton, WhatsAppButton } from "./Cta";
 import logoAsset from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
 
+const movingServices = [
+  {
+    label: "ICU Setup",
+    icon: HeartPulse,
+    to: "/icu-setup-critical-care-at-home",
+  },
+  {
+    label: "Nursing Care",
+    icon: HandHeart,
+    to: "/nursing-care-at-home-patna",
+  },
+  {
+    label: "Doctor Visit",
+    icon: Stethoscope,
+    to: "/doctor-visit-at-home-patna",
+  },
+  {
+    label: "Physiotherapy",
+    icon: Activity,
+    to: "/physiotherapy-at-home-patna",
+  },
+  {
+    label: "Blood Test",
+    icon: TestTube,
+    to: "/blood-test-at-home-patna",
+  },
+  {
+    label: "Road Ambulance",
+    icon: Ambulance,
+    to: "/road-ambulance-patna",
+  },
+  {
+    label: "Train Ambulance",
+    icon: TrainFront,
+    to: "/train-ambulance-patna",
+  },
+  {
+    label: "Air Ambulance",
+    icon: Plane,
+    to: "/air-ambulance-patna",
+  },
+];
 const groups = [
   { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
   { label: "Ambulance", items: [{ to: "/ambulance-services-patna", label: "All Ambulance Services" }, ...byCategory("ambulance").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
   { label: "Specialized Care", items: [{ to: "/specialized-care", label: "All Specialized Care" }, ...byCategory("specialized").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
+  
 ];
 
 export function Logo() {
@@ -53,13 +110,46 @@ export function Header() {
   }), [router]);
   return (
     <>
-      <div className="bg-emergency text-emergency-foreground">
-        <div className="container-site flex min-h-9 items-center justify-center gap-2 text-center text-xs font-semibold sm:text-sm">
-          <span>24/7 Healthcare & Emergency Assistance</span>
-          
-          
+    
+<div className="bg-emergency text-emergency-foreground">
+  <div className="container-site overflow-hidden">
+    <div className="announcement-marquee flex w-max items-center">
+      {[0, 1].map((group) => (
+        <div
+          key={group}
+          className="flex shrink-0 items-center gap-6 pr-6 py-2 text-xs font-semibold sm:text-sm"
+          aria-hidden={group === 1}
+        >
+          <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+            <HeartPulse className="size-4" aria-hidden="true" />
+            24/7 Healthcare &amp; Emergency Assistance
+          </span>
+
+          <span className="h-5 w-px shrink-0 bg-white/40" aria-hidden="true" />
+
+          {movingServices.map((service) => {
+            const Icon = service.icon;
+
+            return (
+              <Link
+                key={service.to}
+                to={service.to}
+                tabIndex={group === 1 ? -1 : undefined}
+                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:underline"
+              >
+                <Icon className="size-4" aria-hidden="true" />
+                <span>{service.label}</span>
+              </Link>
+            );
+          })}
         </div>
-      </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+     
+
       <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur" onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         setOpen(false);

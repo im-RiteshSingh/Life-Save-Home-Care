@@ -4,7 +4,7 @@ export const SITE = {
   phoneTel: "tel:+919771779715",
   phoneE164: "+919771779715",
   email: "lifesavehomecare4@gmail.com",
-  addressLine1: "E/5 P. C. Colony, Kankarbagh",
+  addressLine1: "1st Floor, E/5 P. C. Colony, Kankarbagh",
   addressLine2: "Near Patliputra Khel Parisar, Gate No. 2",
   city: "Patna",
   region: "Bihar",

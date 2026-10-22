@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Clock, HeartHandshake, Home, MapPin, Phone, ShieldCheck, Stethoscope, Users } from "lucide-react";
 import hero from "@/assets/hero-home-nursing.jpg";
@@ -8,7 +9,10 @@ import { pageMeta } from "@/components/site/Breadcrumbs";
 import { BookButton, CallButton, CtaBand, WhatsAppButton } from "@/components/site/Cta";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { FaqList, faqLd } from "@/components/site/FaqList";
-
+import bannerHomeCare from "@/assets/banner-home-care.jpg";
+import bannerDoctorVisit from "@/assets/banner-doctor-visit.jpg";
+import bannerAmbulance from "@/assets/banner-ambulance.jpg";
+import bannerIcuSetup from "@/assets/banner-icu-setup.jpg";
 const faqs = [
   { q: "What home healthcare services do you provide ?", a: "We provide ICU setup at home, nursing care at home, doctor consultation at home, physiotherapy at home and blood tests at home, alongside road, train and air ambulance services. Contact us to confirm arrangements." },
   { q: "How can I book a service?", a: "Call or WhatsApp +91 9771779715, or fill in the booking form. Our team will discuss the requirement and confirm availability." },
@@ -38,52 +42,148 @@ const trust = [
   { icon: Home, title: "Home-Based Convenience", text: "Recovery in familiar surroundings, close to family." },
   { icon: Stethoscope, title: "Many Services, One Call", text: "Nursing, ICU, physiotherapy and ambulance coordinated together." },
 ];
+const heroSlides = [
+   {
+  image: bannerIcuSetup,
+  eyebrow: "ICU SETUP AT HOME · PATNA",
+  description:
+    "Get professional ICU equipment and critical care support in the comfort of your home.",
+},
+  {
+    image: bannerHomeCare,
+    eyebrow: "HOME HEALTHCARE · PATNA, BIHAR",
+    description:
+      "Compassionate nursing, ICU setup and medical support in the comfort of your home.",
+  },
+  {
+    image: bannerDoctorVisit,
+    eyebrow: "DOCTOR VISITS · NURSING CARE · PATNA, BIHAR",
+    description:
+      "Get professional medical consultation and skilled nursing care for your loved ones at home.",
+  },
+  {
+    image: bannerAmbulance,
+    eyebrow: "24/7 HEALTHCARE & EMERGENCY ASSISTANCE · PATNA, BIHAR",
+    description:
+      "Explore road, train and air ambulance services for patient transportation.",
+  },
+
+];
+
+const getActiveSlide = (index: number) =>
+  heroSlides[index] ?? heroSlides[0]!;
 
 function Index() {
   const home = byCategory("home");
   const amb = byCategory("ambulance");
+  const [activeSlide, setActiveSlide] = useState(0);
+  const currentSlide = getActiveSlide(activeSlide);
+
+useEffect(() => {
+  const timer = window.setInterval(() => {
+    setActiveSlide((current) => (current + 1) % heroSlides.length);
+  }, 5000);
+
+  return () => window.clearInterval(timer);
+}, []);
 
   return (
     <>
-      <section className="home-hero relative bg-ink text-hero-foreground">
-        <img src={hero} alt="Nurse checking an elderly patient's blood pressure at home in Patna" width={1600} height={1104} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right" />
-        <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
-        <div className="container-site py-7 sm:py-12 lg:py-14">
-          <div className="hero-copy max-w-2xl">
-            <p className="text-xs font-bold uppercase">Home Healthcare & Ambulance · Patna, Bihar</p>
-            <h1 className="mt-4 text-3xl font-extrabold leading-[1.12] sm:text-5xl">
-              Professional Home Healthcare Services in Patna
-            </h1>
-            <p className="mt-4 max-w-xl text-base font-medium text-hero-foreground/90 sm:text-lg">
-              Compassionate medical care, nursing, critical care & ambulance services at your doorstep.
-            </p>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-hero-foreground/80 sm:text-base">
-              Life Save Home Care offers Home Healthcare Services in Patna, including ICU setup, nursing, doctor visits, physiotherapy, blood tests, and ambulance services
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
-              <CallButton />
-              <WhatsAppButton />
-              <BookButton />
-            </div>
-            <a href={SITE.phoneTel} className="mt-4 inline-flex items-center gap-2 text-2xl font-extrabold text-hero-foreground hover:underline sm:mt-6">
-              <Phone className="size-6" aria-hidden="true" /> {SITE.phoneDisplay}
-            </a>
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-hero-foreground/90 sm:mt-6 sm:text-sm">
-              {["Qualified Medical Staff", "24/7 Availability", "500+ Families Served"].map((t) => (
-                 <li key={t} className="flex items-center gap-1.5"><Check className="size-4 shrink-0" aria-hidden="true" />{t}</li>
-              ))}
-            </ul>
-          </div>
-            <a href="/ambulance-services-patna" className="mt-5 flex max-w-sm items-center justify-between gap-3 border-t border-hero-foreground/30 pt-4 sm:mt-8 sm:pt-5">
-              <span>
-                <span className="block text-xs font-bold uppercase">Emergency</span>
-                <span className="block font-bold">Need an ambulance?</span>
-                <span className="block text-sm text-hero-foreground/80">Road · Train · Air</span>
-              </span>
-              <span className="rounded-full bg-emergency px-4 py-2 text-sm font-semibold text-emergency-foreground">Get help</span>
-            </a>
-        </div>
-      </section>
+      
+<section className="home-hero relative bg-ink text-hero-foreground">
+  {heroSlides.map((slide, index) => (
+    <img
+      key={slide.image}
+      src={slide.image}
+      alt=""
+      aria-hidden="true"
+      fetchPriority={index === 0 ? "high" : "auto"}
+      className={`absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-1000 ${
+        activeSlide === index ? "opacity-100" : "opacity-0"
+      }`}
+    />
+  ))}
+
+  <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
+
+  <div className="container-site py-7 sm:py-12 lg:py-14">
+    <div className="hero-copy max-w-2xl">
+      <p className="text-xs font-bold uppercase">
+        {currentSlide.eyebrow}
+      </p>
+
+      <h1 className="mt-4 text-3xl font-extrabold leading-[1.12] sm:text-5xl">
+        Professional Home Healthcare Services in Patna
+      </h1>
+
+      <p className="mt-4 max-w-xl text-base font-medium text-hero-foreground/90 sm:text-lg">
+        {currentSlide.description}
+      </p>
+
+      <p className="mt-3 max-w-xl text-sm leading-relaxed text-hero-foreground/80 sm:text-base">
+        Life Save Home Care offers Home Healthcare Services in Patna,
+        including ICU setup, nursing, doctor visits, physiotherapy,
+        blood tests, and ambulance services.
+      </p>
+
+      <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
+        <CallButton />
+        <WhatsAppButton />
+        <BookButton />
+      </div>
+
+      <a
+        href={SITE.phoneTel}
+        className="mt-4 inline-flex items-center gap-2 text-2xl font-extrabold text-hero-foreground hover:underline sm:mt-6"
+      >
+        <Phone className="size-6" aria-hidden="true" />
+        {SITE.phoneDisplay}
+      </a>
+
+      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-hero-foreground/90 sm:mt-6 sm:text-sm">
+        {["Qualified Medical Staff", "24/7 Availability", "500+ Families Served"].map((t) => (
+          <li key={t} className="flex items-center gap-1.5">
+            <Check className="size-4 shrink-0" aria-hidden="true" />
+            {t}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-5 flex gap-2 sm:mt-6" aria-label="Hero slides">
+        {heroSlides.map((slide, index) => (
+          <button
+            key={slide.image}
+            type="button"
+            aria-label={`Show slide ${index + 1}`}
+            aria-pressed={activeSlide === index}
+            onClick={() => setActiveSlide(index)}
+            className={`h-2.5 rounded-full transition-all ${
+              activeSlide === index ? "w-8 bg-white" : "w-2.5 bg-white/50"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+
+    <a
+      href="/ambulance-services-patna"
+      className="mt-5 flex max-w-sm items-center justify-between gap-3 border-t border-hero-foreground/30 pt-4 sm:mt-8 sm:pt-5"
+    >
+      <span>
+        <span className="block text-xs font-bold uppercase">Emergency</span>
+        <span className="block font-bold">Need an ambulance?</span>
+        <span className="block text-sm text-hero-foreground/80">
+          Road · Train · Air
+        </span>
+      </span>
+      <span className="rounded-full bg-emergency px-4 py-2 text-sm font-semibold text-emergency-foreground">
+        Get help
+      </span>
+    </a>
+  </div>
+</section>
+
+  
 
       <section className="py-16 lg:py-20">
         <div className="container-site">

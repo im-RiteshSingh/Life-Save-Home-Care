@@ -4,7 +4,7 @@ import { pageMeta } from "@/components/site/Breadcrumbs";
 import { PageHeader } from "@/components/site/SimplePage";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { CtaBand } from "@/components/site/Cta";
-
+import specializedCareBackground from "@/assets/specialized-care-background.jpg";
 export const Route = createFileRoute("/specialized-care")({
   head: () => pageMeta(
     "Specialized Care at Home in Patna | Life Save Home Care",
@@ -17,7 +17,12 @@ export const Route = createFileRoute("/specialized-care")({
 function SpecializedCare() {
   return (
     <>
-      <PageHeader crumb="Specialized Care" title="Specialized Care at Home in Patna" intro="Care for specific patient needs, following the treating doctor's advice. Contact our team to discuss the care plan and confirm arrangements." />
+      <PageHeader
+  crumb="Specialized Care"
+  title="Specialized Care at Home in Patna"
+  intro="Care for specific patient needs, following the treating doctor's advice. Contact our team to discuss the care plan and confirm arrangements."
+  backgroundImage={specializedCareBackground}
+/>
       <section className="py-14">
         <div className="container-site grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {byCategory("specialized").map((s) => <ServiceCard key={s.slug} s={s} showImage />)}
