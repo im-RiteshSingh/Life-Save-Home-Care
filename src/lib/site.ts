@@ -58,5 +58,8 @@ export const localBusinessLd = {
     postalCode: SITE.postalCode,
     addressCountry: "IN",
   },
-  areaServed: { "@type": "City", name: "Patna" },
+ areaServed: SERVICE_AREAS.map((area) => ({
+  "@type": "City",
+  name: area,
+})),
 };

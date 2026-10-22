@@ -64,10 +64,33 @@ const movingServices = [
   },
 ];
 const groups = [
-  { label: "Services", items: byCategory("home").map((s) => ({ to: `/${s.slug}`, label: s.name })), all: "/services" },
-  { label: "Ambulance", items: [{ to: "/ambulance-services-patna", label: "All Ambulance Services" }, ...byCategory("ambulance").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
-  { label: "Specialized Care", items: [{ to: "/specialized-care", label: "All Specialized Care" }, ...byCategory("specialized").map((s) => ({ to: `/${s.slug}`, label: s.name }))] },
-  
+  {
+    label: "Services",
+    items: byCategory("home").map((s) => ({
+      to: `/${s.slug}`,
+      label: s.name,
+    })),
+    all: "/services",
+    allLabel: "View all services →",
+  },
+  {
+    label: "Ambulance",
+    items: byCategory("ambulance").map((s) => ({
+      to: `/${s.slug}`,
+      label: s.name,
+    })),
+    all: "/ambulance-services-patna",
+    allLabel: "View all ambulance services →",
+  },
+  {
+    label: "Specialized Care",
+    items: byCategory("specialized").map((s) => ({
+      to: `/${s.slug}`,
+      label: s.name,
+    })),
+    all: "/specialized-care",
+    allLabel: "View all specialized care →",
+  },
 ];
 
 export function Logo() {
@@ -79,7 +102,7 @@ export function Logo() {
     >
       <img
         src={logoAsset}
-        alt="Life Save Home Care Logo"
+        alt=""
         width={644}
         height={760}
         className="h-18 w-auto shrink-0 transition-transform duration-300 hover:scale-105 xl:h-[72px]"
@@ -148,8 +171,6 @@ export function Header() {
   </div>
 </div>
 
-     
-
       <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur" onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         setOpen(false);
@@ -181,9 +202,25 @@ export function Header() {
                 <div id={`nav-${g.label.replaceAll(" ", "-")}`} className={`absolute left-0 top-full w-72 pt-2 transition-[opacity,transform,visibility] duration-150 ${activeGroup === g.label ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}>
                   <ul className="rounded-xl border bg-popover p-2 shadow-lift">
                     {g.items.map((i) => (
-                      <li key={i.to}><a href={i.to} className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary">{i.label}</a></li>
-                    ))}
-                    {g.all && <li><Link to="/services" className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary">View all services →</Link></li>}
+  <li key={i.to}>
+    <Link
+      to={i.to}
+      className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary"
+    >
+      {i.label}
+    </Link>
+  </li>
+))}
+{g.all && (
+  <li>
+    <Link
+      to={g.all}
+      className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+    >
+      {g.allLabel}
+    </Link>
+  </li>
+)}
                   </ul>
                 </div>
               </div>
@@ -208,14 +245,48 @@ export function Header() {
         {open && (
           <nav id="mobile-nav" aria-label="Mobile" className="site-nav max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain border-t bg-card xl:hidden">
             <div className="container-site space-y-1 py-4" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
-              {[["/", "Home"], ["/about-us", "About Us"], ["/services", "All Services"], ["/blog", "Blog"], ["/gallery", "Gallery"], ["/contact", "Contact"]].map(([to, l]) => (
-                <a key={to} href={to} className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary">{l}</a>
-              ))}
+            {(
+  [
+    ["/", "Home"],
+    ["/about-us", "About Us"],
+    ["/services", "All Services"],
+    ["/blog", "Blog"],
+    ["/gallery", "Gallery"],
+    ["/contact", "Contact"],
+  ] as const
+).map(([to, label]) => (
+  <Link
+    key={to}
+    to={to}
+    className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary"
+  >
+    {label}
+  </Link>
+))}
               {groups.map((g) => (
                 <details key={g.label} className="rounded-lg">
                   <summary className="cursor-pointer px-3 py-3 font-semibold">{g.label}</summary>
                   <ul className="pb-2 pl-3">
-                    {g.items.map((i) => <li key={i.to}><a href={i.to} className="block px-3 py-2 text-sm text-muted-foreground">{i.label}</a></li>)}
+                    {g.items.map((i) => (
+  <li key={i.to}>
+    <Link
+      to={i.to}
+      className="block px-3 py-2 text-sm text-muted-foreground hover:bg-secondary"
+    >
+      {i.label}
+    </Link>
+  </li>
+))}
+{g.all && (
+  <li>
+    <Link
+      to={g.all}
+      className="block px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+    >
+      {g.allLabel}
+    </Link>
+  </li>
+)}
                   </ul>
                 </details>
               ))}

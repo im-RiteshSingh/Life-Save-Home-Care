@@ -6,8 +6,7 @@ import { SITE, waLink, WA_GENERAL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors focus-visible:outline-none";
-
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 export const ctaStyles = {
   primary: cn(base, "bg-primary text-primary-foreground hover:bg-primary/90"),
   call: cn(base, "bg-emergency text-emergency-foreground hover:bg-emergency/90"),
