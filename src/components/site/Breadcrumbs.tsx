@@ -40,9 +40,9 @@ export function pageMeta(
   type = "website"
 ) {
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
-  const canonicalUrl = `https://lifesavehomecare.com${canonicalPath}`;
+  const canonicalUrl = `https://www.lifesavehomecare.com${canonicalPath}`;
 
-  const socialImage = "https://lifesavehomecare.com/og-image.png";
+  const socialImage = "https://www.lifesavehomecare.com/og-image.png";
 
   return {
     meta: [
