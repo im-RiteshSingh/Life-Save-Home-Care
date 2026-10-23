@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { SITE, waLink, WA_GENERAL } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 const base =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -15,9 +16,25 @@ export const ctaStyles = {
   ghostLight: cn(base, "border border-ink-foreground/30 text-ink-foreground hover:bg-ink-foreground/10"),
 };
 
-export function CallButton({ className, label = "Call Now" }: { className?: string; label?: string }) {
+
+export function CallButton({
+  className,
+  label = "Call Now",
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
-    <a href={SITE.phoneTel} className={cn(ctaStyles.call, className)} aria-label={`Call ${SITE.phoneDisplay}`}>
+    <a
+      href={SITE.phoneTel}
+      onClick={() =>
+        trackEvent("phone_click", {
+          button_label: label,
+        })
+      }
+      className={cn(ctaStyles.call, className)}
+      aria-label={`Call ${SITE.phoneDisplay}`}
+    >
       <Phone className="size-4" aria-hidden="true" /> {label}
     </a>
   );
@@ -37,13 +54,23 @@ export function WhatsAppButton({
       href={waLink(message)}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() =>
+        trackEvent("whatsapp_click", {
+          button_label: label,
+        })
+      }
       className={cn(ctaStyles.whatsapp, className)}
     >
-      <FontAwesomeIcon icon={faWhatsapp} className="size-5" aria-hidden="true" />
+      <FontAwesomeIcon
+        icon={faWhatsapp}
+        className="size-5"
+        aria-hidden="true"
+      />
       {label}
     </a>
   );
 }
+
 
 export function BookButton({ className, service, label = "Book a Service" }: { className?: string; service?: string | undefined; label?: string }) {
   return (

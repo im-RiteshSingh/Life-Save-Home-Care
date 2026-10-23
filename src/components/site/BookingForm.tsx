@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { services } from "@/data/services";
 import { waLink } from "@/lib/site";
 import { CallButton, WhatsAppButton } from "./Cta";
+import { trackEvent } from "@/lib/analytics";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
@@ -55,6 +56,15 @@ export function BookingForm({ defaultService = "" }: { defaultService?: string }
     }
     setErrors({});
     const d = parsed.data;
+        trackEvent("generate_lead", {
+      form_name: "booking_form",
+      service: d.service,
+      service_category: isAmb ? "ambulance" : "home_care",
+    });
+
+    trackEvent("whatsapp_click", {
+      source: "booking_form",
+    });
     const svc = services.find((s) => s.slug === d.service)?.name ?? d.service;
     const lines = [
       "Hello Life Save Home Care, I would like to book a service.",
