@@ -83,6 +83,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
     scripts: [
+            {
+        src: "https://www.googletagmanager.com/gtag/js?id=G-K4FYV519HV",
+        async: true,
+      },
+      {
+        children: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', 'G-K4FYV519HV');
+        `,
+      },
       { type: "application/ld+json", children: JSON.stringify(localBusinessLd) },
       {
         type: "application/ld+json",
