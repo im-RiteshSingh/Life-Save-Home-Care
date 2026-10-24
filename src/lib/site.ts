@@ -44,12 +44,19 @@ export const SERVICE_AREAS = [
   "Madhepura",
 ];
 
+
 export const localBusinessLd = {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
+  "@id": "https://lifesavehomecare.com/#localbusiness",
   name: SITE.name,
+  url: "https://lifesavehomecare.com/",
+  logo: "https://lifesavehomecare.com/assets/logo-DM50r9yZ.png",
+  description:
+    "Home healthcare support and coordination services in Patna, Bihar, including nursing care, ICU setup at home, doctor visits, physiotherapy, blood tests and ambulance assistance.",
   telephone: SITE.phoneE164,
   email: SITE.email,
+  hasMap: SITE.mapsUrl,
   address: {
     "@type": "PostalAddress",
     streetAddress: `${SITE.addressLine1}, ${SITE.addressLine2}`,
@@ -58,8 +65,9 @@ export const localBusinessLd = {
     postalCode: SITE.postalCode,
     addressCountry: "IN",
   },
- areaServed: SERVICE_AREAS.map((area) => ({
-  "@type": "City",
-  name: area,
-})),
+  areaServed: SERVICE_AREAS.map((area) => ({
+    "@type": "City",
+    name: area,
+  })),
 };
+
