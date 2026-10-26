@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer, MobileBar } from "@/components/site/Footer";
 import { localBusinessLd } from "@/lib/site";
+import { BookingPopup } from "@/components/site/BookingPopup";
 
 function NotFoundComponent() {
   return (
@@ -73,7 +74,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Life Save Home Care" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#1f4fa0" },
+      { name: "theme-color", content: "#0f7c86" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -169,6 +170,7 @@ function RootComponent() {
       </main>
       <Footer />
       <MobileBar />
+      <BookingPopup />
     </QueryClientProvider>
   );
 }
