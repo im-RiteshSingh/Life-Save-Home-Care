@@ -50,40 +50,40 @@
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.985 0.004 240);
+  --background: oklch(0.985 0.008 190);
   --foreground: oklch(0.24 0.045 255);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.24 0.045 255);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.24 0.045 255);
-  --primary: oklch(0.42 0.13 255);
+  --primary: oklch(0.5 0.1 195);
   --brand: oklch(0.55 0.2 27);
   --primary-foreground: oklch(0.99 0 0);
-  --primary-soft: oklch(0.95 0.025 250);
-  --secondary: oklch(0.955 0.012 240);
+  --primary-soft: oklch(0.95 0.035 190);
+  --secondary: oklch(0.955 0.02 195);
   --secondary-foreground: oklch(0.3 0.06 255);
-  --teal: oklch(0.56 0.1 185);
+  --teal: oklch(0.65 0.12 175);
   --teal-foreground: oklch(0.99 0 0);
   --teal-soft: oklch(0.95 0.03 185);
   --emergency: oklch(0.55 0.2 27);
   --emergency-foreground: oklch(0.99 0 0);
   --whatsapp: oklch(0.55 0.14 150);
   --whatsapp-foreground: oklch(0.99 0 0);
-  --ink: oklch(0.22 0.05 258);
+  --ink: oklch(0.24 0.07 255);
   --ink-foreground: oklch(0.96 0.01 240);
   --muted: oklch(0.955 0.01 240);
   --muted-foreground: oklch(0.47 0.03 255);
-  --accent: oklch(0.95 0.025 250);
-  --accent-foreground: oklch(0.32 0.1 255);
+  --accent: oklch(0.95 0.035 185);
+  --accent-foreground: oklch(0.32 0.08 200);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.91 0.012 245);
   --input: oklch(0.88 0.015 245);
-  --ring: oklch(0.55 0.13 255);
+  --ring: oklch(0.6 0.11 190);
   --shadow-card-v: 0 1px 2px oklch(0.3 0.05 255 / 0.05), 0 4px 16px -6px oklch(0.3 0.05 255 / 0.08);
   --shadow-lift-v: 0 12px 32px -12px oklch(0.35 0.1 255 / 0.22);
   --hero-foreground: oklch(0.99 0 0);
-  --hero-scrim: linear-gradient(90deg, oklch(0.2 0.05 255 / 0.94) 0%, oklch(0.2 0.05 255 / 0.85) 40%, oklch(0.2 0.05 255 / 0.22) 100%);
+  --hero-scrim: linear-gradient(100deg, oklch(0.22 0.07 255 / 0.95) 0%, oklch(0.3 0.08 220 / 0.86) 45%, oklch(0.45 0.1 190 / 0.25) 100%);
 }
 
 @keyframes float-ring {
@@ -444,3 +444,9 @@ footer a { transition: color 180ms ease; }
 @media (prefers-reduced-motion: reduce) {
   #main :where(input, select, textarea), footer a { transition: none; }
 }
+
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+.home-hero img { animation: hero-zoom 1.6s cubic-bezier(0.22,1,0.36,1) both; }
+@utility animate-pop-in { animation: pop-in 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .home-hero img { animation: none; } }
