@@ -74,7 +74,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Life Save Home Care" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#0f7c86" },
+      { name: "theme-color", content: "#1d4ed8" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
