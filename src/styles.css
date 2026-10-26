@@ -341,3 +341,53 @@
   pointer-events: none;
   z-index: 0;
 }
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-reveal {
+  animation: hero-reveal 700ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-reveal {
+    animation: none;
+  }
+}
+
+
+/* Homepage scroll-reveal animation */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-on-scroll.is-reveal-ready {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.reveal-on-scroll.is-reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-reveal-ready {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

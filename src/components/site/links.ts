@@ -1,6 +1,7 @@
 import { services } from "@/data/services";
 import nursing from "@/assets/hero-home-nursing.jpg";
 import icu from "@/assets/home-icu.jpg";
+import elderly from "@/assets/elderly-care.jpg";
 import physio from "@/assets/physiotherapy.jpg";
 import ambulance from "@/assets/ambulance.jpg";
 import train from "@/assets/train-ambulance.jpg";
@@ -18,7 +19,7 @@ import cancer from "@/assets/cancer-care.jpg";
 import paralysis from "@/assets/paralysis-care.jpg";
 import dementia from "@/assets/dementia-care.jpg";
 
-export const images = { nursing, icu, physio, ambulance, train, air, doctor, blood, tracheostomy, wound, ryles, foley, vaccination, bedridden, postop, cancer, paralysis, dementia };
+export const images = { nursing, elderly, icu, physio, ambulance, train, air, doctor, blood, tracheostomy, wound, ryles, foley, vaccination, bedridden, postop, cancer, paralysis, dementia };
 
 const extra: Record<string, string> = {
   "ambulance-services-patna": "Ambulance Services",

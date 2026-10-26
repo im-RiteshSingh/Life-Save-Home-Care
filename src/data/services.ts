@@ -1,5 +1,5 @@
 export type Category = "home" | "ambulance" | "specialized";
-export type ImageKey = "nursing" | "icu" | "physio" | "ambulance" | "train" | "air" | "doctor" | "blood" | "tracheostomy" | "wound" | "ryles" | "foley" | "vaccination" | "bedridden" | "postop" | "cancer" | "paralysis" | "dementia";
+export type ImageKey = "nursing" | "elderly" | "icu" | "physio" | "ambulance" | "train" | "air" | "doctor" | "blood" | "tracheostomy" | "wound" | "ryles" | "foley" | "vaccination" | "bedridden" | "postop" | "cancer" | "paralysis" | "dementia";
 export type Faq = { q: string; a: string };
 
 export type Service = {
@@ -299,6 +299,94 @@ export const services: Service[] = [
   },
 
     
+  {
+    slug: "elderly-care-at-home-patna",
+    name: "Elderly Care at Home",
+    h1: "Elderly Care at Home in Patna",
+    category: "home",
+    short:
+      "Compassionate home care for senior citizens, including daily living assistance, companionship and support with personal care.",
+    intro:
+      "Life Save Home Care helps families enquire about elderly care at home in Patna. Support can be discussed for senior citizens who need assistance with daily activities, personal hygiene, mobility, companionship or coordination with family members. The care plan and staff availability should be confirmed according to the individual's needs.",
+    metaTitle:
+      "Elderly Care at Home in Patna | Senior Citizen Care – Life Save Home Care",
+    metaDescription:
+      "Looking for elderly care at home in Patna? Enquire about senior citizen support, personal care, mobility assistance and companionship with Life Save Home Care.",
+    image: "elderly",
+    icon: "HandHeart",
+    confirmed: true,
+    whoNeeds: [
+      "Senior citizens who need help with daily activities",
+      "Older adults who need assistance with personal hygiene and dressing",
+      "Elderly people who need support with walking and mobility",
+      "Senior citizens who may benefit from companionship and routine support",
+      "Families seeking help coordinating an older family member's care at home",
+    ],
+    provides: [
+      {
+        title: "Daily Living Assistance",
+        text: "Assistance with agreed daily activities, routines and personal comfort based on the person's needs.",
+      },
+      {
+        title: "Personal Hygiene Support",
+        text: "Help with bathing, dressing, grooming and toileting, according to the agreed care plan.",
+      },
+      {
+        title: "Mobility Assistance",
+        text: "Support with safe movement and everyday mobility, based on the person's abilities and care requirements.",
+      },
+      {
+        title: "Companionship and Routine Support",
+        text: "Friendly companionship and help maintaining daily routines and social engagement.",
+      },
+      {
+        title: "Family Care Coordination",
+        text: "Communication with family members about routine care needs and changes that may require professional attention.",
+      },
+    ],
+    options: [
+      "Daytime elderly care",
+      "Personal care assistance",
+      "Mobility and walking support",
+      "Companionship and routine assistance",
+      "Enquiry about extended care hours",
+    ],
+    included: [
+      "Discussion of the senior citizen's needs",
+      "Care arrangements as agreed and confirmed",
+      "Routine assistance according to the agreed care plan",
+    ],
+    notIncluded: HOME_NOT_INCLUDED,
+    faqs: [
+      {
+        q: "Do you provide elderly care at home in Patna?",
+        a: "You can contact Life Save Home Care to discuss elderly care requirements in Patna. Staff availability and the suitable type of support must be confirmed.",
+      },
+      {
+        q: "What help can an elderly caregiver provide?",
+        a: "Depending on the agreed service, support may include daily living assistance, personal hygiene, mobility assistance and companionship. Medical or nursing tasks require appropriately qualified staff.",
+      },
+      {
+        q: "Can I arrange care for an elderly person living alone?",
+        a: "Contact us to discuss the person's daily needs, living arrangements and required hours of support. A suitable care arrangement must be confirmed before service begins.",
+      },
+      {
+        q: "Can elderly care include nursing support?",
+        a: "If medical or nursing care is required, enquire separately about nursing services. The required qualifications, care plan and staff availability should be confirmed.",
+      },
+      {
+        q: "How much does elderly care at home cost?",
+        a: "Charges depend on the type of support, care hours and individual requirements. Contact Life Save Home Care for a quotation.",
+      },
+    ],
+    related: [
+      "nursing-care-at-home-patna",
+      "doctor-visit-at-home-patna",
+      "physiotherapy-at-home-patna",
+      "dementia-care-at-home",
+    ],
+  },
+
   
     {
   slug: "doctor-visit-at-home-patna",

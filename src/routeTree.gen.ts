@@ -21,6 +21,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DementiaCareAtHomeRouteImport } from './routes/dementia-care-at-home'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DoctorVisitAtHomePatnaRouteImport } from './routes/doctor-visit-at-home-patna'
+import { Route as ElderlyCareAtHomePatnaRouteImport } from './routes/elderly-care-at-home-patna'
 import { Route as FoleyCatheterizationAtHomeRouteImport } from './routes/foley-catheterization-at-home'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HomeNursingCarePatnaRouteImport } from './routes/home-nursing-care-patna'
@@ -100,6 +101,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const DoctorVisitAtHomePatnaRoute = DoctorVisitAtHomePatnaRouteImport.update({
   id: '/doctor-visit-at-home-patna',
   path: '/doctor-visit-at-home-patna',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElderlyCareAtHomePatnaRoute = ElderlyCareAtHomePatnaRouteImport.update({
+  id: '/elderly-care-at-home-patna',
+  path: '/elderly-care-at-home-patna',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoleyCatheterizationAtHomeRoute =
@@ -219,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/elderly-care-at-home-patna': typeof ElderlyCareAtHomePatnaRoute
   '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
@@ -253,6 +260,7 @@ export interface FileRoutesByTo {
   '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/elderly-care-at-home-patna': typeof ElderlyCareAtHomePatnaRoute
   '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
@@ -288,6 +296,7 @@ export interface FileRoutesById {
   '/dementia-care-at-home': typeof DementiaCareAtHomeRoute
   '/disclaimer': typeof DisclaimerRoute
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
+  '/elderly-care-at-home-patna': typeof ElderlyCareAtHomePatnaRoute
   '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
   '/gallery': typeof GalleryRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
@@ -324,6 +333,7 @@ export interface FileRouteTypes {
     | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/elderly-care-at-home-patna'
     | '/foley-catheterization-at-home'
     | '/gallery'
     | '/home-nursing-care-patna'
@@ -358,6 +368,7 @@ export interface FileRouteTypes {
     | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/elderly-care-at-home-patna'
     | '/foley-catheterization-at-home'
     | '/gallery'
     | '/home-nursing-care-patna'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/dementia-care-at-home'
     | '/disclaimer'
     | '/doctor-visit-at-home-patna'
+    | '/elderly-care-at-home-patna'
     | '/foley-catheterization-at-home'
     | '/gallery'
     | '/home-nursing-care-patna'
@@ -427,6 +439,7 @@ export interface RootRouteChildren {
   DementiaCareAtHomeRoute: typeof DementiaCareAtHomeRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DoctorVisitAtHomePatnaRoute: typeof DoctorVisitAtHomePatnaRoute
+  ElderlyCareAtHomePatnaRoute: typeof ElderlyCareAtHomePatnaRoute
   FoleyCatheterizationAtHomeRoute: typeof FoleyCatheterizationAtHomeRoute
   GalleryRoute: typeof GalleryRoute
   HomeNursingCarePatnaRoute: typeof HomeNursingCarePatnaRoute
@@ -533,6 +546,13 @@ declare module '@tanstack/react-router' {
       path: '/doctor-visit-at-home-patna'
       fullPath: '/doctor-visit-at-home-patna'
       preLoaderRoute: typeof DoctorVisitAtHomePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/elderly-care-at-home-patna': {
+      id: '/elderly-care-at-home-patna'
+      path: '/elderly-care-at-home-patna'
+      fullPath: '/elderly-care-at-home-patna'
+      preLoaderRoute: typeof ElderlyCareAtHomePatnaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foley-catheterization-at-home': {
@@ -691,6 +711,7 @@ const rootRouteChildren: RootRouteChildren = {
   DementiaCareAtHomeRoute: DementiaCareAtHomeRoute,
   DisclaimerRoute: DisclaimerRoute,
   DoctorVisitAtHomePatnaRoute: DoctorVisitAtHomePatnaRoute,
+  ElderlyCareAtHomePatnaRoute: ElderlyCareAtHomePatnaRoute,
   FoleyCatheterizationAtHomeRoute: FoleyCatheterizationAtHomeRoute,
   GalleryRoute: GalleryRoute,
   HomeNursingCarePatnaRoute: HomeNursingCarePatnaRoute,

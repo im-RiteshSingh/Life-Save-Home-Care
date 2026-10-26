@@ -7,7 +7,7 @@ import { Breadcrumbs, breadcrumbLd, pageMeta } from "./Breadcrumbs";
 import { BookButton, CallButton, CtaBand, WhatsAppButton } from "./Cta";
 import { FaqList, faqLd } from "./FaqList";
 import { images, nameFor } from "./links";
-
+import elderlyImage from "@/assets/elderly-care.jpg";
 function crumbs(s: Service) {
   const parent =
     s.category === "ambulance"

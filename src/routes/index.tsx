@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState,useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Clock, HeartHandshake, Home, MapPin, Phone, ShieldCheck, Stethoscope, Users } from "lucide-react";
 import hero from "@/assets/hero-home-nursing.jpg";
@@ -78,6 +78,72 @@ function Index() {
   const amb = byCategory("ambulance");
   const [activeSlide, setActiveSlide] = useState(0);
   const currentSlide = getActiveSlide(activeSlide);
+  const pageRef = useRef<HTMLDivElement | null>(null);
+
+useEffect(() => {
+  const page = pageRef.current;
+  if (!page) return;
+
+  const elements = page.querySelectorAll(".reveal-on-scroll");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -30px 0px",
+    }
+  );
+
+  elements.forEach((element) => observer.observe(element));
+
+  return () => observer.disconnect();
+}, []);
+
+
+useEffect(() => {
+  const page = pageRef.current;
+  if (!page) return;
+
+  const elements = page.querySelectorAll(".reveal-on-scroll");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -30px 0px",
+    }
+  );
+
+  elements.forEach((element) => {
+    element.classList.add("is-reveal-ready");
+    observer.observe(element);
+  });
+
+  return () => observer.disconnect();
+}, []);
 
 useEffect(() => {
   const timer = window.setInterval(() => {
@@ -86,9 +152,8 @@ useEffect(() => {
 
   return () => window.clearInterval(timer);
 }, []);
-
   return (
-    <>
+    <div ref={pageRef}>
       
 <section className="home-hero relative bg-ink text-hero-foreground">
   {heroSlides.map((slide, index) => (
@@ -107,7 +172,10 @@ useEffect(() => {
   <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
 
   <div className="container-site py-7 sm:py-12 lg:py-14">
-    <div className="hero-copy max-w-2xl">
+    <div
+  key={activeSlide}
+  className="hero-copy max-w-2xl animate-hero-reveal"
+>
       <p className="text-xs font-bold uppercase">
         {currentSlide.eyebrow}
       </p>
@@ -185,7 +253,7 @@ useEffect(() => {
 
   
 
-      <section className="py-16 lg:py-20">
+      <section className="reveal-on-scroll py-16 lg:py-20">
         <div className="container-site">
           <p className="eyebrow">Our Services</p>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
@@ -198,7 +266,7 @@ useEffect(() => {
         </div>
       </section>
 
-      <section className="bg-ink py-16 text-ink-foreground lg:py-20">
+      <section className="reveal-on-scroll bg-ink py-16 text-ink-foreground lg:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:items-center">
           <img src={ambulanceImg} alt="Ambulance with paramedic ready for patient transfer in Patna" width={1408} height={1008} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover" />
           <div>
@@ -221,7 +289,7 @@ useEffect(() => {
       </section>
 
 
-      <section className="py-16 lg:py-20">
+      <section className="reveal-on-scroll py-16 lg:py-20">
         <div className="container-site">
           <p className="eyebrow">Specialized Care</p>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
@@ -234,7 +302,7 @@ useEffect(() => {
         </div>
       </section>
 
-      <section className="border-b bg-card py-12">
+      <section className="reveal-on-scroll border-b bg-card py-12">
         <div className="container-site flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="eyebrow">Gallery</p>
@@ -245,7 +313,7 @@ useEffect(() => {
         </div>
       </section>
 
-      <section className="bg-secondary/60 py-16 lg:py-20">
+      <section className="reveal-on-scroll bg-secondary/60 py-16 lg:py-20">
         <div className="container-site">
           <p className="eyebrow">How it works</p>
           <h2 className="mt-2 text-3xl font-bold md:text-4xl">From your first call to care at home</h2>
@@ -261,7 +329,7 @@ useEffect(() => {
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
+      <section className="reveal-on-scroll py-16 lg:py-20">
         <div className="container-site">
           <p className="eyebrow">Why families choose us</p>
           <h2 className="mt-2 text-3xl font-bold md:text-4xl">Why Families Choose Life Save Home Care</h2>
@@ -277,7 +345,7 @@ useEffect(() => {
         </div>
       </section>
 
-      <section className="bg-primary-soft py-16">
+      <section className="reveal-on-scroll bg-primary-soft py-16">
         <div className="container-site grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="text-3xl font-bold">Home Healthcare Services in Patna</h2>
@@ -293,6 +361,6 @@ useEffect(() => {
 
       <FaqList faqs={faqs} />
       <CtaBand />
-    </>
+    </div>
   );
 }
