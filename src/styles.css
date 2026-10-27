@@ -83,7 +83,7 @@
   --shadow-card-v: 0 1px 2px oklch(0.3 0.05 255 / 0.05), 0 4px 16px -6px oklch(0.3 0.05 255 / 0.08);
   --shadow-lift-v: 0 12px 32px -12px oklch(0.35 0.1 255 / 0.22);
   --hero-foreground: oklch(0.99 0 0);
-  --hero-scrim: linear-gradient(100deg, oklch(0.22 0.07 255 / 0.95) 0%, oklch(0.3 0.1 255 / 0.86) 45%, oklch(0.45 0.14 250 / 0.25) 100%);
+  --hero-scrim: linear-gradient(90deg, oklch(0 0 0 / 0.62) 0%, oklch(0 0 0 / 0.38) 45%, oklch(0 0 0 / 0) 75%);
 }
 
 @keyframes float-ring {
@@ -190,7 +190,7 @@
   .service-card:hover img { filter: saturate(1.08); }
 }
 @media (max-width: 767px) {
-  .hero-scrim { background: oklch(0.2 0.05 255 / 0.83); }
+  .hero-scrim { background: oklch(0 0 0 / 0.5); }
 }
 @media (min-width: 1024px) {
   html { scroll-padding-top: 8rem; }
