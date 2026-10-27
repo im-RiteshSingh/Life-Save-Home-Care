@@ -1,3 +1,4 @@
+import bookBanner from "@/assets/book-service-banner.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { pageMeta } from "@/components/site/Breadcrumbs";
