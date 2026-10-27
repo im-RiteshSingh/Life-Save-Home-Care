@@ -476,3 +476,8 @@ footer a { transition: color 180ms ease; }
     );
   }
 }
+@media (max-width: 767px) {
+  .book-page-header p {
+    max-width: 72%;
+  }
+}
