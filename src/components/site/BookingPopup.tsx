@@ -88,14 +88,14 @@ function QuickForm() {
   const [error, setError] = useState("");
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const d = Object.fromEntries(new FormData(e.currentTarget)) as { service?: string; name?: string; phone?: string; city?: string };
     const phone = (d.phone ?? "").replace(/[\s-]/g, "");
     if (!d.service) return setError("Please choose a service");
     if ((d.name ?? "").trim().length < 2) return setError("Please enter your name");
     if (!/^(\+91)?[6-9]\d{9}$/.test(phone)) return setError("Enter a valid 10-digit mobile number");
     if ((d.city ?? "").trim().length < 2) return setError("Please enter your city");
     setError("");
-    const msg = `Hello Life Save Home Care, I would like to book a service.\nService: ${d.service}\nName: ${d.name.trim()}\nMobile: ${phone}\nCity: ${d.city.trim()}`;
+    const msg = `Hello Life Save Home Care, I would like to book a service.\nService: ${d.service}\nName: ${(d.name ?? "").trim()}\nMobile: ${phone}\nCity: ${(d.city ?? "").trim()}`;
     window.open(waLink(msg), "_blank", "noopener");
   }
   return (
