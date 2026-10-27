@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { BookingForm } from "./BookingForm";
+import { services } from "@/data/services";
+import { waLink } from "@/lib/site";
 
 const KEY = "ls-booking-popup-seen";
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -69,7 +70,7 @@ export function BookingPopup() {
           </button>
         </div>
         <div className="overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
-          <BookingForm />
+          <QuickForm />
         </div>
         <div className="border-t px-4 py-3 sm:px-6">
           <button type="button" onClick={() => setOpen(false)} className="min-h-11 w-full rounded-full border px-5 text-sm font-semibold hover:bg-secondary">
@@ -78,5 +79,48 @@ export function BookingPopup() {
         </div>
       </div>
     </div>
+  );
+}
+
+const field = "mt-1.5 block min-h-12 w-full rounded-xl border border-input bg-card px-4 text-base focus:border-primary";
+
+function QuickForm() {
+  const [error, setError] = useState("");
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.currentTarget)) as { service?: string; name?: string; phone?: string; city?: string };
+    const phone = (d.phone ?? "").replace(/[\s-]/g, "");
+    if (!d.service) return setError("Please choose a service");
+    if ((d.name ?? "").trim().length < 2) return setError("Please enter your name");
+    if (!/^(\+91)?[6-9]\d{9}$/.test(phone)) return setError("Enter a valid 10-digit mobile number");
+    if ((d.city ?? "").trim().length < 2) return setError("Please enter your city");
+    setError("");
+    const msg = `Hello Life Save Home Care, I would like to book a service.\nService: ${d.service}\nName: ${(d.name ?? "").trim()}\nMobile: ${phone}\nCity: ${(d.city ?? "").trim()}`;
+    window.open(waLink(msg), "_blank", "noopener");
+  }
+  return (
+    <form onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
+      <div className="sm:col-span-2">
+        <label htmlFor="q-service" className="text-sm font-semibold">Required service</label>
+        <select id="q-service" name="service" defaultValue="" className={field}>
+          <option value="" disabled>Choose a service</option>
+          {services.map((s) => <option key={s.slug} value={s.name}>{s.name}</option>)}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="q-name" className="text-sm font-semibold">Name</label>
+        <input id="q-name" name="name" autoComplete="name" className={field} />
+      </div>
+      <div>
+        <label htmlFor="q-phone" className="text-sm font-semibold">Mobile number</label>
+        <input id="q-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" className={field} />
+      </div>
+      <div className="sm:col-span-2">
+        <label htmlFor="q-city" className="text-sm font-semibold">Your city</label>
+        <input id="q-city" name="city" autoComplete="address-level2" className={field} />
+      </div>
+      {error && <p role="alert" className="text-sm font-medium text-destructive sm:col-span-2">{error}</p>}
+      <button type="submit" className="min-h-12 rounded-full bg-primary px-6 font-bold text-primary-foreground hover:bg-primary/90 sm:col-span-2">Send on WhatsApp</button>
+    </form>
   );
 }
