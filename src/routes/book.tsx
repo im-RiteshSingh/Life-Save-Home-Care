@@ -15,7 +15,7 @@ function Book() {
   const { service } = Route.useSearch();
   return (
     <>
-      <PageHeader crumb="Book a Service" title="Book a Service" intro="Share a few basic details. Our team will contact you to understand the requirement and confirm availability." />
+      <PageHeader crumb="Book a Service" title="Book a Service" intro="Share a few basic details. Our team will contact you to understand the requirement and confirm availability." backgroundImage={bookBanner} />
       <section className="py-12">
         <div className="container-site max-w-3xl"><BookingForm defaultService={service ?? ""} /></div>
       </section>
