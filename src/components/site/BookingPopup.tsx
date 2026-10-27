@@ -34,7 +34,7 @@ export function BookingPopup() {
       if (e.key !== "Tab" || !dialogRef.current) return;
       const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null);
       if (!items.length) return;
-      const first = items[0], last = items[items.length - 1];
+      const first = items[0]!, last = items[items.length - 1]!;
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
