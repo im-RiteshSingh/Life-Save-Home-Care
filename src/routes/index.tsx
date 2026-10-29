@@ -45,7 +45,7 @@ const trust = [
 const heroSlides = [
    {
   image: bannerIcuSetup,
-  eyebrow: "ICU SETUP AT HOME · PATNA",
+  eyebrow: "ICU SETUP AT HOME · PATNA, BIHAR",
   description:
     "Get professional ICU equipment and critical care support in the comfort of your home.",
 },
@@ -307,7 +307,7 @@ useEffect(() => {
           <div>
             <p className="eyebrow">Gallery</p>
             <h2 className="mt-2 text-3xl font-bold">Passenger Photo Gallery</h2>
-            <p className="mt-3 text-muted-foreground">Care journeys shared with permission. Photos coming soon.</p>
+            <p className="mt-3 text-muted-foreground">Care journeys shared with permission .</p>
           </div>
           <Link to="/gallery" className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary px-6 font-semibold text-primary hover:bg-secondary">View Gallery →</Link>
         </div>
