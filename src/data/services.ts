@@ -807,9 +807,9 @@ export const services: Service[] = [
     "Life Save Home Care provides 24/7 enquiry and booking assistance for train ambulance transfers. We help families discuss long-distance patient transfers, travel routes, preferred dates, and medical support requirements. Our service covers enquiries for major cities across India, subject to railway connectivity, patient suitability, and confirmed arrangements. The treating doctor's advice and all travel and medical support details should be confirmed before departure.",
 
   metaTitle:
-    "Train Ambulance Service Across India | Life Save Home Care",
+    "Train Ambulance Service in Patna | Life Save Home Care",
   metaDescription:
-    "Enquire 24/7 about train ambulance services across India, including Patna, Delhi, Mumbai, Hyderabad, Kolkata and more. Call +91 9771779715.",
+    "Enquire 24/7 about train ambulance services in Patna, including Delhi, Mumbai, Hyderabad, Kolkata and more. Call +91 9771779715.",
 
   image: "train",
   icon: "TrainFront",
@@ -942,7 +942,7 @@ export const services: Service[] = [
     "Contact Life Save Home Care to enquire about air ambulance transfers to or from Patna. Arrangements depend on the patient's medical condition, the treating doctor's advice, the destination, flight availability and the medical support required during travel. Contact our team to discuss your requirements, confirm the proposed arrangements and request a quotation before booking.",
   metaTitle: "Air Ambulance Service in Patna | Life Save Home Care",
   metaDescription:
-    "Enquire about air ambulance services to and from Patna. Discuss patient condition, destination, flight availability, medical support and transfer costs.",
+    "Enquire about air ambulance services in Patna. Discuss patient condition, destination, flight availability, medical support and transfer costs.",
   image: "air",
   icon: "Plane",
   confirmed: true,

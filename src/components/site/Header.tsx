@@ -229,10 +229,12 @@ export function Header() {
             <Link to="/gallery" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Gallery</Link>
             <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Contact</Link>
           </nav>
-          <div className="hidden items-center gap-2 2xl:flex">
-            <CallButton className="min-h-10 px-4" />
-            <BookButton className="min-h-10 px-4" />
-          </div>
+          <div className="hidden items-center gap-2 xl:flex">
+           <CallButton className="min-h-10 px-3" />
+         <div className="hidden 2xl:block">
+        <BookButton className="min-h-10 px-4" />
+        </div>
+        </div>
           <div className="flex items-center gap-2 xl:hidden">
             <a href={SITE.phoneTel} className="grid size-11 place-items-center rounded-full bg-emergency text-emergency-foreground" aria-label="Call now">
               <Phone className="size-5" aria-hidden="true" />
