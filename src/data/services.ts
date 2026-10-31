@@ -942,7 +942,7 @@ export const services: Service[] = [
     "Contact Life Save Home Care to enquire about air ambulance transfers to or from Patna. Arrangements depend on the patient's medical condition, the treating doctor's advice, the destination, flight availability and the medical support required during travel. Contact our team to discuss your requirements, confirm the proposed arrangements and request a quotation before booking.",
   metaTitle: "Air Ambulance Service in Patna | Life Save Home Care",
   metaDescription:
-    "Enquire about air ambulance services in Patna. Discuss patient condition, destination, flight availability, medical support and transfer costs.",
+    "Need air ambulance services in Patna? Life Save Home Care is here to help with timely ambulance assistance. Call 9771779715 and request a quick callback within 5 seconds.",
   image: "air",
   icon: "Plane",
   confirmed: true,
