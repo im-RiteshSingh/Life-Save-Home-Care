@@ -60,12 +60,18 @@ export const Route = createFileRoute("/blog/$slug")({
 function PostPage() {
   const p = Route.useLoaderData();
 
+  const isDoctorBlog =
+    p.slug === "doctor-consultation-at-home-patna";
+
   const bannerColor =
     p.slug === "icu-setup-at-home-what-families-should-know"
       ? "bg-gradient-to-r from-teal-800 via-teal-600 to-emerald-500"
       : p.slug === "road-vs-train-vs-air-ambulance"
         ? "bg-gradient-to-r from-orange-700 via-red-600 to-orange-400"
         : "bg-gradient-to-r from-blue-800 via-blue-600 to-cyan-500";
+
+  const doctorLink =
+    "https://www.lifesavehomecare.com/doctor-visit-at-home-patna";
 
   return (
     <>
@@ -77,7 +83,7 @@ function PostPage() {
           ]}
         />
 
-        {/* Coloured title banner */}
+        {/* Title banner */}
         <header
           className={`relative mt-6 overflow-hidden rounded-3xl p-6 text-white shadow-lg sm:p-10 ${bannerColor}`}
         >
@@ -108,73 +114,250 @@ function PostPage() {
             className="pointer-events-none absolute -bottom-20 right-24 size-48 rounded-full bg-white/10 blur-3xl"
           />
         </header>
+          {/* Request a Callback CTA */}
+<div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">
+  <div>
+    <h2 className="text-lg font-bold text-black sm:text-xl">
+      Need Medical Assistance?
+    </h2>
+    <p className="mt-1 text-sm leading-6 text-slate-600">
+      Share your requirements with our team. We will help you
+      with the available healthcare services.
+    </p>
+  </div>
 
-       {/* Blog cover image */}
-{/* Blog cover image or ambulance video */}
-<div className="mt-8 overflow-hidden rounded-2xl border bg-black shadow-md">
-  {p.slug === "road-vs-train-vs-air-ambulance" ? (
-    <video
-      className="aspect-video w-full object-contain"
-      autoPlay
-      muted
-      loop
-      playsInline
-      controls
-      preload="metadata"
-    >
-      <source
-        src="/blog/ambulance-transfer.mp4"
-        type="video/mp4"
-      />
-      Your browser does not support video playback.
-    </video>
-  ) : (
-    <img
-      src={p.image}
-      alt={p.title}
-      className="h-64 w-full object-cover sm:h-80 lg:h-[420px]"
-      width={1200}
-      height={800}
-      fetchPriority="high"
-    />
-  )}
+  <a
+    href="/contact"
+    className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-all hover:opacity-90 sm:w-auto"
+  >
+    Request a Callback
+  </a>
 </div>
+           
+
+        
+
+
+        {/* Blog cover image or ambulance video */}
+        <div className="mt-8 overflow-hidden rounded-2xl border bg-black shadow-md">
+          {p.slug === "road-vs-train-vs-air-ambulance" ? (
+            <video
+              className="aspect-video w-full object-contain"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+            >
+              <source
+                src="/blog/ambulance-transfer.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support video playback.
+            </video>
+          ) : (
+            <img
+              src={p.image}
+              alt={p.title}
+              className="h-64 w-full object-cover sm:h-80 lg:h-[420px]"
+              width={1200}
+              height={800}
+              fetchPriority="high"
+            />
+          )}
+        </div>
 
         {/* Blog article content */}
         <div className="mx-auto mt-10 max-w-3xl">
-          {p.sections.map((s) => (
-            <section
-              key={s.h}
-              className="mt-8 rounded-2xl border bg-card p-5 shadow-sm sm:p-7"
-            >
-              <div
-                className={`mb-4 h-1.5 w-16 rounded-full ${
-                  p.slug === "icu-setup-at-home-what-families-should-know"
-                    ? "bg-gradient-to-r from-teal-600 to-emerald-400"
-                    : p.slug === "road-vs-train-vs-air-ambulance"
-                      ? "bg-gradient-to-r from-orange-600 to-red-400"
-                      : "bg-gradient-to-r from-blue-600 to-cyan-400"
-                }`}
-              />
+          {p.sections.map((s) => {
+            const isFaq =
+              isDoctorBlog &&
+              s.h.toLowerCase().includes("frequently asked questions");
 
-              <h2 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
-                {s.h}
-              </h2>
+            return (
+              <section
+                key={s.h}
+                className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+              >
+                <div
+                  className={`mb-4 h-1.5 w-16 rounded-full ${
+                    p.slug === "icu-setup-at-home-what-families-should-know"
+                      ? "bg-gradient-to-r from-teal-600 to-emerald-400"
+                      : p.slug === "road-vs-train-vs-air-ambulance"
+                        ? "bg-gradient-to-r from-orange-600 to-red-400"
+                        : "bg-gradient-to-r from-blue-600 to-cyan-400"
+                  }`}
+                />
 
-              {s.p.map((t) => (
-                <p
-                  key={t}
-                  className="mt-4 leading-7 text-foreground/80"
-                >
-                  {t}
-                </p>
-              ))}
-            </section>
-          ))}
+                <h2 className="text-xl font-extrabold leading-snug text-black sm:text-2xl">
+                  {s.h}
+                </h2>
+
+                <div className="mt-5 space-y-4">
+                  {s.p.map((t, index) => {
+                    // Keep the original layout for existing blogs
+                    if (!isDoctorBlog) {
+                      return (
+                        <p
+                          key={index}
+                          className="leading-7 text-slate-700"
+                        >
+                          {t}
+                        </p>
+                      );
+                    }
+
+                    // FAQ: display question and answer separately
+                   if (isFaq) {
+  const match = t.match(/^(\d+\.\s*[^?]+\?)(.*)$/s);
+
+  if (match) {
+    return (
+      <div
+        key={index}
+        className="rounded-xl border border-slate-200 bg-slate-50 p-5"
+      >
+        <h3 className="font-bold leading-7 text-black">
+          {(match[1] ?? "").trim()}
+        </h3>
+
+        <p className="mt-2 leading-7 text-slate-700">
+          {(match[2] ?? "").trim()}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <p
+      key={index}
+      className="leading-7 text-slate-700"
+    >
+      {t}
+    </p>
+  );
+}
+
+                    // Convert the existing comma-separated
+                    // health assessment items into a bullet list
+                    if (
+                      s.h === "What Is Doctor Consultation at Home?" &&
+                      t.startsWith("General health assessment")
+                    ) {
+                      const items = t.split(", ");
+
+                      return (
+                        <ul
+                          key={index}
+                          className="ml-1 space-y-3"
+                        >
+                          {items.map((item, itemIndex) => (
+                            <li
+                              key={itemIndex}
+                              className="flex items-start gap-3 leading-7 text-slate-700"
+                            >
+                              <span className="mt-3 size-2 shrink-0 rounded-full bg-blue-600" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+
+                    // Convert the existing semicolon-separated
+                    // patient groups into bullet points
+                    if (
+                      s.h.startsWith(
+                        "Doctor Consultation at Home in Patna:"
+                      ) &&
+                      t.startsWith("A home consultation may be useful")
+                    ) {
+                      const items = t
+                        .replace(
+                          "A home consultation may be useful for patients experiencing ",
+                          ""
+                        )
+                        .split("; ");
+
+                      return (
+                        <div key={index}>
+                          <p className="leading-7 text-slate-700">
+                            A home consultation may be useful for patients experiencing:
+                          </p>
+
+                          <ul className="mt-3 space-y-2">
+                            {items.map((item, itemIndex) => (
+                              <li
+                                key={itemIndex}
+                                className="flex items-start gap-3 leading-7 text-slate-700"
+                              >
+                                <span className="mt-3 size-2 shrink-0 rounded-full bg-blue-600" />
+                                <span>{item.replace(/;$/, "")}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    }
+
+                    // Highlight labels before colons
+                    const labelMatch = t.match(
+                      /^((?:Step \d+ – )?[^:]{2,70}:)(.*)$/s
+                    );
+
+                    const label = labelMatch
+                      ? labelMatch[1]
+                      : "";
+
+                   const content = labelMatch
+                   ? (labelMatch[2] ?? "")
+                   : t;
+
+                    // Link the doctor consultation phrase
+                    const parts = content.split(
+                      /(doctor consultation at home)/gi
+                    );
+
+                    return (
+                      <p
+                        key={index}
+                        className="leading-7 text-slate-700"
+                      >
+                        {label && (
+                          <strong className="font-bold text-black">
+                            {label}
+                          </strong>
+                        )}
+
+                        {parts.map((part, partIndex) =>
+                          part.toLowerCase() ===
+                          "doctor consultation at home" ? (
+                            <a
+                              key={partIndex}
+                              href={doctorLink}
+                              className="font-bold text-black no-underline hover:text-black"
+                            >
+                              {part}
+                            </a>
+                          ) : (
+                            part
+                          )
+                        )}
+                      </p>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
 
           {/* Related services */}
           <aside className="mt-10 rounded-2xl border bg-primary-soft p-6 sm:p-8">
-            <h2 className="text-xl font-bold">Related services</h2>
+            <h2 className="text-xl font-bold text-black">
+              Related services
+            </h2>
+
             <p className="mt-2 text-sm text-muted-foreground">
               Explore related healthcare services from Life Save Home Care.
             </p>
@@ -193,6 +376,7 @@ function PostPage() {
             </ul>
           </aside>
 
+          {/* Disclaimer */}
           <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
             This article is general information, not medical advice.{" "}
             {DISCLAIMER}
