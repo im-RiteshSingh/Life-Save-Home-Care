@@ -1,6 +1,8 @@
+
 import { Link } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
-import { Instagram, Facebook,Youtube } from "lucide-react";
+import { Instagram, Facebook,Youtube, } from "lucide-react";
+import { FaPinterest } from "react-icons/fa";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { byCategory } from "@/data/services";
@@ -110,6 +112,18 @@ export function Footer() {
               >
                
             <Youtube className="size-5" aria-hidden="true" />
+            </a>
+
+             <a
+                href="https://in.pinterest.com/lifesavehomecare/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Life Save Home Care on Pinterest"
+                title="Pinterest"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-ink-foreground/25 text-ink-foreground transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+               
+            <FaPinterest className="size-5" aria-hidden="true" />
             </a>
             </div>
           </div>
