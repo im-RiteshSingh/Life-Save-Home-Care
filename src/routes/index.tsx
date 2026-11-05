@@ -306,7 +306,7 @@ useEffect(() => {
         <div className="container-site flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="eyebrow">Gallery</p>
-            <h2 className="mt-2 text-3xl font-bold">Passenger Photo Gallery</h2>
+            <h2 className="mt-2 text-3xl font-bold">Our Care & Services Gallery</h2>
             <p className="mt-3 text-muted-foreground">Care journeys shared with permission .</p>
           </div>
           <Link to="/gallery" className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary px-6 font-semibold text-primary hover:bg-secondary">View Gallery →</Link>

@@ -1,19 +1,26 @@
 
 import { createFileRoute, notFound } from "@tanstack/react-router";
+
 import { posts } from "@/data/blog";
+
 import { DISCLAIMER } from "@/lib/site";
+
 import {
   Breadcrumbs,
   breadcrumbLd,
   pageMeta,
 } from "@/components/site/Breadcrumbs";
+
 import { CtaBand } from "@/components/site/Cta";
+
 import { nameFor } from "@/components/site/links";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
     const post = posts.find((p) => p.slug === params.slug);
+
     if (!post) throw notFound();
+
     return post;
   },
 
@@ -29,6 +36,7 @@ export const Route = createFileRoute("/blog/$slug")({
         path,
         "article"
       ),
+
       scripts: [
         breadcrumbLd(
           [
@@ -37,6 +45,7 @@ export const Route = createFileRoute("/blog/$slug")({
           ],
           path
         ),
+
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -60,8 +69,47 @@ export const Route = createFileRoute("/blog/$slug")({
 function PostPage() {
   const p = Route.useLoaderData();
 
+  const isTechnologyBlog =
+    p.slug === "future-of-home-healthcare-technology-patient-care";
+
   const isDoctorBlog =
     p.slug === "doctor-consultation-at-home-patna";
+
+  // Service links used in the technology blog
+  const serviceLinks = [
+    {
+      label: "Doctor Consultation at Home",
+      url: "/doctor-visit-at-home-patna",
+    },
+    {
+      label: "doctor consultation",
+      url: "/doctor-visit-at-home-patna",
+    },
+    {
+      label: "nursing care",
+      url: "/nursing-care-at-home-patna",
+    },
+    {
+      label: "ICU setup",
+      url: "/icu-setup-critical-care-at-home",
+    },
+    {
+      label: "physiotherapy",
+      url: "/physiotherapy-at-home-patna",
+    },
+    {
+      label: "train ambulance ",
+      url: "/train-ambulance-patna",
+    },
+    {
+      label: "road, train and air ambulance services",
+      url: "/ambulance-services-patna",
+    },
+    {
+      label: "road, train and air ambulance",
+      url: "/ambulance-services-patna",
+    },
+  ];
 
   const bannerColor =
     p.slug === "icu-setup-at-home-what-families-should-know"
@@ -69,9 +117,6 @@ function PostPage() {
       : p.slug === "road-vs-train-vs-air-ambulance"
         ? "bg-gradient-to-r from-orange-700 via-red-600 to-orange-400"
         : "bg-gradient-to-r from-blue-800 via-blue-600 to-cyan-500";
-
-  const doctorLink =
-    "https://www.lifesavehomecare.com/doctor-visit-at-home-patna";
 
   return (
     <>
@@ -109,34 +154,33 @@ function PostPage() {
             aria-hidden="true"
             className="pointer-events-none absolute -right-12 -top-12 size-56 rounded-full bg-white/10 blur-2xl"
           />
+
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-20 right-24 size-48 rounded-full bg-white/10 blur-3xl"
           />
         </header>
-          {/* Request a Callback CTA */}
-<div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">
-  <div>
-    <h2 className="text-lg font-bold text-black sm:text-xl">
-      Need Medical Assistance?
-    </h2>
-    <p className="mt-1 text-sm leading-6 text-slate-600">
-      Share your requirements with our team. We will help you
-      with the available healthcare services.
-    </p>
-  </div>
 
-  <a
-    href="/contact"
-    className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-all hover:opacity-90 sm:w-auto"
-  >
-    Request a Callback
-  </a>
-</div>
-           
+        {/* Request a Callback CTA */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">
+          <div>
+            <h2 className="text-lg font-bold text-black sm:text-xl">
+              Need Medical Assistance?
+            </h2>
 
-        
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              Share your requirements with our team. We will help you
+              with the available healthcare services.
+            </p>
+          </div>
 
+          <a
+            href="/contact"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-all hover:opacity-90 sm:w-auto"
+          >
+            Request a Callback
+          </a>
+        </div>
 
         {/* Blog cover image or ambulance video */}
         <div className="mt-8 overflow-hidden rounded-2xl border bg-black shadow-md">
@@ -172,8 +216,11 @@ function PostPage() {
         <div className="mx-auto mt-10 max-w-3xl">
           {p.sections.map((s) => {
             const isFaq =
-              isDoctorBlog &&
+              (isDoctorBlog || isTechnologyBlog) &&
               s.h.toLowerCase().includes("frequently asked questions");
+
+            const shouldFormatBlog =
+              isDoctorBlog || isTechnologyBlog;
 
             return (
               <section
@@ -196,8 +243,8 @@ function PostPage() {
 
                 <div className="mt-5 space-y-4">
                   {s.p.map((t, index) => {
-                    // Keep the original layout for existing blogs
-                    if (!isDoctorBlog) {
+                    // Preserve the original layout for existing blogs
+                    if (!shouldFormatBlog) {
                       return (
                         <p
                           key={index}
@@ -208,39 +255,40 @@ function PostPage() {
                       );
                     }
 
-                    // FAQ: display question and answer separately
-                   if (isFaq) {
-  const match = t.match(/^(\d+\.\s*[^?]+\?)(.*)$/s);
+                    // Display FAQ questions and answers separately
+                    if (isFaq) {
+                      const match = t.match(
+                        /^(\d+\.\s*[^?]+\?)(.*)$/s
+                      );
 
-  if (match) {
-    return (
-      <div
-        key={index}
-        className="rounded-xl border border-slate-200 bg-slate-50 p-5"
-      >
-        <h3 className="font-bold leading-7 text-black">
-          {(match[1] ?? "").trim()}
-        </h3>
+                      if (match) {
+                        return (
+                          <div
+                            key={index}
+                            className="rounded-xl border border-slate-200 bg-slate-50 p-5"
+                          >
+                            <h3 className="font-bold leading-7 text-black">
+                              {(match[1] ?? "").trim()}
+                            </h3>
 
-        <p className="mt-2 leading-7 text-slate-700">
-          {(match[2] ?? "").trim()}
-        </p>
-      </div>
-    );
-  }
+                            <p className="mt-2 leading-7 text-slate-700">
+                              {(match[2] ?? "").trim()}
+                            </p>
+                          </div>
+                        );
+                      }
 
-  return (
-    <p
-      key={index}
-      className="leading-7 text-slate-700"
-    >
-      {t}
-    </p>
-  );
-}
+                      return (
+                        <p
+                          key={index}
+                          className="leading-7 text-slate-700"
+                        >
+                          {t}
+                        </p>
+                      );
+                    }
 
-                    // Convert the existing comma-separated
-                    // health assessment items into a bullet list
+                    // Convert comma-separated health assessment items into bullets
                     if (
                       s.h === "What Is Doctor Consultation at Home?" &&
                       t.startsWith("General health assessment")
@@ -265,8 +313,7 @@ function PostPage() {
                       );
                     }
 
-                    // Convert the existing semicolon-separated
-                    // patient groups into bullet points
+                    // Convert semicolon-separated patient groups into bullets
                     if (
                       s.h.startsWith(
                         "Doctor Consultation at Home in Patna:"
@@ -310,14 +357,33 @@ function PostPage() {
                       ? labelMatch[1]
                       : "";
 
-                   const content = labelMatch
-                   ? (labelMatch[2] ?? "")
-                   : t;
+                    const content = labelMatch
+                      ? (labelMatch[2] ?? "")
+                      : t;
 
-                    // Link the doctor consultation phrase
-                    const parts = content.split(
-                      /(doctor consultation at home)/gi
+                    // Use technology service links only in the technology blog.
+                    // The doctor blog links only the doctor consultation phrase.
+                    const linksToShow = isTechnologyBlog
+                      ? serviceLinks
+                      : [
+                          {
+                            label: "doctor consultation at home",
+                            url: "/doctor-visit-at-home-patna",
+                          },
+                        ];
+
+                    // Escape special characters before building the regex
+                    const linkPattern = new RegExp(
+                      `(${linksToShow
+                        .map((link) =>
+                          link.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+                        )
+                        .sort((a, b) => b.length - a.length)
+                        .join("|")})`,
+                      "gi"
                     );
+
+                    const parts = content.split(linkPattern);
 
                     return (
                       <p
@@ -330,20 +396,25 @@ function PostPage() {
                           </strong>
                         )}
 
-                        {parts.map((part, partIndex) =>
-                          part.toLowerCase() ===
-                          "doctor consultation at home" ? (
+                        {parts.map((part, partIndex) => {
+                          const matchedLink = linksToShow.find(
+                            (link) =>
+                              link.label.toLowerCase() ===
+                              part.toLowerCase()
+                          );
+
+                          return matchedLink ? (
                             <a
                               key={partIndex}
-                              href={doctorLink}
-                              className="font-bold text-black no-underline hover:text-black"
+                              href={matchedLink.url}
+                              className="font-bold text-black no-underline transition-colors hover:text-blue-700"
                             >
                               {part}
                             </a>
                           ) : (
                             part
-                          )
-                        )}
+                          );
+                        })}
                       </p>
                     );
                   })}
