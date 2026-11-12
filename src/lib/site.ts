@@ -51,8 +51,8 @@ export const localBusinessLd = {
   "@id": "https://www.lifesavehomecare.com/#localbusiness",
   name: SITE.name,
   url: "https://www.lifesavehomecare.com/",
-  logo: "https://www.lifesavehomecare.com/assets/logo.png",
-  image: "https://www.lifesavehomecare.com/assets/logo.png",
+ logo: "https://www.lifesavehomecare.com/assets/logo-DM50r9yZ.png",
+ image: "https://www.lifesavehomecare.com/assets/logo-DM50r9yZ.png",
   description:
     "Home healthcare support and coordination services in Patna, Bihar, including nursing care, ICU setup at home, doctor visits, physiotherapy, blood tests and ambulance assistance.",
   telephone: SITE.phoneE164,
