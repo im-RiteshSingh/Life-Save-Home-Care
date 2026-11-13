@@ -1,6 +1,6 @@
 
 import { createFileRoute } from "@tanstack/react-router";
-import img from "@/assets/ambulance.jpg";
+import img from "@/assets/banner-ambulance.jpg";
 import { byCategory } from "@/data/services";
 import { DISCLAIMER, WA_AMBULANCE } from "@/lib/site";
 import { Breadcrumbs, breadcrumbLd, pageMeta } from "@/components/site/Breadcrumbs";
@@ -37,13 +37,17 @@ const faqs = [
     q: "What should I do in a life-threatening emergency?",
     a: "Call India's emergency number 112 or seek immediate emergency medical assistance. Do not delay urgent hospital care while waiting to arrange a non-emergency transfer.",
   },
+  {
+  q: "How much does an ambulance cost in Patna?",
+  a: "Ambulance charges depend on the type of ambulance, travel distance, patient's medical condition, required medical support and journey arrangements. Train and air ambulance transfers may involve additional travel and coordination costs. Contact Life Save Home Care at +91 97717 79715 to discuss your requirements and request a cost estimate.",
+},
 ];
 
 export const Route = createFileRoute("/ambulance-services-patna")({
   head: () => ({
     ...pageMeta(
       "Ambulance Services in Patna | Road, Train & Air Ambulance",
-      "Enquire about road ambulance, ALS ambulance, train ambulance and air ambulance services in Patna with Life Save Home Care. Call +91 9771779715 to discuss patient transfer arrangements.",
+      "Looking for an ambulance in Patna? Enquire about road, ALS, train and air ambulance transfers with Life Save Home Care. Call +91 97717 79715 for availability and arrangements.",
       "/ambulance-services-patna"
     ),
     scripts: [
@@ -57,48 +61,60 @@ export const Route = createFileRoute("/ambulance-services-patna")({
 function AmbulancePage() {
   return (
     <>
-      <section className="bg-ink text-ink-foreground">
-        <div className="container-site grid gap-8 py-10 sm:gap-10 sm:py-12 lg:grid-cols-2 lg:items-center lg:py-16">
-          <div className="[&_nav_*]:text-ink-foreground/80">
-            <Breadcrumbs items={[{ label: "Ambulance Services" }]} />
+     
+<section className="relative overflow-hidden bg-sky-50">
+  {/* Desktop banner background */}
+  <div className="absolute inset-0 hidden sm:block">
+    <img
+      src={img}
+      alt=""
+      className="h-full w-full object-cover object-center"
+    />
+    <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/5" />
+  </div>
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-              Ambulance Services in Patna – Road, Train & Air Transfers
-            </h1>
+  {/* Mobile banner */}
+  <img
+    src={img}
+    alt="Life Save Home Care road, train and air ambulance services"
+    className="block h-auto w-full sm:hidden"
+  />
 
-            <p className="mt-5 text-base leading-7 text-ink-foreground/90 sm:text-lg">
-              Life Save Home Care helps families enquire about road ambulance, Advanced Life Support (ALS)
-              ambulance, train ambulance and air ambulance transfers. Share the
-              patient's current location, destination and medical requirements
-              so our team can discuss suitable arrangements and confirm
-              availability.
-            </p>
+  <div className="container-site relative">
+    <div className="max-w-2xl py-10 sm:py-16 lg:py-20">
+      <div className="[&_nav_*]:text-slate-600">
+        <Breadcrumbs items={[{ label: "Ambulance Services" }]} />
+      </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <CallButton label="Call for Ambulance" />
-              <WhatsAppButton message={WA_AMBULANCE} />
-              <BookButton
-                service="ambulance-services-patna"
-                label="Enquire About Ambulance"
-              />
-            </div>
+      <h1 className="mt-5 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
+        Ambulance Services in Patna – Road, Train & Air Transfers
+      </h1>
 
-            <p className="mt-4 text-sm leading-6 text-ink-foreground/80">
-              For emergencies, seek immediate medical assistance. Transfer
-              arrangements depend on the patient's condition and availability.
-            </p>
-          </div>
+      <p className="mt-5 text-base leading-7 text-slate-700 sm:text-lg">
+        Life Save Home Care helps families enquire about road ambulance,
+        Advanced Life Support (ALS) ambulance, train ambulance and air
+        ambulance transfers. Share the patient's current location,
+        destination and medical requirements so our team can discuss
+        suitable arrangements and confirm availability.
+      </p>
 
-          <img
-            src={img}
-            alt="Road ambulance for patient transport in Patna"
-            width={1408}
-            height={1008}
-            loading="eager"
-            className="aspect-[4/3] w-full rounded-2xl object-cover sm:rounded-3xl"
-          />
-        </div>
-      </section>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <CallButton label="Call for Ambulance" />
+        <WhatsAppButton message={WA_AMBULANCE} />
+        <BookButton
+          service="ambulance-services-patna"
+          label="Enquire About Ambulance"
+        />
+      </div>
+
+      <p className="mt-4 text-sm leading-6 text-slate-600">
+        For emergencies, seek immediate medical assistance. Transfer
+        arrangements depend on the patient's condition and availability.
+      </p>
+    </div>
+  </div>
+</section>
+
 
       <section className="py-12 sm:py-14">
         <div className="container-site">
@@ -120,6 +136,23 @@ function AmbulancePage() {
   {byCategory("ambulance").map((s) => (
     <ServiceCard key={s.slug} s={s} showImage />
   ))}
+</div>
+
+
+<div className="mt-10 max-w-4xl rounded-2xl border bg-card p-6 sm:p-8">
+  <h2 className="text-2xl font-bold md:text-3xl">
+    Ambulance Service Charges in Patna
+  </h2>
+
+  <p className="mt-4 leading-7 text-muted-foreground">
+    Ambulance charges depend on the type of transfer, journey
+    distance, patient's medical requirements, equipment or
+    support needed and availability. Road, train and air
+    ambulance arrangements may have different costs.
+    Contact Life Save Home Care with your pickup location,
+    destination and transfer requirements to discuss an
+    estimate.
+  </p>
 </div>
           <div className="mt-8 rounded-2xl border border-emergency/30 bg-emergency/5 p-4 text-sm leading-6 text-muted-foreground sm:p-5">
             {DISCLAIMER}
