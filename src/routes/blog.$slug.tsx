@@ -75,6 +75,9 @@ function PostPage() {
   const isDoctorBlog =
     p.slug === "doctor-consultation-at-home-patna";
 
+  const isPostSurgeryBlog =
+  p.slug === "post-surgery-care-at-home-patna";
+
   // Service links used in the technology blog
   const serviceLinks = [
     {
@@ -182,45 +185,45 @@ function PostPage() {
           </a>
         </div>
 
-        {/* Blog cover image or ambulance video */}
-        <div className="mt-8 overflow-hidden rounded-2xl border bg-black shadow-md">
-          {p.slug === "road-vs-train-vs-air-ambulance" ? (
-            <video
-              className="aspect-video w-full object-contain"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-              preload="metadata"
-            >
-              <source
-                src="/blog/ambulance-transfer.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support video playback.
-            </video>
-          ) : (
-            <img
-              src={p.image}
-              alt={p.title}
-              className="h-64 w-full object-cover sm:h-80 lg:h-[420px]"
-              width={1200}
-              height={800}
-              fetchPriority="high"
-            />
-          )}
-        </div>
+       {/* Blog cover image or ambulance video */}
+<div className="mt-8 mb-8 w-full overflow-hidden rounded-2xl border bg-white shadow-md">
+  {p.slug === "road-vs-train-vs-air-ambulance" ? (
+    <video
+      className="aspect-video w-full object-contain"
+      autoPlay
+      muted
+      loop
+      playsInline
+      controls
+      preload="metadata"
+    >
+      <source
+        src="/blog/ambulance-transfer.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support video playback.
+    </video>
+  ) : (
+    <img
+      src={p.image}
+      alt={p.title}
+      className="block h-auto w-full object-contain"
+      width={1200}
+      height={800}
+      fetchPriority="high"
+    />
+  )}
+</div>
 
         {/* Blog article content */}
         <div className="mx-auto mt-10 max-w-3xl">
           {p.sections.map((s) => {
             const isFaq =
-              (isDoctorBlog || isTechnologyBlog) &&
-              s.h.toLowerCase().includes("frequently asked questions");
+  (isDoctorBlog || isTechnologyBlog || isPostSurgeryBlog) &&
+  s.h.toLowerCase().includes("frequently asked questions");
 
-            const shouldFormatBlog =
-              isDoctorBlog || isTechnologyBlog;
+const shouldFormatBlog =
+  isDoctorBlog || isTechnologyBlog || isPostSurgeryBlog;
 
             return (
               <section
@@ -364,13 +367,40 @@ function PostPage() {
                     // Use technology service links only in the technology blog.
                     // The doctor blog links only the doctor consultation phrase.
                     const linksToShow = isTechnologyBlog
-                      ? serviceLinks
-                      : [
-                          {
-                            label: "doctor consultation at home",
-                            url: "/doctor-visit-at-home-patna",
-                          },
-                        ];
+  ? serviceLinks
+  : isPostSurgeryBlog
+    ? [
+        {
+          label: "Life Save Home Care Pvt. Ltd.",
+          url: "/",
+        },
+        {
+          label: "Life Save Home Care",
+          url: "/",
+        },
+        {
+          label: "nursing care at home in Patna",
+          url: "/nursing-care-at-home-patna",
+        },
+        {
+          label: "doctor consultations",
+          url: "/doctor-visit-at-home-patna",
+        },
+        {
+          label: "physiotherapy",
+          url: "/physiotherapy-at-home-patna",
+        },
+        {
+          label: "home healthcare services",
+          url: "/services",
+        },
+      ]
+    : [
+        {
+          label: "doctor consultation at home",
+          url: "/doctor-visit-at-home-patna",
+        },
+      ];
 
                     // Escape special characters before building the regex
                     const linkPattern = new RegExp(
