@@ -1,3 +1,4 @@
+import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { useEffect, useState,useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Clock, HeartHandshake, Home, MapPin, Phone, ShieldCheck, Stethoscope, Users } from "lucide-react";
@@ -344,6 +345,7 @@ useEffect(() => {
           </div>
         </div>
       </section>
+            <GoogleReviews />
 
       <section className="reveal-on-scroll bg-primary-soft py-16">
         <div className="container-site grid gap-8 lg:grid-cols-2 lg:items-center">
