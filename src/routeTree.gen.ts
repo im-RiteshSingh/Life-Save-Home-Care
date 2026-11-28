@@ -42,6 +42,7 @@ import { Route as VaccinationAtHomeRouteImport } from './routes/vaccination-at-h
 import { Route as WoundDressingAtHomeRouteImport } from './routes/wound-dressing-at-home'
 import { Route as AdminBlogsRouteImport } from './routes/admin.blogs'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AdminEnquiriesRouteImport } from './routes/admin.enquiries'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -217,6 +218,11 @@ const AdminDashboardRoute = AdminDashboardRouteImport.update({
   path: '/admin/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminEnquiriesRoute = AdminEnquiriesRouteImport.update({
+  id: '/admin/enquiries',
+  path: '/admin/enquiries',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin/login',
   path: '/admin/login',
@@ -282,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByTo {
   '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -365,6 +373,7 @@ export interface FileRoutesById {
   '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -408,6 +417,7 @@ export interface FileRouteTypes {
     | '/wound-dressing-at-home'
     | '/admin/blogs'
     | '/admin/dashboard'
+    | '/admin/enquiries'
     | '/admin/login'
     | '/admin/reset-password'
     | '/blog/$slug'
@@ -449,6 +459,7 @@ export interface FileRouteTypes {
     | '/wound-dressing-at-home'
     | '/admin/blogs'
     | '/admin/dashboard'
+    | '/admin/enquiries'
     | '/admin/login'
     | '/admin/reset-password'
     | '/blog/$slug'
@@ -490,6 +501,7 @@ export interface FileRouteTypes {
     | '/wound-dressing-at-home'
     | '/admin/blogs'
     | '/admin/dashboard'
+    | '/admin/enquiries'
     | '/admin/login'
     | '/admin/reset-password'
     | '/blog/$slug'
@@ -532,6 +544,7 @@ export interface RootRouteChildren {
   WoundDressingAtHomeRoute: typeof WoundDressingAtHomeRoute
   AdminBlogsRoute: typeof AdminBlogsRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminEnquiriesRoute: typeof AdminEnquiriesRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -773,6 +786,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/enquiries': {
+      id: '/admin/enquiries'
+      path: '/admin/enquiries'
+      fullPath: '/admin/enquiries'
+      preLoaderRoute: typeof AdminEnquiriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/admin/login'
@@ -852,6 +872,7 @@ const rootRouteChildren: RootRouteChildren = {
   WoundDressingAtHomeRoute: WoundDressingAtHomeRoute,
   AdminBlogsRoute: AdminBlogsRoute,
   AdminDashboardRoute: AdminDashboardRoute,
+  AdminEnquiriesRoute: AdminEnquiriesRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   BlogSlugRoute: BlogSlugRoute,

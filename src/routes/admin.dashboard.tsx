@@ -32,7 +32,7 @@ const modules = [
     title: "Blog Management",
     description: "Create, edit and manage website blogs.",
     icon: Newspaper,
-    status: "Setup pending",
+    status: "Active",
     to: "/admin/blogs",
   },
   {
@@ -48,11 +48,12 @@ const modules = [
     status: "Setup pending",
   },
   {
-    title: "Customer Enquiries",
-    description: "View and manage customer enquiries.",
-    icon: MessageSquare,
-    status: "Setup pending",
-  },
+  title: "Customer Enquiries",
+  description: "View and manage customer enquiries.",
+  icon: MessageSquare,
+  status: "Active",
+  to: "/admin/enquiries",
+},
   {
     title: "SEO Management",
     description: "Manage page titles and SEO descriptions.",
@@ -287,7 +288,9 @@ function AdminDashboard() {
       </p>
 
       <div className="mt-5 flex items-center gap-2 text-sm font-medium text-slate-400">
-        {module.to ? "Open Blog Management" : "Configuration pending"}
+        {module.to
+  ? `Open ${module.title}`
+  : "Configuration pending"}
         <ArrowUpRight size={16} />
       </div>
     </>
