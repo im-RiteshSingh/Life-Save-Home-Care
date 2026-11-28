@@ -40,8 +40,14 @@ import { Route as TracheostomyCareAtHomeRouteImport } from './routes/tracheostom
 import { Route as TrainAmbulancePatnaRouteImport } from './routes/train-ambulance-patna'
 import { Route as VaccinationAtHomeRouteImport } from './routes/vaccination-at-home'
 import { Route as WoundDressingAtHomeRouteImport } from './routes/wound-dressing-at-home'
+import { Route as AdminBlogsRouteImport } from './routes/admin.blogs'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as AdminBlogsNewRouteImport } from './routes/admin.blogs_.new'
+import { Route as AdminBlogsIdEditRouteImport } from './routes/admin.blogs_.$id.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -201,6 +207,26 @@ const WoundDressingAtHomeRoute = WoundDressingAtHomeRouteImport.update({
   path: '/wound-dressing-at-home',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminBlogsRoute = AdminBlogsRouteImport.update({
+  id: '/admin/blogs',
+  path: '/admin/blogs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
+  id: '/admin/reset-password',
+  path: '/admin/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -209,6 +235,16 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBlogsNewRoute = AdminBlogsNewRouteImport.update({
+  id: '/admin/blogs_/new',
+  path: '/admin/blogs/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBlogsIdEditRoute = AdminBlogsIdEditRouteImport.update({
+  id: '/admin/blogs_/$id/edit',
+  path: '/admin/blogs/$id/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -244,8 +280,14 @@ export interface FileRoutesByFullPath {
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
   '/vaccination-at-home': typeof VaccinationAtHomeRoute
   '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
+  '/admin/blogs': typeof AdminBlogsRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -279,8 +321,14 @@ export interface FileRoutesByTo {
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
   '/vaccination-at-home': typeof VaccinationAtHomeRoute
   '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
+  '/admin/blogs': typeof AdminBlogsRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -315,8 +363,14 @@ export interface FileRoutesById {
   '/train-ambulance-patna': typeof TrainAmbulancePatnaRoute
   '/vaccination-at-home': typeof VaccinationAtHomeRoute
   '/wound-dressing-at-home': typeof WoundDressingAtHomeRoute
+  '/admin/blogs': typeof AdminBlogsRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/admin/blogs_/new': typeof AdminBlogsNewRoute
+  '/admin/blogs_/$id/edit': typeof AdminBlogsIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -352,8 +406,14 @@ export interface FileRouteTypes {
     | '/train-ambulance-patna'
     | '/vaccination-at-home'
     | '/wound-dressing-at-home'
+    | '/admin/blogs'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/blog/$slug'
     | '/blog/'
+    | '/admin/blogs/new'
+    | '/admin/blogs/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -387,8 +447,14 @@ export interface FileRouteTypes {
     | '/train-ambulance-patna'
     | '/vaccination-at-home'
     | '/wound-dressing-at-home'
+    | '/admin/blogs'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/blog/$slug'
     | '/blog'
+    | '/admin/blogs/new'
+    | '/admin/blogs/$id/edit'
   id:
     | '__root__'
     | '/'
@@ -422,8 +488,14 @@ export interface FileRouteTypes {
     | '/train-ambulance-patna'
     | '/vaccination-at-home'
     | '/wound-dressing-at-home'
+    | '/admin/blogs'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/blog/$slug'
     | '/blog/'
+    | '/admin/blogs_/new'
+    | '/admin/blogs_/$id/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -458,8 +530,14 @@ export interface RootRouteChildren {
   TrainAmbulancePatnaRoute: typeof TrainAmbulancePatnaRoute
   VaccinationAtHomeRoute: typeof VaccinationAtHomeRoute
   WoundDressingAtHomeRoute: typeof WoundDressingAtHomeRoute
+  AdminBlogsRoute: typeof AdminBlogsRoute
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  AdminBlogsNewRoute: typeof AdminBlogsNewRoute
+  AdminBlogsIdEditRoute: typeof AdminBlogsIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -681,6 +759,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WoundDressingAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/blogs': {
+      id: '/admin/blogs'
+      path: '/admin/blogs'
+      fullPath: '/admin/blogs'
+      preLoaderRoute: typeof AdminBlogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/reset-password': {
+      id: '/admin/reset-password'
+      path: '/admin/reset-password'
+      fullPath: '/admin/reset-password'
+      preLoaderRoute: typeof AdminResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -693,6 +799,20 @@ declare module '@tanstack/react-router' {
       path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/blogs_/new': {
+      id: '/admin/blogs_/new'
+      path: '/admin/blogs/new'
+      fullPath: '/admin/blogs/new'
+      preLoaderRoute: typeof AdminBlogsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/blogs_/$id/edit': {
+      id: '/admin/blogs_/$id/edit'
+      path: '/admin/blogs/$id/edit'
+      fullPath: '/admin/blogs/$id/edit'
+      preLoaderRoute: typeof AdminBlogsIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -730,8 +850,14 @@ const rootRouteChildren: RootRouteChildren = {
   TrainAmbulancePatnaRoute: TrainAmbulancePatnaRoute,
   VaccinationAtHomeRoute: VaccinationAtHomeRoute,
   WoundDressingAtHomeRoute: WoundDressingAtHomeRoute,
+  AdminBlogsRoute: AdminBlogsRoute,
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminResetPasswordRoute: AdminResetPasswordRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  AdminBlogsNewRoute: AdminBlogsNewRoute,
+  AdminBlogsIdEditRoute: AdminBlogsIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

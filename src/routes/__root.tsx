@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -133,6 +134,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const pathname = useRouterState({
+  select: (state) => state.location.pathname,
+});
+
+const isAdminRoute = pathname.startsWith("/admin");
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -167,15 +173,21 @@ function RootComponent() {
     return () => { observer.disconnect(); unsubscribe(); motion.removeEventListener("change", stopMotion); };
   }, [router]);
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      <Header />
-      <main id="main">
-        <Outlet />
-      </main>
-      <Footer />
-      <MobileBar />
-      <BookingPopup />
-    </QueryClientProvider>
-  );
+ return (
+  <QueryClientProvider client={queryClient}>
+    {!isAdminRoute && <Header />}
+
+    <main id="main">
+      <Outlet />
+    </main>
+
+    {!isAdminRoute && (
+      <>
+        <Footer />
+        <MobileBar />
+        <BookingPopup />
+      </>
+    )}
+  </QueryClientProvider>
+);
 }

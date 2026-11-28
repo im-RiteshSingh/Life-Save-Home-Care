@@ -1,7 +1,7 @@
 
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
-import { posts } from "@/data/blog";
+import { getBlogPosts } from "@/lib/blog";
 
 import { DISCLAIMER } from "@/lib/site";
 
@@ -16,26 +16,27 @@ import { CtaBand } from "@/components/site/Cta";
 import { nameFor } from "@/components/site/links";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const post = posts.find((p) => p.slug === params.slug);
+  loader: async ({ params }) => {
+  const posts = await getBlogPosts();
+  const post = posts.find((p) => p.slug === params.slug);
 
-    if (!post) throw notFound();
+  if (!post) throw notFound();
 
-    return post;
-  },
+  return post;
+},
 
-  head: ({ loaderData, params }) => {
-    if (!loaderData) return {};
+ head: ({ loaderData, params }) => {
+  if (!loaderData) return {};
 
-    const path = `/blog/${params.slug}`;
+  const path = `/blog/${params.slug}`;
 
-    return {
-      ...pageMeta(
-        `${loaderData.title} | Life Save Home Care`,
-        loaderData.description,
-        path,
-        "article"
-      ),
+  return {
+    ...pageMeta(
+      loaderData.meta_title || `${loaderData.title} | Life Save Home Care`,
+      loaderData.meta_description || loaderData.description,
+      path,
+      "article"
+    ),
 
       scripts: [
         breadcrumbLd(
