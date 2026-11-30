@@ -41,12 +41,13 @@ const modules = [
     icon: Stethoscope,
     status: "Setup pending",
   },
-  {
-    title: "Image Management",
-    description: "Manage website images and media.",
-    icon: Image,
-    status: "Setup pending",
-  },
+ {
+  title: "Gallery Management",
+  description: "Upload and manage photos displayed in the website gallery.",
+  icon: Image,
+  status: "Active",
+  to: "/admin/gallery",
+},
   {
   title: "Customer Enquiries",
   description: "View and manage customer enquiries.",

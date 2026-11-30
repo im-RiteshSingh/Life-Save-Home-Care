@@ -1,5 +1,6 @@
-
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 import { Images, Play } from "lucide-react";
 import { pageMeta } from "@/components/site/Breadcrumbs";
 import { PageHeader } from "@/components/site/SimplePage";
@@ -101,7 +102,12 @@ const galleryItems = [
 
 
 
-
+type UploadedGalleryImage = {
+  id: string;
+  title: string;
+  description: string | null;
+  image_url: string;
+};
 export const Route = createFileRoute("/gallery")({
   head: () =>
     pageMeta(
@@ -113,6 +119,43 @@ export const Route = createFileRoute("/gallery")({
 });
 
 function GalleryPage() {
+  const [uploadedImages, setUploadedImages] = useState<
+    UploadedGalleryImage[]
+  >([]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadGalleryImages() {
+      const { data, error } = await supabase
+        .from("gallery_images")
+        .select("id, title, description, image_url")
+        .eq("is_published", true)
+        .order("display_order", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (!error && active) {
+        setUploadedImages(data ?? []);
+      }
+    }
+
+    void loadGalleryImages();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+ const allGalleryItems = [
+  ...uploadedImages.map((image) => ({
+    id: image.id,
+    type: "image" as const,
+    src: image.image_url,
+    alt: image.title,
+    caption: image.description || image.title,
+  })),
+  ...galleryItems,
+];
   return (
     <>
       <PageHeader
@@ -123,9 +166,9 @@ function GalleryPage() {
 
       <section className="py-10 sm:py-14">
         <div className="container-site">
-          {galleryItems.length > 0 ? (
+          {allGalleryItems.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {galleryItems.map((item) => (
+              {allGalleryItems.map((item) => (
                 <figure
                   key={item.id}
                   className="overflow-hidden rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-md"
