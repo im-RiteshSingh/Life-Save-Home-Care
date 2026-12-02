@@ -46,10 +46,13 @@ import { Route as AdminEnquiriesRouteImport } from './routes/admin.enquiries'
 import { Route as AdminGalleryRouteImport } from './routes/admin.gallery'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
+import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminBlogsNewRouteImport } from './routes/admin.blogs_.new'
+import { Route as AdminServicesNewRouteImport } from './routes/admin.services_.new'
 import { Route as AdminBlogsIdEditRouteImport } from './routes/admin.blogs_.$id.edit'
+import { Route as AdminServicesIdEditRouteImport } from './routes/admin.services_.$id.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -239,6 +242,11 @@ const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
   path: '/admin/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminServicesRoute = AdminServicesRouteImport.update({
+  id: '/admin/services',
+  path: '/admin/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -254,9 +262,19 @@ const AdminBlogsNewRoute = AdminBlogsNewRouteImport.update({
   path: '/admin/blogs/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminServicesNewRoute = AdminServicesNewRouteImport.update({
+  id: '/admin/services_/new',
+  path: '/admin/services/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminBlogsIdEditRoute = AdminBlogsIdEditRouteImport.update({
   id: '/admin/blogs_/$id/edit',
   path: '/admin/blogs/$id/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminServicesIdEditRoute = AdminServicesIdEditRouteImport.update({
+  id: '/admin/services_/$id/edit',
+  path: '/admin/services/$id/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -298,10 +316,13 @@ export interface FileRoutesByFullPath {
   '/admin/gallery': typeof AdminGalleryRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/services': typeof AdminServicesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/services/new': typeof AdminServicesNewRoute
   '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
+  '/admin/services/$id/edit': typeof AdminServicesIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -341,10 +362,13 @@ export interface FileRoutesByTo {
   '/admin/gallery': typeof AdminGalleryRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/services': typeof AdminServicesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/services/new': typeof AdminServicesNewRoute
   '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
+  '/admin/services/$id/edit': typeof AdminServicesIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -385,10 +409,13 @@ export interface FileRoutesById {
   '/admin/gallery': typeof AdminGalleryRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/services': typeof AdminServicesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/admin/blogs_/new': typeof AdminBlogsNewRoute
+  '/admin/services_/new': typeof AdminServicesNewRoute
   '/admin/blogs_/$id/edit': typeof AdminBlogsIdEditRoute
+  '/admin/services_/$id/edit': typeof AdminServicesIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -430,10 +457,13 @@ export interface FileRouteTypes {
     | '/admin/gallery'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/admin/services'
     | '/blog/$slug'
     | '/blog/'
     | '/admin/blogs/new'
+    | '/admin/services/new'
     | '/admin/blogs/$id/edit'
+    | '/admin/services/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -473,10 +503,13 @@ export interface FileRouteTypes {
     | '/admin/gallery'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/admin/services'
     | '/blog/$slug'
     | '/blog'
     | '/admin/blogs/new'
+    | '/admin/services/new'
     | '/admin/blogs/$id/edit'
+    | '/admin/services/$id/edit'
   id:
     | '__root__'
     | '/'
@@ -516,10 +549,13 @@ export interface FileRouteTypes {
     | '/admin/gallery'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/admin/services'
     | '/blog/$slug'
     | '/blog/'
     | '/admin/blogs_/new'
+    | '/admin/services_/new'
     | '/admin/blogs_/$id/edit'
+    | '/admin/services_/$id/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -560,10 +596,13 @@ export interface RootRouteChildren {
   AdminGalleryRoute: typeof AdminGalleryRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
+  AdminServicesRoute: typeof AdminServicesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   AdminBlogsNewRoute: typeof AdminBlogsNewRoute
+  AdminServicesNewRoute: typeof AdminServicesNewRoute
   AdminBlogsIdEditRoute: typeof AdminBlogsIdEditRoute
+  AdminServicesIdEditRoute: typeof AdminServicesIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -827,6 +866,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/services': {
+      id: '/admin/services'
+      path: '/admin/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -848,11 +894,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBlogsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/services_/new': {
+      id: '/admin/services_/new'
+      path: '/admin/services/new'
+      fullPath: '/admin/services/new'
+      preLoaderRoute: typeof AdminServicesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/blogs_/$id/edit': {
       id: '/admin/blogs_/$id/edit'
       path: '/admin/blogs/$id/edit'
       fullPath: '/admin/blogs/$id/edit'
       preLoaderRoute: typeof AdminBlogsIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/services_/$id/edit': {
+      id: '/admin/services_/$id/edit'
+      path: '/admin/services/$id/edit'
+      fullPath: '/admin/services/$id/edit'
+      preLoaderRoute: typeof AdminServicesIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -896,10 +956,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminGalleryRoute: AdminGalleryRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
+  AdminServicesRoute: AdminServicesRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   AdminBlogsNewRoute: AdminBlogsNewRoute,
+  AdminServicesNewRoute: AdminServicesNewRoute,
   AdminBlogsIdEditRoute: AdminBlogsIdEditRoute,
+  AdminServicesIdEditRoute: AdminServicesIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

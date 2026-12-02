@@ -1,13 +1,85 @@
 
 import servicesBanner from "@/assets/services-banner.jpg";
 import { createFileRoute } from "@tanstack/react-router";
-import { byCategory } from "@/data/services";
+import {
+  services as staticServices,
+  type Service,
+} from "@/data/services";
+import { supabase } from "@/lib/supabase";
 import { pageMeta } from "@/components/site/Breadcrumbs";
 import { PageHeader } from "@/components/site/SimplePage";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { CtaBand } from "@/components/site/Cta";
 
+type ServiceRow = {
+  slug: string;
+  name: string;
+  category: Service["category"];
+  content: unknown;
+  display_order: number;
+};
+
+function isService(value: unknown): value is Service {
+  if (!value || typeof value !== "object") return false;
+
+  const item = value as Partial<Service>;
+
+  return (
+    typeof item.slug === "string" &&
+    typeof item.name === "string" &&
+    typeof item.h1 === "string" &&
+    typeof item.short === "string" &&
+    typeof item.intro === "string" &&
+    typeof item.metaTitle === "string" &&
+    typeof item.metaDescription === "string" &&
+    typeof item.image === "string" &&
+    typeof item.category === "string" &&
+    Array.isArray(item.whoNeeds) &&
+    Array.isArray(item.provides) &&
+    Array.isArray(item.faqs) &&
+    Array.isArray(item.related)
+  );
+}
+
+async function getPublicServices(): Promise<Service[]> {
+  const { data, error } = await supabase
+    .from("services")
+    .select("slug, name, category, content, display_order")
+    .eq("is_published", true)
+    .order("display_order", { ascending: true });
+
+  const mergedServices = new Map<string, Service>();
+
+  // Preserve all existing static services.
+  for (const service of staticServices) {
+    mergedServices.set(service.slug, service);
+  }
+
+  if (error) {
+    console.error("Unable to load published services:", error);
+    return Array.from(mergedServices.values());
+  }
+
+  const rows = (data ?? []) as unknown as ServiceRow[];
+
+  for (const row of rows) {
+    if (!isService(row.content)) continue;
+
+    const databaseService: Service = {
+      ...row.content,
+      slug: row.slug,
+      name: row.name,
+      category: row.category,
+    };
+
+    mergedServices.set(row.slug, databaseService);
+  }
+
+  return Array.from(mergedServices.values());
+}
+
 export const Route = createFileRoute("/services")({
+  loader: getPublicServices,
   head: () =>
     pageMeta(
       "Home Healthcare & Ambulance Services in Patna | Life Save Home Care",
@@ -18,9 +90,22 @@ export const Route = createFileRoute("/services")({
 });
 
 function ServicesPage() {
+  const allServices = Route.useLoaderData();
+
+  const homeServices = allServices.filter(
+    (service) => service.category === "home",
+  );
+
+  const ambulanceServices = allServices.filter(
+    (service) => service.category === "ambulance",
+  );
+
+  const specializedServices = allServices.filter(
+    (service) => service.category === "specialized",
+  );
+
   return (
     <>
-
       <PageHeader
         crumb="Services"
         title="Home Healthcare & Ambulance Services in Patna"
@@ -29,7 +114,6 @@ function ServicesPage() {
         className="services-page-header"
       />
 
-      {/* Home Healthcare Services */}
       <section className="py-8 sm:py-10 md:py-14">
         <div className="container-site mx-auto w-full px-4 sm:px-6">
           <h2 className="text-xl font-bold leading-tight sm:text-2xl md:text-3xl">
@@ -44,14 +128,13 @@ function ServicesPage() {
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {byCategory("home").map((s) => (
+            {homeServices.map((s) => (
               <ServiceCard key={s.slug} s={s} showImage />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Road, Train and Air Ambulance Services */}
       <section className="bg-secondary/60 py-8 sm:py-10 md:py-14">
         <div className="container-site mx-auto w-full px-4 sm:px-6">
           <h2 className="text-xl font-bold leading-tight sm:text-2xl md:text-3xl">
@@ -67,14 +150,13 @@ function ServicesPage() {
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {byCategory("ambulance").map((s) => (
+            {ambulanceServices.map((s) => (
               <ServiceCard key={s.slug} s={s} showImage />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Specialized Care */}
       <section className="py-8 sm:py-10 md:py-14">
         <div className="container-site mx-auto w-full px-4 sm:px-6">
           <h2 className="text-xl font-bold leading-tight sm:text-2xl md:text-3xl">
@@ -89,7 +171,7 @@ function ServicesPage() {
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {byCategory("specialized").map((s) => (
+            {specializedServices.map((s) => (
               <ServiceCard key={s.slug} s={s} showImage />
             ))}
           </div>

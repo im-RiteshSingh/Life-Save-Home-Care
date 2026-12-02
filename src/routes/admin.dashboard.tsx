@@ -39,7 +39,8 @@ const modules = [
     title: "Services Management",
     description: "Manage healthcare services and descriptions.",
     icon: Stethoscope,
-    status: "Setup pending",
+    status: "Active",
+    to: "/admin/services",
   },
  {
   title: "Gallery Management",
