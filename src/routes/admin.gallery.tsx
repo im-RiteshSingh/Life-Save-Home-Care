@@ -23,6 +23,17 @@ type GalleryImage = {
   display_order: number;
 };
 
+type GalleryVideo = {
+  id: string;
+  title: string;
+  description: string | null;
+  video_url: string;
+  storage_path: string;
+  category: string | null;
+  is_published: boolean;
+  display_order: number;
+};
+
 export const Route = createFileRoute("/admin/gallery")({
   head: () => ({
     meta: [
@@ -44,6 +55,13 @@ function GalleryManagement() {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("General");
   const [file, setFile] = useState<File | null>(null);
+  const [videos, setVideos] = useState<GalleryVideo[]>([]);
+const [videoFile, setVideoFile] = useState<File | null>(null);
+const [videoTitle, setVideoTitle] = useState("");
+const [videoDescription, setVideoDescription] = useState("");
+const [videoCategory, setVideoCategory] = useState("General");
+const [videoUploading, setVideoUploading] = useState(false);
+
 
   useEffect(() => {
     let active = true;
@@ -76,9 +94,21 @@ function GalleryManagement() {
           .order("display_order", { ascending: false })
           .order("created_at", { ascending: false });
 
-        if (galleryError) throw galleryError;
 
-        if (active) setImages(data ?? []);
+          if (galleryError) throw galleryError;
+
+const { data: videoData, error: videoError } = await supabase
+  .from("gallery_videos")
+  .select("*")
+  .order("display_order", { ascending: false })
+  .order("created_at", { ascending: false });
+
+if (videoError) throw videoError;
+
+if (active) {
+  setImages(data ?? []);
+  setVideos(videoData ?? []);
+}
       } catch (err) {
         if (active) {
           setError(
@@ -186,6 +216,96 @@ function GalleryManagement() {
     }
   };
 
+
+  const handleVideoUpload = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+
+    if (!videoFile) {
+      setError("Please select a video.");
+      return;
+    }
+
+    if (!["video/mp4", "video/webm"].includes(videoFile.type)) {
+      setError("Please select an MP4 or WebM video.");
+      return;
+    }
+
+    if (videoFile.size > 20 * 1024 * 1024) {
+      setError("Video size must be less than 20 MB.");
+      return;
+    }
+
+    if (!videoTitle.trim()) {
+      setError("Please enter a video title.");
+      return;
+    }
+
+    setVideoUploading(true);
+
+    try {
+      const safeName = videoFile.name
+        .toLowerCase()
+        .replace(/[^a-z0-9.-]/g, "-");
+
+      const storagePath = `${Date.now()}-${safeName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("gallery-videos")
+        .upload(storagePath, videoFile, {
+          cacheControl: "3600",
+          upsert: false,
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from("gallery-videos")
+        .getPublicUrl(storagePath);
+
+      const { data, error: insertError } = await supabase
+        .from("gallery_videos")
+        .insert({
+          title: videoTitle.trim(),
+          description: videoDescription.trim() || null,
+          category: videoCategory,
+          video_url: urlData.publicUrl,
+          storage_path: storagePath,
+          is_published: false,
+          display_order: videos.length,
+        })
+        .select()
+        .single();
+
+      if (insertError) {
+        await supabase.storage
+          .from("gallery-videos")
+          .remove([storagePath]);
+        throw insertError;
+      }
+
+      setVideos((current) => [data as GalleryVideo, ...current]);
+      setVideoTitle("");
+      setVideoDescription("");
+      setVideoCategory("General");
+      setVideoFile(null);
+
+      const fileInput = document.getElementById(
+        "gallery-video-file"
+      ) as HTMLInputElement | null;
+
+      if (fileInput) fileInput.value = "";
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Video upload failed."
+      );
+    } finally {
+      setVideoUploading(false);
+    }
+  };
+
+
+
   const togglePublish = async (image: GalleryImage) => {
     const newStatus = !image.is_published;
 
@@ -241,6 +361,60 @@ function GalleryManagement() {
     }
   };
 
+  const togglePublishVideo = async (video: GalleryVideo) => {
+  const { error } = await supabase
+    .from("gallery_videos")
+    .update({
+      is_published: !video.is_published,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", video.id);
+
+  if (error) {
+    setError(error.message);
+    return;
+  }
+
+  setVideos((current) =>
+    current.map((item) =>
+      item.id === video.id
+        ? { ...item, is_published: !item.is_published }
+        : item
+    )
+  );
+};
+
+const handleDeleteVideo = async (video: GalleryVideo) => {
+  const confirmed = window.confirm(
+    `Are you sure you want to delete "${video.title}"?`
+  );
+
+  if (!confirmed) return;
+
+  const { error: deleteError } = await supabase
+    .from("gallery_videos")
+    .delete()
+    .eq("id", video.id);
+
+  if (deleteError) {
+    setError(deleteError.message);
+    return;
+  }
+
+  const { error: storageError } = await supabase.storage
+    .from("gallery-videos")
+    .remove([video.storage_path]);
+
+  if (storageError) {
+    setError(
+      `Video record deleted, but storage cleanup failed: ${storageError.message}`
+    );
+  }
+
+  setVideos((current) =>
+    current.filter((item) => item.id !== video.id)
+  );
+};
   return (
     <div className="min-h-screen bg-slate-50 p-5 sm:p-8">
       <div className="mx-auto max-w-7xl">
@@ -368,15 +542,182 @@ function GalleryManagement() {
             ) : (
               <Upload size={17} />
             )}
-            {uploading ? "Uploading..." : "Upload Image"}
+                     {uploading ? "Uploading..." : "Upload Image"}
           </button>
         </form>
 
-        <div className="mb-5">
-          <h2 className="text-lg font-bold text-slate-900">
-            Uploaded Images
+        {/* VIDEO UPLOAD FORM - ADD HERE */}
+        <form
+          onSubmit={handleVideoUpload}
+          className="mb-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <h2 className="mb-5 text-lg font-bold text-slate-900">
+            Upload Gallery Video
           </h2>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-sm font-medium text-slate-700">
+                Video Title *
+              </label>
+              <input
+                type="text"
+                value={videoTitle}
+                onChange={(e) => setVideoTitle(e.target.value)}
+                required
+                className="w-full rounded-lg border border-slate-300 p-3"
+                placeholder="Enter video title"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-sm font-medium text-slate-700">
+                Category
+              </label>
+              <select
+                value={videoCategory}
+                onChange={(e) => setVideoCategory(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 p-3"
+              >
+                <option value="General">General</option>
+                <option value="Home Care">Home Care</option>
+                <option value="Ambulance">Ambulance</option>
+                <option value="Patient Care">Patient Care</option>
+              </select>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="mb-1 block text-sm font-medium text-slate-700">
+                Description
+              </label>
+              <textarea
+                value={videoDescription}
+                onChange={(e) => setVideoDescription(e.target.value)}
+                rows={3}
+                className="w-full rounded-lg border border-slate-300 p-3"
+                placeholder="Enter video description"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="mb-1 block text-sm font-medium text-slate-700">
+                Select Video *
+              </label>
+              <input
+                id="gallery-video-file"
+                type="file"
+                accept="video/mp4,video/webm"
+                required
+                onChange={(e) =>
+                  setVideoFile(e.target.files?.[0] ?? null)
+                }
+                className="w-full rounded-lg border border-slate-300 p-3"
+              />
+              <p className="mt-1 text-xs text-slate-500">
+                MP4 or WebM format. Maximum file size: 20 MB.
+              </p>
+            </div>
+          </div>
+
+          {error && (
+            <p className="mt-3 text-sm text-red-600">{error}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={videoUploading}
+            className="mt-5 flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          >
+            {videoUploading ? (
+              <RefreshCw size={17} className="animate-spin" />
+            ) : (
+              <Upload size={17} />
+            )}
+            {videoUploading ? "Uploading..." : "Upload Video"}
+          </button>
+        </form>
+
+       {/* Uploaded Videos */}
+<div className="mb-5 mt-8">
+  <h2 className="text-lg font-bold text-slate-900">
+    Uploaded Videos ({videos.length})
+  </h2>
+</div>
+
+{videos.length === 0 ? (
+  <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center">
+    <p className="text-sm text-slate-500">
+      No videos uploaded yet.
+    </p>
+  </div>
+) : (
+  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {videos.map((video) => (
+      <div
+        key={video.id}
+        className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+      >
+        <video
+          src={video.video_url}
+          controls
+          preload="metadata"
+          className="aspect-video w-full bg-black object-contain"
+        />
+
+        <div className="p-4">
+          <h3 className="font-semibold text-slate-900">
+            {video.title}
+          </h3>
+
+          {video.description && (
+            <p className="mt-1 text-sm text-slate-500">
+              {video.description}
+            </p>
+          )}
+
+          <p className="mt-2 text-xs text-slate-500">
+            Category: {video.category || "General"}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => togglePublishVideo(video)}
+              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+                video.is_published
+                  ? "bg-green-100 text-green-700 hover:bg-green-200"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              {video.is_published ? (
+                <Eye size={16} />
+              ) : (
+                <EyeOff size={16} />
+              )}
+              {video.is_published ? "Published" : "Publish"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleDeleteVideo(video)}
+              className="flex items-center gap-2 rounded-lg bg-red-100 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-200"
+            >
+              <Trash2 size={16} />
+              Delete
+            </button>
+          </div>
         </div>
+      </div>
+    ))}
+  </div>
+)}
+
+{/* Uploaded Images */}
+<div className="mb-5">
+  <h2 className="text-lg font-bold text-slate-900">
+    Uploaded Images
+  </h2>
+</div>
 
         {loading ? (
           <div className="rounded-xl border bg-white p-10 text-center text-slate-500">
