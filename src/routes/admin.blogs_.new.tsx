@@ -40,49 +40,47 @@ const [metaDescription, setMetaDescription] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    let active = true;
+  
 
-    async function checkAdmin() {
-      const {
-        data: { user },
-        error: authError,
-      } = await supabase.auth.getUser();
+    // Clean up image preview URL
+useEffect(() => {
+  return () => {
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+    }
+  };
+}, [imagePreview]);
 
-      if (authError || !user) {
-        await navigate({ to: "/admin/login" });
-        return;
-      }
-      useEffect(() => {
-    return () => {
-      if (imagePreview) {
-       URL.revokeObjectURL(imagePreview);
-        }
-         };
-      }, [imagePreview]);
+// Verify administrator access
+useEffect(() => {
+  async function checkAdmin() {
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
-      const { data: admin, error: adminError } = await supabase
-        .from("admin_users")
-        .select("user_id")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (adminError || !admin) {
-        await supabase.auth.signOut();
-        await navigate({ to: "/admin/login" });
-        return;
-      }
-
-      if (!active) return;
+    if (authError || !user) {
+      await navigate({ to: "/admin/login" });
+      return;
     }
 
-    void checkAdmin();
+    const { data: admin, error: adminError } = await supabase
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
 
-    return () => {
-      active = false;
-    };
-  }, [navigate]);
+    if (adminError || !admin) {
+      await supabase.auth.signOut();
+      await navigate({ to: "/admin/login" });
+    }
+  }
 
+  void checkAdmin();
+}, [navigate]);
+    
+    
+  
   const generateSlug = (value: string) =>
     value
       .toLowerCase()
@@ -211,12 +209,19 @@ const [metaDescription, setMetaDescription] = useState("");
         return;
       }
 
-      let imageUrl = image.trim();
+   let imageUrl = image.trim();
 
 if (imageFile) {
-  const fileExtension = imageFile.name.split(".").pop()?.toLowerCase() || "jpg";
+  const fileExtension =
+    imageFile.name.split(".").pop()?.toLowerCase() || "jpg";
 
-  const filePath = `${crypto.randomUUID()}.${fileExtension}`;
+  const uniqueId =
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+  const filePath = `${uniqueId}.${fileExtension}`;
 
   const { error: uploadError } = await supabase.storage
     .from("blog-images")
@@ -592,4 +597,5 @@ meta_description: metaDescription.trim() || description.trim(),
       </div>
     </div>
   );
-}
+    }
+
