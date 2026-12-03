@@ -1,7 +1,8 @@
-
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 import { Link } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
-import { Instagram, Facebook,Youtube, } from "lucide-react";
+import { Instagram, Facebook,Youtube,Linkedin } from "lucide-react";
 import { FaPinterest } from "react-icons/fa";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
@@ -43,7 +44,47 @@ const cols = [
   },
 ];
 
+const defaultSocialLinks = {
+  instagram: "https://www.instagram.com/lifesavehomecare/",
+  facebook: "https://www.facebook.com/lifesavehomecare/",
+  youtube: "https://www.youtube.com/@LifeSaveHomeCareprivatelimited",
+  pinterest: "https://in.pinterest.com/lifesavehomecare/",
+  linkedin: "https://www.linkedin.com/company/lifesavehomecare/",
+};
+
 export function Footer() {
+
+    const [socialLinks, setSocialLinks] = useState(defaultSocialLinks);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadSocialLinks = async () => {
+      const { data, error } = await supabase
+        .from("website_settings")
+        .select(
+          "facebook_url, instagram_url, youtube_url, pinterest_url, linkedin_url"
+        )
+        .eq("id", 1)
+        .maybeSingle();
+
+      if (!active || error || !data) return;
+
+      setSocialLinks({
+        instagram: data.instagram_url || defaultSocialLinks.instagram,
+        facebook: data.facebook_url || defaultSocialLinks.facebook,
+        youtube: data.youtube_url || defaultSocialLinks.youtube,
+        pinterest: data.pinterest_url || defaultSocialLinks.pinterest,
+        linkedin: data.linkedin_url || defaultSocialLinks.linkedin,
+      });
+    };
+
+    void loadSocialLinks();
+
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <footer className="bg-ink pb-24 text-ink-foreground">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-6">
@@ -82,7 +123,7 @@ export function Footer() {
 
             <div className="flex items-center gap-3">
               <a
-                href="https://www.instagram.com/lifesavehomecare/"
+                href={socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Life Save Home Care on Instagram"
@@ -93,7 +134,7 @@ export function Footer() {
               </a>
 
               <a
-                href="https://www.facebook.com/lifesavehomecare/"
+                href={socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Life Save Home Care on Facebook"
@@ -103,7 +144,7 @@ export function Footer() {
                 <Facebook size={20} aria-hidden="true" />
               </a>
               <a
-                href="https://www.youtube.com/@LifeSaveHomeCareprivatelimited"
+                href={socialLinks.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Life Save Home Care on YouTube"
@@ -115,7 +156,7 @@ export function Footer() {
             </a>
 
              <a
-                href="https://in.pinterest.com/lifesavehomecare/"
+                href={socialLinks.pinterest}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Life Save Home Care on Pinterest"
@@ -125,6 +166,17 @@ export function Footer() {
                
             <FaPinterest className="size-5" aria-hidden="true" />
             </a>
+            <a
+            href={socialLinks.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Life Save Home Care on LinkedIn"
+            title="LinkedIn"
+          className="inline-flex size-10 items-center justify-center rounded-full border border-ink-foreground/25 text-ink-foreground transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+      <Linkedin size={20} aria-hidden="true" />
+      </a>
+
             </div>
           </div>
         </div>

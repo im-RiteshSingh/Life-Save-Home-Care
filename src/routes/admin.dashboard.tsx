@@ -66,7 +66,8 @@ const modules = [
     title: "Website Settings",
     description: "Manage website information and settings.",
     icon: Settings,
-    status: "Setup pending",
+    status: "Active",
+    to: "/admin/website-settings",
   },
 ];
 

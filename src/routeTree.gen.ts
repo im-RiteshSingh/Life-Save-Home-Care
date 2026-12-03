@@ -47,6 +47,7 @@ import { Route as AdminGalleryRouteImport } from './routes/admin.gallery'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
 import { Route as AdminServicesRouteImport } from './routes/admin.services'
+import { Route as AdminWebsiteSettingsRouteImport } from './routes/admin.website-settings'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminBlogsNewRouteImport } from './routes/admin.blogs_.new'
@@ -247,6 +248,11 @@ const AdminServicesRoute = AdminServicesRouteImport.update({
   path: '/admin/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminWebsiteSettingsRoute = AdminWebsiteSettingsRouteImport.update({
+  id: '/admin/website-settings',
+  path: '/admin/website-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -317,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/services': typeof AdminServicesRoute
+  '/admin/website-settings': typeof AdminWebsiteSettingsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
@@ -363,6 +370,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/services': typeof AdminServicesRoute
+  '/admin/website-settings': typeof AdminWebsiteSettingsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
@@ -410,6 +418,7 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/services': typeof AdminServicesRoute
+  '/admin/website-settings': typeof AdminWebsiteSettingsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/admin/blogs_/new': typeof AdminBlogsNewRoute
@@ -458,6 +467,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/reset-password'
     | '/admin/services'
+    | '/admin/website-settings'
     | '/blog/$slug'
     | '/blog/'
     | '/admin/blogs/new'
@@ -504,6 +514,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/reset-password'
     | '/admin/services'
+    | '/admin/website-settings'
     | '/blog/$slug'
     | '/blog'
     | '/admin/blogs/new'
@@ -550,6 +561,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/reset-password'
     | '/admin/services'
+    | '/admin/website-settings'
     | '/blog/$slug'
     | '/blog/'
     | '/admin/blogs_/new'
@@ -597,6 +609,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   AdminServicesRoute: typeof AdminServicesRoute
+  AdminWebsiteSettingsRoute: typeof AdminWebsiteSettingsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   AdminBlogsNewRoute: typeof AdminBlogsNewRoute
@@ -873,6 +886,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/website-settings': {
+      id: '/admin/website-settings'
+      path: '/admin/website-settings'
+      fullPath: '/admin/website-settings'
+      preLoaderRoute: typeof AdminWebsiteSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -957,6 +977,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   AdminServicesRoute: AdminServicesRoute,
+  AdminWebsiteSettingsRoute: AdminWebsiteSettingsRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   AdminBlogsNewRoute: AdminBlogsNewRoute,
