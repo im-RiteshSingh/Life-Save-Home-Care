@@ -13,7 +13,7 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  HeartPulse,
+
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
@@ -138,29 +138,38 @@ function AdminDashboard() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-300 lg:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-slate-200/80 bg-white shadow-xl shadow-slate-200/30 transition-transform duration-300 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-white">
-            <HeartPulse size={23} />
-          </div>
-          <div>
-            <h1 className="font-bold text-slate-900">Life Save</h1>
-            <p className="text-xs text-slate-500">Admin Panel</p>
-          </div>
-          <button
-            onClick={() => setMenuOpen(false)}
-            className="ml-auto text-slate-500 lg:hidden"
-            aria-label="Close menu"
-          >
-            <X size={21} />
-          </button>
-        </div>
+        <div className="flex h-24 items-center gap-3 border-b border-slate-100 px-6">
+  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 p-1">
+    <img
+      src="/favicon.png"
+      alt="Life Save Home Care"
+      className="h-full w-full object-contain"
+    />
+  </div>
 
+  <div>
+    <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
+      Life Save
+    </h1>
+    <p className="mt-0.5 text-xs font-medium tracking-wide text-slate-500">
+      HOME CARE ADMIN
+    </p>
+  </div>
+
+  <button
+    onClick={() => setMenuOpen(false)}
+    className="ml-auto rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 lg:hidden"
+    aria-label="Close menu"
+  >
+    <X size={21} />
+  </button>
+</div>
         <nav className="flex-1 space-y-2 p-4">
-          <div className="flex items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-700">
+          <div className="flex items-center gap-3 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white shadow-md shadow-blue-200">
             <LayoutDashboard size={19} />
             Dashboard
           </div>
@@ -181,7 +190,7 @@ function AdminDashboard() {
     <Link
       key={module.title}
       to={module.to}
-      className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+      className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition-all duration-200 hover:translate-x-1 hover:bg-blue-50 hover:text-blue-700"
     >
       {content}
     </Link>
@@ -215,8 +224,8 @@ function AdminDashboard() {
         />
       )}
 
-      <div className="min-h-screen lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-8">
+      <div className="min-h-screen lg:pl-72">
+        <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-200/80 bg-white/90 px-5 shadow-sm backdrop-blur-xl sm:px-8">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMenuOpen(true)}
@@ -245,18 +254,35 @@ function AdminDashboard() {
         </header>
 
         <main className="mx-auto max-w-7xl p-5 sm:p-8">
-          <section className="mb-8 rounded-2xl bg-gradient-to-r from-blue-800 to-blue-600 p-6 text-white shadow-sm sm:p-8">
-            <p className="mb-2 text-sm font-medium text-blue-100">
-              ADMINISTRATION PANEL
-            </p>
-            <h1 className="text-2xl font-bold sm:text-3xl">
-              Welcome to your dashboard
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-blue-100">
-              Manage your website content, healthcare services,
-              customer enquiries and SEO from one place.
-            </p>
-          </section>
+         <section className="relative mb-9 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-blue-900 to-blue-700 p-7 text-white shadow-xl shadow-blue-900/15 sm:p-10">
+  <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
+  <div className="pointer-events-none absolute -bottom-32 right-1/4 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
+
+  <div className="relative z-10">
+    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wider text-blue-100">
+      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+      ADMINISTRATION PANEL
+    </span>
+
+    <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Welcome to your dashboard
+    </h1>
+
+    <p className="mt-4 max-w-2xl text-sm leading-7 text-blue-100 sm:text-base">
+      Manage your website content, healthcare services, customer enquiries
+      and website settings from one convenient place.
+    </p>
+
+    <div className="mt-7 flex flex-wrap items-center gap-3 text-xs font-medium text-blue-100">
+      <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">
+        Life Save Home Care
+      </span>
+      <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">
+        Website Management
+        </span>
+          </div>
+        </div>
+        </section>
 
           <div className="mb-5">
             <h2 className="text-xl font-bold text-slate-900">
@@ -277,9 +303,15 @@ function AdminDashboard() {
         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
           <Icon size={23} />
         </div>
-        <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
-          {module.status}
-        </span>
+       <span
+  className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+    module.status === "Active"
+      ? "bg-emerald-50 text-emerald-700"
+      : "bg-amber-50 text-amber-700"
+  }`}
+>
+  {module.status}
+</span>
       </div>
 
       <h3 className="text-lg font-bold text-slate-900">
@@ -300,8 +332,8 @@ function AdminDashboard() {
   );
 
   const className =
-    "block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md";
-
+  "group block rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5";
+  
   return module.to ? (
     <Link key={module.title} to={module.to} className={className}>
       {card}
