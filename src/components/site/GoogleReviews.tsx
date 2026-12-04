@@ -1,18 +1,24 @@
-
 import { useEffect } from "react";
 
 export function GoogleReviews() {
   useEffect(() => {
-    const scriptId = "elfsight-platform-script";
+    const scriptId = "sociablekit-google-reviews-script";
 
+    // Avoid loading the script more than once
     if (!document.getElementById(scriptId)) {
       const script = document.createElement("script");
+
       script.id = scriptId;
-      script.src = "https://elfsightcdn.com/platform.js";
+      script.src =
+        "https://widgets.sociablekit.com/google-reviews/widget.js";
       script.async = true;
 
       document.body.appendChild(script);
     }
+
+    return () => {
+      // No need to remove the script when navigating between pages
+    };
   }, []);
 
   return (
@@ -30,8 +36,8 @@ export function GoogleReviews() {
         </div>
 
         <div
-          className="elfsight-app-543e3f39-0424-45b0-b115-76f57adfc594"
-          data-elfsight-app-lazy
+          className="sk-ww-google-reviews"
+          data-embed-id="25733726"
         />
       </div>
     </section>
