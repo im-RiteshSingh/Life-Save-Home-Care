@@ -229,12 +229,23 @@ export function Header() {
             <Link to="/gallery" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Gallery</Link>
             <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-secondary" activeProps={{ className: "text-primary" }}>Contact</Link>
           </nav>
-          <div className="hidden items-center gap-2 xl:flex">
-           <CallButton className="min-h-10 px-3" />
-         <div className="hidden 2xl:block">
-        <BookButton className="min-h-10 px-4" />
-        </div>
-        </div>
+         
+<div className="hidden items-center gap-2 xl:flex">
+  <CallButton className="min-h-10 px-3" />
+
+  <div className="hidden 2xl:block">
+    <BookButton className="min-h-10 px-4" />
+  </div>
+
+  <Link
+    to="/admin/login"
+    className="inline-flex min-h-10 items-center justify-center rounded-lg border border-primary px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+  >
+    Admin Login
+  </Link>
+</div>
+
+
           <div className="flex items-center gap-2 xl:hidden">
             <a href={SITE.phoneTel} className="grid size-11 place-items-center rounded-full bg-emergency text-emergency-foreground" aria-label="Call now">
               <Phone className="size-5" aria-hidden="true" />
@@ -292,7 +303,19 @@ export function Header() {
                   </ul>
                 </details>
               ))}
-              <div className="flex flex-col gap-2 pt-3"><WhatsAppButton /><BookButton /></div>
+             
+<div className="flex flex-col gap-2 pt-3">
+  <WhatsAppButton />
+  <BookButton />
+
+  <Link
+    to="/admin/login"
+    className="flex min-h-11 items-center justify-center rounded-lg border border-primary px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+  >
+    Admin Login
+  </Link>
+</div>
+ 
             </div>
           </nav>
         )}
