@@ -87,7 +87,7 @@ export const services: Service[] = [
     short:
       "Home ICU arrangements with medical equipment, monitoring and nursing support based on the patient's needs.",
     intro:
-      "Life Save Home Care helps families explore ICU-style care at home in Patna when the treating doctor considers home care appropriate. We coordinate the required monitoring equipment, nursing support and care arrangements according to the patient's condition and medical advice.",
+      "Life Save Home Care helps families explore ICU-Setup care at home in Patna when the treating doctor considers home care appropriate. We coordinate the required monitoring equipment, nursing support and care arrangements according to the patient's condition and medical advice.",
     metaTitle:
       "ICU Setup at Home in Patna | Critical Care – Life Save Home Care",
     metaDescription:
