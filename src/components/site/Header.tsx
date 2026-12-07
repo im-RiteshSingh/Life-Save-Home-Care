@@ -135,41 +135,56 @@ export function Header() {
     <>
     
 <div className="bg-emergency text-emergency-foreground">
-  <div className="container-site overflow-hidden">
-    <div className="announcement-marquee flex w-max items-center">
-      {[0, 1].map((group) => (
-        <div
-          key={group}
-          className="flex shrink-0 items-center gap-6 pr-6 py-2 text-xs font-semibold sm:text-sm"
-          aria-hidden={group === 1}
-        >
-          <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-            <HeartPulse className="size-4" aria-hidden="true" />
-            24/7 Healthcare &amp; Emergency Assistance
-          </span>
+  <div className="container-site flex items-center gap-3">
 
-          <span className="h-5 w-px shrink-0 bg-white/40" aria-hidden="true" />
+    {/* Existing scrolling announcement */}
+    <div className="min-w-0 flex-1 overflow-hidden">
+      <div className="announcement-marquee flex w-max items-center">
+        {[0, 1].map((group) => (
+          <div
+            key={group}
+            className="flex shrink-0 items-center gap-6 pr-6 py-2 text-xs font-semibold sm:text-sm"
+            aria-hidden={group === 1}
+          >
+            <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+              <HeartPulse className="size-4" aria-hidden="true" />
+              24/7 Healthcare &amp; Emergency Assistance
+            </span>
 
-          {movingServices.map((service) => {
-            const Icon = service.icon;
+            <span className="h-5 w-px shrink-0 bg-white/40" aria-hidden="true" />
 
-            return (
-              <Link
-                key={service.to}
-                to={service.to}
-                tabIndex={group === 1 ? -1 : undefined}
-                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:underline"
-              >
-                <Icon className="size-4" aria-hidden="true" />
-                <span>{service.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      ))}
+            {movingServices.map((service) => {
+              const Icon = service.icon;
+
+              return (
+                <Link
+                  key={service.to}
+                  to={service.to}
+                  tabIndex={group === 1 ? -1 : undefined}
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:underline"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                  <span>{service.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
+
+    {/* Admin Login - Desktop only */}
+<Link
+  to="/admin/login"
+  className="hidden xl:inline-flex shrink-0 rounded-md border border-white/80 bg-white px-3 py-1.5 text-xs font-bold text-red-700 transition hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+>
+  Admin Login
+</Link>
+
   </div>
 </div>
+
+
 
       <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur" onKeyDown={(event) => {
         if (event.key !== "Escape") return;
@@ -237,12 +252,7 @@ export function Header() {
     <BookButton className="min-h-10 px-4" />
   </div>
 
-  <Link
-    to="/admin/login"
-    className="inline-flex min-h-10 items-center justify-center rounded-lg border border-primary px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-  >
-    Admin Login
-  </Link>
+ 
 </div>
 
 
@@ -304,13 +314,14 @@ export function Header() {
                 </details>
               ))}
              
-<div className="flex flex-col gap-2 pt-3">
+              <div className="flex flex-col gap-2 pt-3">
   <WhatsAppButton />
   <BookButton />
 
+  {/* Admin Login - Mobile Menu */}
   <Link
     to="/admin/login"
-    className="flex min-h-11 items-center justify-center rounded-lg border border-primary px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+    className="flex min-h-12 w-full items-center justify-center rounded-full border-2 border-red-700 bg-white px-4 py-3 text-base font-bold text-red-700 transition hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
   >
     Admin Login
   </Link>
