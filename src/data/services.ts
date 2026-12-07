@@ -501,10 +501,10 @@ export const services: Service[] = [
     "Life Save Home Care provides physiotherapy at home in Patna for patients who need support with movement, strength, balance and everyday activities. Home sessions are planned according to the patient's condition, comfort and rehabilitation goals. Whether recovering after surgery, managing joint pain or working towards better mobility after a stroke, a physiotherapist can help create a suitable exercise plan following an initial assessment and medical advice.",
 
   metaTitle:
-    "Physiotherapy at Home in Patna | Home Physiotherapist – Life Save",
+    "Physiotherapy at Home in Patna | Home Physiotherapy",
 
   metaDescription:
-    "Looking for physiotherapy at home in Patna? Get personalised home physiotherapy for stroke rehabilitation, post-surgery recovery, back pain, joint pain and elderly mobility. Contact Life Save Home Care.",
+    "Get professional physiotherapy at home in Patna with Life Save Home Care. Receive personalised care to improve mobility, manage pain and support recovery at home.",
 
   image: "physio",
   icon: "Activity",
@@ -606,10 +606,10 @@ export const services: Service[] = [
     "Convenient home blood sample collection for prescribed diagnostic tests, subject to availability.",
 
   intro:
-    "Life Save Home Care helps arrange blood sample collection at home in Patna for patients who prefer the convenience of testing at home. This service can be useful for elderly individuals, bedridden patients and people who need regular health monitoring. Share your doctor's prescription and required tests with our team so we can confirm availability, collection arrangements and any preparation needed before the sample is collected.",
+    "Life Save Home Care makes healthcare more convenient with reliable blood test at home in Patna . We help arrange home blood sample collection for patients who prefer testing in the comfort of their homes. This service is especially helpful for senior citizens, bedridden patients, individuals recovering from illness and those who require regular health monitoring. From routine blood tests to doctor-prescribed investigations, our team helps coordinate sample collection based on test requirements and availability. Avoid unnecessary travel and make your health check-ups more convenient with Life Save Home Care.",
 
   metaTitle:
-    "Blood Test at Home in Patna | Home Sample Collection – Life Save",
+    "Blood Test at Home in Patna | Home Sample Collection – Life Save Home Care",
 
   metaDescription:
     "Looking for a blood test at home in Patna? Contact Life Save Home Care to arrange home blood sample collection for prescribed diagnostic tests, subject to availability.",
