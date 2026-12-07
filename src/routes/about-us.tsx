@@ -34,8 +34,8 @@ const faqs = [
 export const Route = createFileRoute("/about-us")({
   head: () => ({
     ...pageMeta(
-      "About Life Save Home Care | Home Healthcare in Patna",
-      "Learn about Life Save Home Care in Patna, Bihar. Explore home nursing, ICU setup, doctor consultations, physiotherapy, blood tests and ambulance services.",
+      "About Us | Home Healthcare Services in Patna",
+      "Life Save Home Care provides home healthcare services in Patna, including home nursing, elderly care, ICU setup, physiotherapy and personalised patient care at home.",
       "/about-us"
     ),
     scripts: [faqLd(faqs)],
