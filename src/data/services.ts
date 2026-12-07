@@ -89,7 +89,7 @@ export const services: Service[] = [
     intro:
       "Life Save Home Care helps families explore ICU-Setup care at home in Patna when the treating doctor considers home care appropriate. We coordinate the required monitoring equipment, nursing support and care arrangements according to the patient's condition and medical advice.",
     metaTitle:
-      "ICU Setup at Home in Patna | Critical Care – Life Save Home Care",
+      "ICU Setup at Home in Patna | Critical Care Services – Life Save Home Care",
     metaDescription:
       "Explore ICU setup at home in Patna, including monitoring equipment, oxygen support and nursing arrangements based on medical advice. Contact Life Save Home Care.",
     image: "icu",
@@ -182,9 +182,9 @@ export const services: Service[] = [
     intro:
       "Life Save Home Care helps families arrange nursing care at home in Patna for patients who need medical attention and day-to-day support. Whether your loved one is recovering after hospital discharge, managing a long-term illness or needs assistance while bedridden, we help you discuss suitable nursing arrangements based on the patient's condition and care requirements.",
     metaTitle:
-      "Nursing Care at Home in Patna | Home Nurse Services – Life Save",
+      "Home Nursing Services in Patna | Life Save Home Care",
     metaDescription:
-      "Looking for nursing care at home in Patna? Explore 8, 12 and 24-hour nursing options for elderly, bedridden and post-surgery patients. Call Life Save Home Care.",
+      "Life Save Home Care provides caring home nursing services in Patna, with trained nurses who support patients with daily medical needs, recovery and comfort at home.",
     image: "nursing",
     icon: "Stethoscope",
     confirmed: true,

@@ -10,8 +10,8 @@ import { CallButton, ctaStyles, WhatsAppButton } from "@/components/site/Cta";
 import { SITE, localBusinessLd, waLink } from "@/lib/site";
 
 const PATH = "/nursing-care-at-home-patna";
-const TITLE = "Nursing Care at Home in Patna | Life Save Home Care";
-const DESC = "Professional nursing care at home in Patna from Life Save Home Care. Dependable home nursing support for elderly patients, recovery after hospital stays and surgery, and bedridden patients.";
+const TITLE = "Home Nursing Services in Patna | Life Save Home Care";
+const DESC ="Life Save Home Care provides caring home nursing services in Patna, with trained nurses who support patients with daily medical needs, recovery and comfort at home.";
 const WA_MSG = "Hello Life Save Home Care, I would like to enquire about nursing care at home in Patna.";
 
 const faqs = [
@@ -97,7 +97,7 @@ function NursingPage() {
           <div>
             <Breadcrumbs items={[{ label: "Services", to: "/services" }, { label: "Nursing Care at Home" }]} />
             <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">Professional Nursing Care at Home in Patna</h1>
-            <p className="mt-4 text-lg text-muted-foreground">Get dependable nursing support in the comfort of your home. Life Save Home Care provides personalized nursing assistance for patients who need medical care, recovery support, monitoring and day-to-day help at home.</p>
+            <p className="mt-4 text-lg text-muted-foreground">Get quality nursing care at home with Life Save Home Care. Our home nursing services in Patna provide personalised patient care, medical assistance, regular health monitoring and recovery support. From post-hospital care to everyday nursing needs, we help patients receive the attention and support they need in the comfort of their own homes.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#request" className={ctaStyles.primary}>Book Nursing Care</a>
               <CallButton label={`Call ${SITE.phoneDisplay}`} />
