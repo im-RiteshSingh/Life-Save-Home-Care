@@ -79,97 +79,235 @@ const SPECIALIZED_IMAGES: Record<string, ImageKey> = {
 export const services: Service[] = [
   
     
-  {
-    slug: "icu-setup-critical-care-at-home",
-    name: "ICU Setup at Home",
-    h1: "ICU Setup in Patna – Professional Critical Care Support at Home",
-    category: "home",
-    short:
-      "Home ICU arrangements with medical equipment, monitoring and nursing support based on the patient's needs.",
-    intro:
-      "Life Save Home Care helps families explore ICU-Setup care at home in Patna when the treating doctor considers home care appropriate. We coordinate the required monitoring equipment, nursing support and care arrangements according to the patient's condition and medical advice.",
-    metaTitle:
-      "ICU Setup at Home in Patna | Critical Care Services",
-    metaDescription:
-      "Looking for ICU Setup Patna? Life Save Home Care helps arrange home ICU equipment, oxygen support, patient monitoring and nursing care based on medical requirements.",
-    image: "icu",
-    icon: "HeartPulse",
-    confirmed: true,
-    whoNeeds: [
-      "Patients returning home after hospital treatment who still require close monitoring",
-      "Patients who need prescribed oxygen or respiratory support",
-      "Bedridden patients who require ongoing nursing care",
-      "Patients recovering after major surgery, when home care is approved by their treating doctor",
-      "Families exploring critical care support for an eligible patient at home",
-    ],
-    provides: [
-      {
-        title: "Patient monitoring equipment",
-        text: "Monitoring equipment can be discussed and arranged according to the patient's condition and the treating doctor's recommendations.",
-      },
-      {
-        title: "Nursing care and observation",
-        text: "Nursing support for prescribed care, observation and recording relevant vital signs, according to the agreed care plan.",
-      },
-      {
-        title: "Oxygen and suction support",
-        text: "Oxygen and suction equipment may be arranged when required, prescribed or advised by the treating medical team, subject to availability.",
-      },
-      {
-        title: "Ventilator support enquiries",
-        text: "Discuss ventilator requirements with our team. Suitability, equipment and trained support must be confirmed before arranging care.",
-      },
-      {
-        title: "Tracheostomy care",
-        text: "Nursing support for routine tracheostomy care when included in the agreed care plan and provided by appropriately trained staff.",
-      },
-      {
-        title: "Doctor coordination and escalation planning",
-        text: "Coordinate care requirements with the treating doctor and discuss a plan for obtaining hospital care if the patient's condition worsens.",
-      },
-    ],
-    options: [
-      "Basic home ICU arrangement",
-      "Ventilator-support enquiry",
-      "Post-surgery critical care support",
-      "Elderly patient care",
-      "Short-term critical care support",
-    ],
-    included: [
-      "Discussion of the patient's care requirements",
-      "Equipment arrangements as agreed and confirmed",
-      "Nursing shifts according to the confirmed care plan",
-      "Guidance for family members on the agreed daily care routine",
-    ],
-    notIncluded: HOME_NOT_INCLUDED,
-    faqs: [
-      {
-        q: "Can I arrange ICU setup at home in Patna?",
-        a: "You can contact Life Save Home Care to discuss the patient's condition, prescribed equipment and nursing requirements. Home care should be arranged only after the treating doctor determines that it is appropriate.",
-      },
-      {
-        q: "What equipment may be needed for a home ICU?",
-        a: "Depending on the patient's needs, equipment may include a hospital bed, patient monitor, oxygen equipment or suction equipment. Ventilator support and other requirements must be assessed and confirmed separately.",
-      },
-      {
-        q: "Is a home ICU the same as a hospital ICU?",
-        a: "No. Home care cannot provide every facility available in a hospital ICU. Patients who need emergency intervention or intensive hospital treatment should receive care at an appropriate hospital.",
-      },
-      {
-        q: "How much does ICU setup at home cost?",
-        a: "The cost depends on the equipment required, nursing hours, duration and the patient's care needs. Contact us for a quote after discussing the requirements.",
-      },
-      {
-        q: "Can ventilator support be arranged at home?",
-        a: "Contact us to discuss the requirement. Ventilator arrangements depend on medical assessment, equipment and trained staff availability. The treating doctor must guide the care plan.",
-      },
-    ],
-    related: [
-      "nursing-care-at-home-patna",
-      "doctor-visit-at-home-patna",
-      "tracheostomy-care-at-home",
-    ],
-  },
+  
+{
+  slug: "icu-setup-critical-care-at-home",
+  name: "ICU Setup at Home",
+  h1: "ICU Setup in Patna – Professional Critical Care Support at Home",
+  category: "home",
+  short:
+    "Explore home ICU arrangements in Patna with patient beds, monitoring equipment, oxygen support and nursing assistance based on medical requirements.",
+  intro:
+    "Life Save Home Care helps families arrange ICU setup at home in Patna for patients who need selected medical equipment, close observation and nursing assistance outside a hospital. A home ICU arrangement may include a patient bed, air bed, cardiac monitor, oxygen supply, suction equipment, infusion machines and respiratory support equipment, depending on the patient's condition and the treating doctor's recommendations. Our team discusses the required equipment, staffing, room arrangements and care coordination with the family before confirming the service. Every setup should be planned according to an appropriate medical assessment and an agreed care plan.",
+  metaTitle:
+    "ICU Setup at Home in Patna | Critical Care Services",
+  metaDescription:
+    "Looking for ICU setup at home in Patna?  Life Save Home Care helps arrange home ICU equipment, oxygen support, patient monitoring and nursing care based on medical requirements.",
+  image: "icu",
+  icon: "HeartPulse",
+  confirmed: true,
+
+  whoNeeds: [
+    "Patients being discharged from a hospital who may be suitable for continued care at home",
+    "Patients who need prescribed oxygen support and regular observation",
+    "Patients requiring respiratory support as advised by their treating doctor",
+    "Bedridden patients who need nursing assistance and suitable patient-care equipment",
+    "Patients recovering after major surgery when home care has been approved by the treating doctor",
+    "Patients requiring assistance with prescribed monitoring and bedside care",
+    "Families exploring home critical-care arrangements for an eligible patient",
+  ],
+
+  provides: [
+    {
+      title: "Patient Bed and Air Bed",
+      text:
+        "Patient beds and air beds can be arranged as part of the planned home-care setup to support positioning, bedside care and patient comfort.",
+    },
+    {
+      title: "Cardiac Monitoring",
+      text:
+        "Cardiac monitoring equipment may be included to help observe selected vital parameters according to the patient's medical requirements and care plan.",
+    },
+    {
+      title: "Oxygen Support",
+      text:
+        "Oxygen cylinders and related equipment may be arranged when prescribed or advised by the treating medical team. The required supply and arrangements must be confirmed before setup.",
+    },
+    {
+      title: "Ventilator Support",
+      text:
+        "The brochure lists ICU ventilator equipment under the full ICU setup. Ventilator arrangements require medical assessment, appropriate equipment, trained support and confirmation of availability.",
+    },
+    {
+      title: "BiPAP and CPAP Support",
+      text:
+        "BiPAP or CPAP equipment is listed under the semi-ICU setup. Suitability and use must follow the treating doctor's instructions.",
+    },
+    {
+      title: "Suction Equipment",
+      text:
+        "A suction machine may be included where required for the patient's care plan. Its use should be handled by appropriately trained staff.",
+    },
+    {
+      title: "Infusion and Syringe Pumps",
+      text:
+        "Infusion machines and syringe pumps may be considered when controlled administration is prescribed and the equipment is included in the confirmed arrangement.",
+    },
+    {
+      title: "Monitoring and Diagnostic Devices",
+      text:
+        "The brochure lists manual BP machines, glucometers, pulse oximeters and nebulizers among the equipment used across different setup categories.",
+    },
+    {
+      title: "Nursing and Bedside Assistance",
+      text:
+        "Nursing support and, where applicable, GDA assistance can be discussed according to the patient's condition, required care activities and confirmed staffing arrangements.",
+    },
+    {
+      title: "Emergency Equipment",
+      text:
+        "The brochure lists emergency kits, Ambu bags and laryngoscopes among the equipment associated with its ICU arrangements. Equipment and trained personnel must be confirmed for the selected setup.",
+    },
+    {
+      title: "Doctor and Physiotherapy Coordination",
+      text:
+        "Doctor visits and physiotherapy at home can be discussed separately according to the patient's medical requirements and service availability.",
+    },
+  ],
+
+  options: [
+    "Full ICU setup with ventilator and monitoring equipment, subject to assessment and availability",
+    "Semi-ICU setup with BiPAP or CPAP equipment, subject to medical advice",
+    "General ICU setup with selected monitoring and bedside-care equipment",
+    "Home ICU equipment arrangements after hospital discharge",
+    "Nursing support and bedside-care coordination",
+    "Doctor visit and physiotherapy enquiries",
+  ],
+
+  included: [
+    "Discussion of the patient's condition and care requirements",
+    "Review of the treating doctor's recommendations and equipment requirements",
+    "Planning for the patient bed and selected medical equipment",
+    "Equipment arrangements specifically confirmed for the selected setup",
+    "Nursing or other staffing arrangements as agreed and confirmed",
+    "Discussion of room space, electrical access and equipment placement",
+    "Coordination with the family regarding the agreed care plan",
+  ],
+
+  notIncluded: [
+    "Emergency hospital treatment, surgery or hospital admission",
+    "A guarantee of hospital-level intensive care facilities at home",
+    "Equipment or services not specifically confirmed before booking",
+    "Medicines and consumables unless agreed separately",
+    "Diagnosis, prescriptions or treatment decisions outside the treating doctor's guidance",
+    "Emergency response or ambulance availability beyond the arrangements specifically confirmed",
+  ],
+
+  steps: [
+    {
+      title: "Contact Our Team",
+      text:
+        "Call or WhatsApp Life Save Home Care and explain the patient's current condition, location and home-care requirements.",
+    },
+    {
+      title: "Share Medical Information",
+      text:
+        "Keep the latest discharge summary, prescriptions, investigation reports and treating doctor's recommendations ready for discussion.",
+    },
+    {
+      title: "Discuss the Required Setup",
+      text:
+        "Our team discusses the equipment, respiratory support, monitoring needs and nursing arrangements that may be required.",
+    },
+    {
+      title: "Plan the Home Environment",
+      text:
+        "Discuss room space, electrical access, equipment placement and practical arrangements for patient care at home.",
+    },
+    {
+      title: "Confirm Equipment and Staffing",
+      text:
+        "The selected equipment and staffing arrangements are confirmed according to the patient's needs and actual availability.",
+    },
+    {
+      title: "Coordinate Home Care",
+      text:
+        "The agreed setup and care arrangements are coordinated with the family and should follow the treating doctor's instructions.",
+    },
+  ],
+
+  preparation: [
+    "Keep the latest hospital discharge summary, prescriptions and medical reports available.",
+    "Share the treating doctor's recommendations for home care and required equipment.",
+    "Arrange a clean, well-lit room with sufficient space around the patient bed.",
+    "Discuss electrical connections and backup power requirements for the selected equipment.",
+    "Keep the patient's current medication list and known allergies available.",
+    "Ensure clear access for equipment movement and nursing staff.",
+    "Keep emergency contact numbers and the treating doctor's details accessible.",
+    "Discuss an appropriate hospital-transfer plan with the treating medical team.",
+  ],
+
+  faqs: [
+    {
+      q: "What is an ICU setup at home?",
+      a:
+        "An ICU setup at home is an arrangement of selected medical equipment and healthcare support in a patient's home. Depending on the patient's condition, it may include a patient bed, monitoring equipment, oxygen support, suction equipment and nursing assistance. It should only be arranged when the treating doctor considers home care appropriate.",
+    },
+    {
+      q: "What types of home ICU setups are available?",
+      a:
+        "Our brochure describes Full ICU, Semi-ICU and General ICU setups. These differ in the equipment and support listed for each category. The appropriate arrangement depends on the patient's medical requirements and confirmed equipment availability.",
+    },
+    {
+      q: "What equipment is available in a Full ICU setup?",
+      a:
+        "The brochure lists a patient bed and air bed, cardiac monitor, ICU ventilator, oxygen cylinders, infusion machines, suction machine, manual BP machine, glucometer, pulse oximeter, nebulizer, emergency kit, Ambu bag and laryngoscope. The actual equipment included must be confirmed before arranging the service.",
+    },
+    {
+      q: "What is included in a Semi-ICU setup?",
+      a:
+        "The brochure lists a patient bed and air bed, cardiac monitor, BiPAP or CPAP machine, oxygen cylinders, infusion machines, suction machine, monitoring devices, wheelchair, emergency equipment and nursing and GDA support. The final arrangement depends on the patient's requirements and availability.",
+    },
+    {
+      q: "What equipment is included in a General ICU setup?",
+      a:
+        "The brochure lists a patient bed and air bed, cardiac monitor, oxygen cylinder, suction machine, manual BP machine, glucometer, pulse oximeter, nebulizer, wheelchair and nursing support. Please confirm the selected equipment with our team.",
+    },
+    {
+      q: "Can a ventilator be arranged at home?",
+      a:
+        "An ICU ventilator is listed in the Full ICU setup in our brochure. Ventilator support requires careful medical assessment, appropriate equipment, trained personnel and a clear plan from the treating doctor. Contact our team to discuss availability and suitability.",
+    },
+    {
+      q: "Can BiPAP or CPAP equipment be arranged?",
+      a:
+        "BiPAP and CPAP equipment are listed under the Semi-ICU setup. Their use must be recommended by the treating doctor and arranged according to the patient's clinical requirements.",
+    },
+    {
+      q: "Is nursing assistance available for home ICU patients?",
+      a:
+        "Nursing support is listed across the ICU setup categories in our brochure. The required staffing pattern, duties and availability should be discussed and confirmed before care begins.",
+    },
+    {
+      q: "Can a doctor visit or physiotherapy be arranged at home?",
+      a:
+        "Doctor visits and physiotherapy at home are also listed in our service brochure. These can be discussed according to the patient's condition, doctor's advice and service availability.",
+    },
+    {
+      q: "What should families prepare before an ICU setup?",
+      a:
+        "Families should keep medical reports and prescriptions ready, arrange a suitable room, discuss electrical and backup power requirements, and share the treating doctor's instructions with the care team.",
+    },
+    {
+      q: "Is a home ICU a replacement for a hospital ICU?",
+      a:
+        "No. A home ICU arrangement cannot provide every facility available in a hospital intensive-care unit. Patients requiring emergency intervention, advanced hospital treatment or continuous hospital-level monitoring should receive appropriate hospital care.",
+    },
+    {
+      q: "How can I arrange an ICU setup at home in Patna?",
+      a:
+        "Contact Life Save Home Care at +91 97717 79715 by phone or WhatsApp. Share the patient's medical requirements and treating doctor's recommendations so that the team can discuss suitable arrangements and confirm availability.",
+    },
+  ],
+
+  related: [
+    "nursing-care-at-home-patna",
+    "doctor-visit-at-home-patna",
+    "tracheostomy-care-at-home",
+    "physiotherapy-at-home-patna",
+    "ambulance-services-patna",
+  ],
+},
 
   
   {
