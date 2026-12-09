@@ -804,7 +804,7 @@ export const services: Service[] = [
   short:
     "Train ambulance transfer arrangements from Patna and across India, planned around the route and patient's medical needs.",
   intro:
-    "Life Save Home Care provides 24/7 enquiry and booking assistance for train ambulance transfers. We help families discuss long-distance patient transfers, travel routes, preferred dates, and medical support requirements. Our service covers enquiries for major cities across India, subject to railway connectivity, patient suitability, and confirmed arrangements. The treating doctor's advice and all travel and medical support details should be confirmed before departure.",
+    "Life Save Home Care provides 24/7 enquiry and booking assistance for train ambulance services Patna. We help families understand long-distance patient transfer arrangements, including travel routes, preferred dates, railway connectivity and medical support requirements. Our team assists with enquiries for major cities across India, subject to route availability, patient suitability and confirmed arrangements. Before departure, families should consult the treating doctor and confirm all travel, medical assistance and ambulance arrangements to ensure a properly planned patient transfer.",
 
   metaTitle:
     "Train Ambulance Service in Patna | Life Save Home Care",
