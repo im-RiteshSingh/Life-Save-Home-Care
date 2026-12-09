@@ -95,10 +95,9 @@ export function Footer() {
 
           <address className="mt-5 space-y-1 text-sm not-italic text-ink-foreground/80">
             <p className="font-semibold text-ink-foreground">{SITE.name}</p>
-            <p>
+           <p>
   {SITE.addressLine1}, {SITE.city}, {SITE.region} - {SITE.postalCode}
 </p>
-            <p>{SITE.addressLine2}</p>
             <p className="pt-2">
               <a href={SITE.phoneTel} className="hover:underline">
                 {SITE.phoneDisplay}

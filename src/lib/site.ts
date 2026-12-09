@@ -4,8 +4,8 @@ export const SITE = {
   phoneTel: "tel:+919771779715",
   phoneE164: "+919771779715",
   email: "lifesavehomecare4@gmail.com",
-  addressLine1: "1st Floor, E/5 P. C. Colony, Kankarbagh",
-  addressLine2: "Near Patliputra Khel Parisar, Gate No. 2",
+  addressLine1: "1st Floor, E/5, P C Colony Rd, near Patliputra Khel Parisar, Kankarbagh  ",
+
   city: "Patna",
   region: "Bihar",
   postalCode: "800020",
@@ -60,7 +60,7 @@ export const localBusinessLd = {
   hasMap: SITE.mapsUrl,
   address: {
     "@type": "PostalAddress",
-    streetAddress: `${SITE.addressLine1}, ${SITE.addressLine2}`,
+    streetAddress: `${SITE.addressLine1}`,
     addressLocality: SITE.city,
     addressRegion: SITE.region,
     postalCode: SITE.postalCode,

@@ -28,7 +28,7 @@ export type Service = {
 };
 
 const HOME_STEPS = [
-  { title: "Contact Life Save", text: "Call, WhatsApp or send the booking form with the patient's basic details." },
+  { title: "Contact Life Save Home Care", text: "Call, WhatsApp or send the booking form with the patient's basic details." },
   { title: "Tell us the requirement", text: "Share the current condition, doctor's advice and the kind of support you need." },
   { title: "Care assessment", text: "Our team discusses the requirement and suggests a suitable care plan and shift pattern." },
   { title: "Staff coordination", text: "We coordinate suitable staff and any equipment, and confirm the start date with you." },
@@ -82,16 +82,16 @@ export const services: Service[] = [
   {
     slug: "icu-setup-critical-care-at-home",
     name: "ICU Setup at Home",
-    h1: "ICU Setup at Home in Patna – Critical Care Support",
+    h1: "ICU Setup in Patna – Professional Critical Care Support at Home",
     category: "home",
     short:
       "Home ICU arrangements with medical equipment, monitoring and nursing support based on the patient's needs.",
     intro:
       "Life Save Home Care helps families explore ICU-Setup care at home in Patna when the treating doctor considers home care appropriate. We coordinate the required monitoring equipment, nursing support and care arrangements according to the patient's condition and medical advice.",
     metaTitle:
-      "ICU Setup at Home in Patna | Critical Care Services – Life Save Home Care",
+      "ICU Setup at Home in Patna | Critical Care Services",
     metaDescription:
-      "Explore ICU setup at home in Patna, including monitoring equipment, oxygen support and nursing arrangements based on medical advice. Contact Life Save Home Care.",
+      "Looking for ICU Setup Patna? Life Save Home Care helps arrange home ICU equipment, oxygen support, patient monitoring and nursing care based on medical requirements.",
     image: "icu",
     icon: "HeartPulse",
     confirmed: true,

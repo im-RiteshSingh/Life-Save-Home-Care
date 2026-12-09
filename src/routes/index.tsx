@@ -353,8 +353,15 @@ useEffect(() => {
             <h2 className="text-3xl font-bold">Home Healthcare Services in Patna</h2>
             <p className="mt-3 text-muted-foreground">Based in Kankarbagh, we support families across Bihar. Call to confirm coverage for your locality.</p>
             <ul className="mt-5 flex flex-wrap gap-2">{SERVICE_AREAS.map((a) => <li key={a} className="rounded-full bg-card px-3 py-1.5 text-sm">{a}</li>)}</ul>
-            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-              <MapPin className="size-5" aria-hidden="true" /> {SITE.addressLine1}, Patna-{SITE.postalCode}
+           
+           <a
+             href={SITE.mapsUrl}
+             target="_blank"
+            rel="noopener noreferrer"
+           className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+            >
+             <MapPin className="size-5" aria-hidden="true" />
+           {SITE.addressLine1}, {SITE.city}, {SITE.region} - {SITE.postalCode}
             </a>
           </div>
           <iframe title="Life Save Home Care location on Google Maps" src={SITE.mapsEmbed} loading="lazy" className="h-72 w-full rounded-2xl border" referrerPolicy="no-referrer-when-downgrade" />
