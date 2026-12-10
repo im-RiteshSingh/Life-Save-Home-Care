@@ -155,14 +155,24 @@
   color: var(--color-teal);
 }
 
+
+/* Smooth entrance when sections enter the viewport */
 @keyframes section-arrive {
-  from { opacity: 0.65; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .section-arrive {
-  animation: section-arrive 550ms ease-out both;
+  animation: section-arrive 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
 
 .home-hero { isolation: isolate; position: relative; width:100%}
 .hero-scrim { background: var(--hero-scrim); }
@@ -480,5 +490,106 @@ footer a { transition: color 180ms ease; }
 @media (max-width: 767px) {
   .book-page-header p {
     max-width: 72%;
+  }
+}
+
+
+/* =========================================
+   LIFE SAVE HOME CARE - MEDICAL PULSE
+   PAGE TRANSITION ANIMATION
+========================================= */
+
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  overflow: hidden;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 300ms ease;
+}
+
+.page-transition-overlay.is-entering {
+  opacity: 1;
+}
+
+.page-transition-overlay.is-exiting {
+  opacity: 0;
+}
+
+/* Logo container */
+.page-transition-overlay::before,
+.page-transition-overlay::after {
+  content: "";
+  position: absolute;
+
+  width: 150px;
+  height: 150px;
+
+  border: 2px solid rgba(34, 197, 94, 0.35);
+  border-radius: 50%;
+
+  opacity: 0;
+  animation: medical-pulse 1.8s ease-out infinite;
+}
+
+.page-transition-overlay::after {
+  animation-delay: 0.6s;
+}
+
+/* Logo */
+.page-transition-logo {
+  position: relative;
+  z-index: 2;
+
+  width: 115px;
+  height: 135px;
+  object-fit: contain;
+
+  opacity: 0;
+  animation: logo-reveal 1000ms
+    cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Expanding medical pulse rings */
+@keyframes medical-pulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Logo reveal and gentle zoom */
+@keyframes logo-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }

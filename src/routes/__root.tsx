@@ -9,8 +9,8 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
-
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import logo from "@/assets/logo.png";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
@@ -133,61 +133,161 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
   const router = useRouter();
+
   const pathname = useRouterState({
-  select: (state) => state.location.pathname,
-});
+    select: (state) => state.location.pathname,
+  });
 
-const isAdminRoute = pathname.startsWith("/admin");
+  const isAdminRoute = pathname.startsWith("/admin");
 
+  const previousPathname = useRef(pathname);
+
+  const [transitionPhase, setTransitionPhase] = useState<
+    "enter" | "exit" | null
+  >(null);
+
+  // Logo animation when the visitor navigates to another page
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+
+    previousPathname.current = pathname;
+
+    // Do not show the animation on admin pages
+    if (pathname.startsWith("/admin")) {
+      setTransitionPhase(null);
+      return;
+    }
+
+    // Respect the visitor's reduced-motion preference
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (reduceMotion.matches) {
+      setTransitionPhase(null);
+      return;
+    }
+
+    setTransitionPhase("enter");
+
+    const exitTimer = window.setTimeout(() => {
+      setTransitionPhase("exit");
+    }, 1200);
+
+    const removeTimer = window.setTimeout(() => {
+      setTransitionPhase(null);
+    }, 1600);
+
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, [pathname]);
+
+  // Existing section entrance animations
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     if (motion.matches || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("section-arrive");
-          observer.unobserve(entry.target);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("section-arrive");
+            observer.unobserve(entry.target);
+          }
         }
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -24px 0px",
       }
-    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+    );
+
     const observeSections = () => {
-      document.querySelectorAll("#main :is(h1, h2, img, [data-entrance])").forEach((element) => {
-        if (!element.closest(".home-hero") && !element.classList.contains("section-arrive")) {
-          if (element.closest("[data-entrance]") && !element.hasAttribute("data-entrance")) return;
-          observer.observe(element);
-        }
-      });
+      document
+        .querySelectorAll("#main :is(h1, h2, img, [data-entrance])")
+        .forEach((element) => {
+          if (
+            !element.closest(".home-hero") &&
+            !element.classList.contains("section-arrive")
+          ) {
+            if (
+              element.closest("[data-entrance]") &&
+              !element.hasAttribute("data-entrance")
+            )
+              return;
+
+            observer.observe(element);
+          }
+        });
     };
+
     observeSections();
+
     const unsubscribe = router.subscribe("onResolved", () => {
       requestAnimationFrame(observeSections);
     });
+
     const stopMotion = () => {
       if (motion.matches) {
         observer.disconnect();
-        document.querySelectorAll(".section-arrive").forEach((element) => element.classList.remove("section-arrive"));
-      } else observeSections();
+
+        document
+          .querySelectorAll(".section-arrive")
+          .forEach((element) =>
+            element.classList.remove("section-arrive")
+          );
+      } else {
+        observeSections();
+      }
     };
+
     motion.addEventListener("change", stopMotion);
-    return () => { observer.disconnect(); unsubscribe(); motion.removeEventListener("change", stopMotion); };
+
+    return () => {
+      observer.disconnect();
+      unsubscribe();
+      motion.removeEventListener("change", stopMotion);
+    };
   }, [router]);
 
- return (
-  <QueryClientProvider client={queryClient}>
-    {!isAdminRoute && <Header />}
+  return (
+    <QueryClientProvider client={queryClient}>
+      {!isAdminRoute && <Header />}
 
-    <main id="main">
-      <Outlet />
-    </main>
+      <main id="main">
+        <Outlet />
+      </main>
 
-    {!isAdminRoute && (
-      <>
-        <Footer />
-        <MobileBar />
-        <BookingPopup />
-      </>
-    )}
-  </QueryClientProvider>
-);
+      {!isAdminRoute && (
+        <>
+          <Footer />
+          <MobileBar />
+          <BookingPopup />
+        </>
+      )}
+
+      {/* Life Save Home Care page transition */}
+      {!isAdminRoute && transitionPhase && (
+        <div
+          className={`page-transition-overlay ${
+            transitionPhase === "enter"
+              ? "is-entering"
+              : "is-exiting"
+          }`}
+          aria-hidden="true"
+        >
+          <img
+            src={logo}
+            alt=""
+            className="page-transition-logo"
+          />
+        </div>
+      )}
+    </QueryClientProvider>
+  );
 }
