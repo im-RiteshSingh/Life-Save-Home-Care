@@ -76,6 +76,323 @@ const SPECIALIZED_IMAGES: Record<string, ImageKey> = {
   "dementia-care-at-home": "dementia",
 };
 
+const SPECIALIZED_DETAILS: Record<
+  string,
+  Partial<Pick<
+    Service,
+    "h1" | "short" | "intro" | "metaTitle" |
+    "metaDescription" | "whoNeeds" | "provides" | "faqs"
+  >>
+> = {
+  "tracheostomy-care-at-home": {
+    h1: "Tracheostomy Care at Home in Patna",
+    short:
+      "Tracheostomy care at home in Patna, including tube care, stoma hygiene and prescribed nursing assistance.",
+    intro:
+      "Life Save Home Care helps families enquire about tracheostomy care at home in Patna for patients who need ongoing support after a tracheostomy procedure. Care may include assistance with stoma hygiene, dressing care, prescribed tube care and suction support when clinically required. All procedures must be performed by appropriately trained healthcare professionals according to the treating doctor's instructions and the patient's care plan.",
+    metaTitle: "Tracheostomy Care at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Looking for tracheostomy care at home in Patna? Enquire about tube care, stoma hygiene, dressing and nursing support based on medical advice.",
+    whoNeeds: [
+      "Patients recovering after a tracheostomy procedure",
+      "Patients requiring ongoing tracheostomy tube care",
+      "Patients needing prescribed stoma and dressing care",
+      "Families requiring trained nursing assistance at home",
+    ],
+    provides: [
+      { title: "Tracheostomy Tube Care", text: "Assistance with routine tube care according to the treating doctor's instructions and the patient's care plan." },
+      { title: "Stoma Hygiene", text: "Care of the skin around the tracheostomy opening using appropriate hygiene and prescribed procedures." },
+      { title: "Dressing Assistance", text: "Dressing changes around the tracheostomy site when required and within the staff member's professional scope." },
+      { title: "Prescribed Suction Support", text: "Suction assistance when prescribed, performed by appropriately trained staff using the required precautions." },
+      { title: "Family Care Guidance", text: "Guidance about routine care, warning signs and when to contact the treating medical team." },
+    ],
+    faqs: [
+      { q: "Can tracheostomy care be provided at home in Patna?", a: "You can enquire about home tracheostomy care in Patna. The patient's condition, prescribed care plan and availability of appropriately trained staff must be assessed and confirmed." },
+      { q: "What does tracheostomy care involve?", a: "Depending on the care plan, it may involve tube care, stoma hygiene, dressing assistance and prescribed suction support." },
+      { q: "Who should perform tracheostomy suctioning?", a: "Suctioning should only be performed by appropriately trained healthcare professionals according to the treating doctor's instructions." },
+      { q: "What should families keep ready?", a: "Keep the latest prescription, discharge summary, tracheostomy details and treating doctor's instructions available." },
+      { q: "Is home tracheostomy care a replacement for emergency treatment?", a: "No. Breathing difficulty, tube displacement, severe bleeding or other urgent complications require immediate medical attention." },
+    ],
+  },
+
+  "wound-dressing-at-home": {
+    h1: "Wound Dressing at Home in Patna",
+    short:
+      "Home wound dressing assistance in Patna for surgical wounds, bed sores and other wounds requiring prescribed care.",
+    intro:
+      "Life Save Home Care helps families enquire about wound dressing at home in Patna for patients recovering after surgery, living with bed sores or requiring ongoing wound care. Dressing requirements depend on the type of wound, its condition and the treating doctor's instructions. Appropriate wound assessment and dressing procedures should be carried out by qualified healthcare professionals.",
+    metaTitle: "Wound Dressing at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Need wound dressing at home in Patna? Enquire about surgical wound care, bed sore dressing and prescribed nursing assistance.",
+    whoNeeds: [
+      "Patients recovering from surgery",
+      "Bedridden patients requiring prescribed wound care",
+      "Patients with bed sores or pressure injuries",
+      "Patients with wounds requiring regular dressing changes",
+    ],
+    provides: [
+      { title: "Post-Surgical Dressing", text: "Dressing assistance according to the surgeon's instructions and the prescribed wound-care plan." },
+      { title: "Bed Sore Dressing", text: "Support with prescribed dressing care for pressure injuries, based on wound assessment and clinical advice." },
+      { title: "Diabetic Wound Care", text: "Assistance with dressing arrangements for diabetic wounds according to the treating clinician's recommendations." },
+      { title: "Wound Observation", text: "Observation for changes such as redness, swelling, unusual discharge or worsening discomfort, with concerns referred to the treating team." },
+    ],
+    faqs: [
+      { q: "Can I arrange wound dressing at home in Patna?", a: "Yes, you can contact Life Save Home Care to enquire about home wound dressing. The type of wound, prescribed dressing and staff availability must be confirmed." },
+      { q: "Can surgical wounds be dressed at home?", a: "Some surgical wounds can receive dressing care at home when the surgeon considers it appropriate and provides the necessary instructions." },
+      { q: "Is wound dressing suitable for bed sores?", a: "Prescribed dressing assistance may be arranged for bed sores. The wound should be assessed by an appropriate healthcare professional." },
+      { q: "How often should a wound dressing be changed?", a: "The frequency depends on the wound, dressing material and treating clinician's instructions. Follow the prescribed schedule rather than changing it independently." },
+      { q: "When should a wound receive urgent medical attention?", a: "Seek prompt medical attention for fever, rapidly spreading redness, severe pain, significant bleeding, worsening swelling or other concerning changes." },
+    ],
+  },
+
+  "ryles-tube-feeding-at-home": {
+    h1: "Ryles Tube Feeding at Home in Patna",
+    short:
+      "Ryles tube feeding assistance at home in Patna according to prescribed feeding instructions and clinical guidance.",
+    intro:
+      "Life Save Home Care helps families enquire about Ryles tube, also called nasogastric tube, feeding support at home in Patna. Patients who cannot take sufficient nutrition orally may require feeding through a tube under medical supervision. Feeding schedules, prescribed nutrition, tube position checks and hygiene precautions must follow the treating healthcare professional's instructions.",
+    metaTitle: "Ryles Tube Feeding at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Enquire about Ryles tube feeding at home in Patna, including prescribed feeding assistance, tube hygiene and nursing support.",
+    whoNeeds: [
+      "Patients unable to take adequate nutrition by mouth",
+      "Patients prescribed nasogastric tube feeding",
+      "Bedridden patients requiring feeding assistance",
+      "Families needing support with a prescribed feeding routine",
+    ],
+    provides: [
+      { title: "Prescribed Tube Feeding", text: "Feeding assistance according to the prescribed diet, schedule and instructions." },
+      { title: "Tube Hygiene", text: "Support with routine hygiene and care of the feeding tube as instructed by the healthcare team." },
+      { title: "Feeding Tolerance Observation", text: "Observation for discomfort, vomiting or other concerning symptoms during the agreed care routine." },
+      { title: "Family Guidance", text: "Discussion of the prescribed feeding routine, hygiene precautions and when to seek medical advice." },
+    ],
+    faqs: [
+      { q: "Is Ryles tube feeding support available at home in Patna?", a: "You can enquire about prescribed Ryles tube feeding assistance at home. The patient's condition and required staff qualifications must be reviewed before confirming arrangements." },
+      { q: "What is a Ryles tube?", a: "A Ryles tube is a type of nasogastric tube that passes through the nose into the stomach and may be used for feeding when prescribed." },
+      { q: "Who decides the feeding schedule?", a: "The treating doctor or qualified dietitian determines the feeding plan, prescribed nutrition and schedule." },
+      { q: "Can family members receive feeding guidance?", a: "Families can discuss routine care and hygiene precautions with the treating healthcare team and appropriately trained staff." },
+      { q: "What if the tube becomes displaced?", a: "Do not use a tube suspected of being displaced. Contact the treating medical team immediately for assessment." },
+    ],
+  },
+
+  "foley-catheterization-at-home": {
+    h1: "Foley Catheter Care at Home in Patna",
+    short:
+      "Foley catheter care and prescribed catheter-related nursing assistance at home in Patna.",
+    intro:
+      "Life Save Home Care helps families enquire about Foley catheter care at home in Patna for patients who require urinary catheter support. Depending on the prescribed care plan, assistance may include catheter hygiene, urine bag management and catheter-related nursing procedures performed by qualified staff. Catheter insertion or replacement must only be undertaken by appropriately qualified professionals when medically indicated.",
+    metaTitle: "Foley Catheter Care at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Looking for Foley catheter care at home in Patna? Enquire about catheter hygiene, urine bag management and prescribed nursing assistance.",
+    whoNeeds: [
+      "Patients prescribed an indwelling urinary catheter",
+      "Bedridden patients requiring catheter-related assistance",
+      "Patients discharged from hospital with a catheter",
+      "Families needing guidance about catheter hygiene and care",
+    ],
+    provides: [
+      { title: "Catheter Hygiene", text: "Assistance with routine catheter hygiene and cleanliness according to clinical instructions." },
+      { title: "Urine Bag Management", text: "Support with urine bag positioning, emptying and routine care as advised." },
+      { title: "Catheter Replacement Enquiry", text: "Enquiries about catheter replacement or related procedures performed by qualified professionals when prescribed." },
+      { title: "Observation for Warning Signs", text: "Attention to symptoms such as fever, pain, unusual urine appearance or reduced drainage, with concerns escalated to the treating team." },
+    ],
+    faqs: [
+      { q: "Can Foley catheter care be arranged at home in Patna?", a: "You can enquire about catheter-related nursing support at home. The patient's condition, medical instructions and staff availability must be confirmed." },
+      { q: "Who should insert or change a Foley catheter?", a: "Catheter insertion and replacement should be performed by appropriately qualified healthcare professionals when medically indicated." },
+      { q: "How should a urine bag be positioned?", a: "Follow the healthcare professional's instructions. Generally, the drainage bag should remain below bladder level and should not touch the floor." },
+      { q: "What are warning signs of a catheter problem?", a: "Fever, pain, blood in urine, leakage, blockage or reduced urine drainage should be reported promptly to the treating medical team." },
+      { q: "Can catheter care be provided for bedridden patients?", a: "Catheter care may be included in a suitable home-care plan for bedridden patients, subject to medical advice and staff availability." },
+    ],
+  },
+
+  "vaccination-at-home": {
+    h1: "Vaccination at Home in Patna",
+    short:
+      "Enquire about doctor-prescribed vaccination at home in Patna with appropriate administration and observation arrangements.",
+    intro:
+      "Life Save Home Care helps families enquire about vaccination at home in Patna when home administration is suitable and available. Vaccines should be prescribed or recommended by an appropriate healthcare professional and administered by qualified personnel following applicable storage, handling and safety requirements. Vaccine availability and patient eligibility should be confirmed before an appointment.",
+    metaTitle: "Vaccination at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Enquire about vaccination at home in Patna, with doctor-guided vaccine administration, safety precautions and post-vaccination observation.",
+    whoNeeds: [
+      "Individuals advised to receive a specific vaccine",
+      "Elderly people who find travel to a clinic difficult",
+      "Patients whose medical team considers home vaccination appropriate",
+      "Families enquiring about vaccination arrangements at home",
+    ],
+    provides: [
+      { title: "Vaccination Enquiry", text: "Discuss the prescribed or recommended vaccine and confirm whether home administration can be arranged." },
+      { title: "Administration by Qualified Personnel", text: "Vaccines must be administered by appropriately qualified healthcare personnel following applicable guidelines." },
+      { title: "Post-Vaccination Observation", text: "Appropriate observation arrangements should follow the vaccine-specific guidance and healthcare professional's instructions." },
+      { title: "Vaccination Record", text: "Relevant vaccination details should be documented according to applicable clinical procedures." },
+    ],
+    faqs: [
+      { q: "Can vaccination be arranged at home in Patna?", a: "You can enquire about home vaccination. Vaccine availability, patient eligibility and qualified staff must be confirmed before an appointment." },
+      { q: "Do I need a doctor's recommendation?", a: "Vaccine selection and suitability should be discussed with an appropriate healthcare professional, following applicable vaccination guidance." },
+      { q: "How should vaccines be stored?", a: "Vaccines require appropriate storage and temperature control according to the manufacturer's instructions and applicable guidelines." },
+      { q: "Is observation required after vaccination?", a: "Post-vaccination observation should follow the vaccine-specific guidance and the administering healthcare professional's instructions." },
+      { q: "What information should I share before booking?", a: "Share the patient's age, relevant medical history, previous vaccination details and the prescribed or recommended vaccine." },
+    ],
+  },
+
+  "bedridden-care-at-home": {
+    h1: "Bedridden Patient Care at Home in Patna",
+    short:
+      "Bedridden patient care at home in Patna, including daily assistance, hygiene, positioning and nursing support.",
+    intro:
+      "Life Save Home Care helps families arrange bedridden patient care at home in Patna for individuals who have limited mobility or cannot get out of bed independently. Depending on the patient's needs, support may include personal hygiene, comfortable positioning, feeding assistance, skin care and coordination with nursing or physiotherapy services. The care plan should reflect the patient's medical condition and the treating doctor's advice.",
+    metaTitle: "Bedridden Patient Care at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Need bedridden patient care at home in Patna? Enquire about daily assistance, hygiene, positioning and nursing support for your loved one.",
+    whoNeeds: [
+      "Patients unable to get out of bed independently",
+      "Elderly people with significant mobility limitations",
+      "Patients recovering after major surgery or illness",
+      "Individuals requiring assistance with everyday personal care",
+    ],
+    provides: [
+      { title: "Personal Hygiene Assistance", text: "Support with bathing, grooming, changing clothes and other daily hygiene needs." },
+      { title: "Positioning and Mobility Assistance", text: "Assistance with safe repositioning and movement according to the patient's condition and care plan." },
+      { title: "Feeding Assistance", text: "Help with meals or prescribed feeding routines within the agreed care plan." },
+      { title: "Skin and Pressure-Area Care", text: "Routine skin observation and positioning support to help reduce pressure injury risk." },
+      { title: "Nursing and Physiotherapy Coordination", text: "Discussion of additional nursing or rehabilitation support when recommended by the treating team." },
+    ],
+    faqs: [
+      { q: "Can bedridden patient care be arranged at home in Patna?", a: "You can contact Life Save Home Care to discuss daily care requirements and confirm suitable staff and service availability." },
+      { q: "What does bedridden patient care include?", a: "Depending on the agreed plan, it may include hygiene, changing, positioning, feeding assistance and coordination of nursing support." },
+      { q: "How can families help prevent bed sores?", a: "Follow the care team's repositioning, skin inspection, hygiene and pressure-relief recommendations. The plan should be tailored to the patient." },
+      { q: "Can bedridden patients receive physiotherapy at home?", a: "Home physiotherapy may be considered when recommended by the treating medical team and assessed as suitable by a physiotherapist." },
+      { q: "Can care be arranged for extended hours?", a: "Contact the team to discuss the hours of assistance required and confirm staffing availability." },
+    ],
+  },
+
+  "post-operative-care-at-home": {
+    h1: "Post-Operative Care at Home in Patna",
+    short:
+      "Post-operative care at home in Patna for recovery support, prescribed wound care and assistance with daily activities.",
+    intro:
+      "Life Save Home Care helps families enquire about post-operative care at home in Patna after a patient has been discharged from hospital. Recovery support may involve assistance with daily activities, prescribed medicines, wound-care arrangements, mobility and follow-up coordination. The services provided should follow the surgeon's discharge instructions and the patient's individual recovery plan.",
+    metaTitle: "Post-Operative Care at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Explore post-operative care at home in Patna, including recovery assistance, prescribed wound care, mobility support and nursing coordination.",
+    whoNeeds: [
+      "Patients returning home after surgery",
+      "People needing help with daily activities during recovery",
+      "Patients requiring prescribed wound dressing assistance",
+      "Older adults who need support after a surgical procedure",
+    ],
+    provides: [
+      { title: "Recovery Assistance", text: "Support with agreed daily activities and comfort during the recovery period." },
+      { title: "Prescribed Wound Care", text: "Coordination of dressing care according to the surgeon's instructions and staff qualifications." },
+      { title: "Medication Assistance", text: "Support with prescribed medicines according to the discharge plan and professional scope of practice." },
+      { title: "Mobility Support", text: "Assistance with safe movement and daily activities according to post-operative restrictions." },
+      { title: "Follow-Up Coordination", text: "Help families keep track of follow-up appointments and instructions from the treating team." },
+    ],
+    faqs: [
+      { q: "Is post-operative care available at home in Patna?", a: "You can enquire about home recovery support after surgery. The patient's discharge instructions, care needs and staff availability should be reviewed." },
+      { q: "What support may be needed after surgery?", a: "Depending on the procedure, support may include daily activities, mobility assistance, prescribed wound care and medication assistance." },
+      { q: "When can a patient return home after surgery?", a: "The decision must be made by the treating surgeon based on the patient's recovery and medical condition." },
+      { q: "Can wound dressing be arranged after surgery?", a: "Prescribed wound dressing assistance may be arranged at home when appropriate staff are available and the surgeon's instructions are followed." },
+      { q: "When should we contact the doctor after surgery?", a: "Contact the treating team for fever, worsening pain, wound changes, unusual bleeding, breathing difficulty or any warning signs listed in the discharge instructions." },
+    ],
+  },
+
+  "cancer-care-at-home": {
+    h1: "Cancer Care at Home in Patna",
+    short:
+      "Home-based supportive care for cancer patients in Patna, coordinated according to the oncologist's treatment plan.",
+    intro:
+      "Life Save Home Care helps families enquire about supportive cancer care at home in Patna for patients who need assistance with daily care and comfort. Depending on the patient's condition and the oncologist's recommendations, support may include nursing assistance, hygiene, nutrition-related support and coordination of medical follow-ups. Cancer treatment decisions and symptom management must remain under the treating oncology team's guidance.",
+    metaTitle: "Cancer Care at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Enquire about cancer care at home in Patna, including supportive nursing, daily care and family assistance coordinated with the oncologist.",
+    whoNeeds: [
+      "Cancer patients needing assistance with daily activities",
+      "Patients recovering at home between treatment visits",
+      "Patients requiring prescribed nursing support",
+      "Families seeking help with comfort and personal care",
+    ],
+    provides: [
+      { title: "Supportive Nursing Care", text: "Nursing assistance according to the patient's condition and the oncologist's care plan." },
+      { title: "Personal Hygiene and Comfort", text: "Help with daily hygiene, positioning and comfort-related needs." },
+      { title: "Nutrition Support Coordination", text: "Assistance with following dietary instructions provided by the treating clinician or dietitian." },
+      { title: "Family Communication", text: "Help families coordinate routine care needs and communicate concerns to the treating team." },
+      { title: "Follow-Up Coordination", text: "Support with keeping track of medical appointments and prescribed care instructions." },
+    ],
+    faqs: [
+      { q: "Can cancer care be arranged at home in Patna?", a: "You can enquire about supportive home care for cancer patients. The patient's medical needs and the oncologist's recommendations should guide the arrangements." },
+      { q: "What support can a cancer patient receive at home?", a: "Depending on the care plan, support may include nursing assistance, hygiene, comfort care and help with everyday activities." },
+      { q: "Does home care replace cancer treatment?", a: "No. Home care does not replace oncology consultations, prescribed cancer treatment or hospital care when required." },
+      { q: "Can nursing assistance be arranged during cancer recovery?", a: "You can discuss nursing requirements with the team. The duties, staff qualifications and availability must be confirmed." },
+      { q: "Who decides the patient's care plan?", a: "The treating oncologist and appropriate healthcare professionals should guide the patient's medical treatment and supportive care plan." },
+    ],
+  },
+
+  "paralysis-care-at-home": {
+    h1: "Paralysis Patient Care at Home in Patna",
+    short:
+      "Paralysis patient care at home in Patna, including daily assistance, mobility support and rehabilitation coordination.",
+    intro:
+      "Life Save Home Care helps families enquire about paralysis patient care at home in Patna for individuals who need support with mobility, personal care and daily activities. Depending on the patient's condition, assistance may include safe positioning, hygiene, mobility support and coordination with physiotherapy or nursing services. Rehabilitation should be guided by qualified professionals and the treating medical team's recommendations.",
+    metaTitle: "Paralysis Patient Care at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Looking for paralysis care at home in Patna? Enquire about personal care, mobility assistance, nursing support and physiotherapy coordination.",
+    whoNeeds: [
+      "Patients with limited movement following paralysis",
+      "People recovering after a stroke",
+      "Patients requiring assistance with personal care and positioning",
+      "Individuals needing support during rehabilitation at home",
+    ],
+    provides: [
+      { title: "Daily Personal Care", text: "Assistance with hygiene, dressing, bathing and everyday activities according to the patient's needs." },
+      { title: "Positioning Support", text: "Help with safe positioning and movement according to the care plan." },
+      { title: "Mobility Assistance", text: "Support with transfers and movement when suitable and guided by the patient's rehabilitation plan." },
+      { title: "Physiotherapy Coordination", text: "Coordination of home physiotherapy enquiries when recommended by the treating team." },
+      { title: "Skin and Pressure-Area Care", text: "Routine care and observation to help reduce the risk of pressure injuries in patients with limited mobility." },
+    ],
+    faqs: [
+      { q: "Can paralysis patient care be arranged at home in Patna?", a: "You can contact Life Save Home Care to discuss the patient's daily care needs and confirm suitable arrangements and availability." },
+      { q: "What support may a paralysis patient need?", a: "Support may include hygiene, positioning, mobility assistance, nursing care and rehabilitation coordination depending on the patient's condition." },
+      { q: "Can physiotherapy be provided at home?", a: "Home physiotherapy may be considered following assessment and recommendations from the treating medical team." },
+      { q: "How can families help prevent pressure injuries?", a: "Follow professional advice about repositioning, skin checks, hygiene and pressure-relieving equipment." },
+      { q: "Is home care suitable immediately after a stroke?", a: "The treating medical team must first assess the patient's stability and determine whether home care is appropriate." },
+    ],
+  },
+
+  "dementia-care-at-home": {
+    h1: "Dementia Care at Home in Patna",
+    short:
+      "Dementia care at home in Patna with daily routine assistance, companionship and family care coordination.",
+    intro:
+      "Life Save Home Care helps families enquire about dementia care at home in Patna for older adults and other individuals who need assistance with everyday routines. Support may include companionship, personal care, routine reminders and a familiar, structured environment. Care should be adapted to the person's abilities, safety needs and recommendations from their treating healthcare professionals.",
+    metaTitle: "Dementia Care at Home in Patna | Life Save Home Care",
+    metaDescription:
+      "Explore dementia care at home in Patna, including daily routine assistance, companionship, personal care and family support.",
+    whoNeeds: [
+      "People living with dementia who need daily assistance",
+      "Older adults requiring supervision and routine support",
+      "Patients needing help with personal hygiene and daily activities",
+      "Families seeking additional support for a loved one at home",
+    ],
+    provides: [
+      { title: "Daily Routine Assistance", text: "Help with familiar daily activities and routines adapted to the individual's abilities." },
+      { title: "Companionship", text: "Patient interaction and companionship to support everyday wellbeing." },
+      { title: "Personal Care Assistance", text: "Support with hygiene, dressing, meals and other daily activities as agreed." },
+      { title: "Safety Awareness", text: "Assistance with following family-agreed safety routines and communicating concerns." },
+      { title: "Family Care Coordination", text: "Communication with family members about routine needs and notable changes that may require professional attention." },
+    ],
+    faqs: [
+      { q: "Can dementia care be arranged at home in Patna?", a: "You can enquire about home support for a person living with dementia. Their daily needs, safety requirements and staff availability should be discussed." },
+      { q: "What does dementia care at home involve?", a: "Depending on the agreed plan, it may include companionship, personal care, routine assistance and family communication." },
+      { q: "Can a familiar routine help someone with dementia?", a: "A consistent and familiar routine may help support comfort and reduce confusion for some people. The approach should be adapted to the individual." },
+      { q: "Does dementia care include medical treatment?", a: "Daily home support does not replace medical assessment, diagnosis or treatment by qualified healthcare professionals." },
+      { q: "Can family members discuss changes in behaviour?", a: "Yes. Families should share relevant changes with the treating medical team and discuss care adjustments with the support team." },
+    ],
+  },
+};
+
+
+
 export const services: Service[] = [
   
     
@@ -1077,7 +1394,7 @@ export const services: Service[] = [
   short:
     "Long-distance patient transfers by air, planned according to medical needs and flight availability.",
   intro:
-    "Contact Life Save Home Care to enquire about air ambulance transfers to or from Patna. Arrangements depend on the patient's medical condition, the treating doctor's advice, the destination, flight availability and the medical support required during travel. Contact our team to discuss your requirements, confirm the proposed arrangements and request a quotation before booking.",
+    "Contact Life Save Home Care to enquire about Air Ambulance Services in Patna for patients who need medical support during long-distance transfers. Whether the transfer is to or from Patna, arrangements are planned according to the patient's medical condition, the treating doctor's advice, destination, flight availability and medical assistance required during travel. Our team helps families understand the transfer process, discuss their requirements and confirm the proposed arrangements. Contact Life Save Home Care to request details and a quotation before booking.",
   metaTitle: "Air Ambulance Service in Patna | Life Save Home Care",
   metaDescription:
     "Need air ambulance services in Patna? Life Save Home Care is here to help with timely ambulance assistance. Call 9771779715 and request a quick callback within 5 seconds.",
@@ -1175,32 +1492,47 @@ export const services: Service[] = [
       ["paralysis-care-at-home", "Paralysis Care at Home", "Accessibility", "Daily care and rehabilitation support for paralysis patients.", ["Positioning and hygiene", "Physiotherapy coordination", "Mobility support", "Bed sore prevention"], ["physiotherapy-at-home-patna", "bedridden-care-at-home", "nursing-care-at-home-patna"]],
       ["dementia-care-at-home", "Dementia Care at Home", "Brain", "Patient, compassionate daily support for people living with dementia.", ["Daily routine support", "Safety supervision", "Medication reminders", "Companionship"], ["elderly-care-at-home-patna", "patient-care-at-home", "nursing-care-at-home-patna"]],
     ] as [string, string, string, string, string[], string[]][]
-  ).map(([slug, name, icon, short, provides, related]): Service => ({
-    slug,
-    name,
-    h1: `${name} in Patna`,
-    category: "specialized",
-    short,
-    intro: `${short} Life Save Home Care provides this service for patients in Patna as part of our home nursing support, following the treating doctor's advice.`,
-    metaTitle: `${name} in Patna | Life Save Home Care`,
-    metaDescription: `${short} Book ${name.toLowerCase()} in Patna — call or WhatsApp Life Save Home Care on +91 9771779715.`,
-    image: SPECIALIZED_IMAGES[slug] ?? "nursing",
-    icon,
-    confirmed: true,
-    whoNeeds: [
-      "Patients advised this care by their treating doctor",
-      "Families who prefer care at home instead of repeated hospital visits",
-      "Elderly or bedridden patients in Patna",
-    ],
-    provides: provides.map((p) => ({ title: p, text: "Provided by trained staff as per the care plan." })),
-    notIncluded: HOME_NOT_INCLUDED,
-    faqs: [
-      { q: `Do you provide ${name.toLowerCase()} in Patna?`, a: `Yes. Contact us with the patient's details and the doctor's advice, and we will coordinate ${name.toLowerCase()} at home.` },
-      { q: "How much does it cost?", a: "Charges depend on frequency and the patient's needs. Call or WhatsApp us for a quote." },
-      { q: "Is this a replacement for hospital care?", a: "No. Home care supports patients who are stable. In an emergency, go to the nearest hospital." },
-    ],
-    related: related.filter((slug) => !["elderly-care-at-home-patna", "patient-care-at-home", "ambulance-services-patna"].includes(slug)),
-  })),
+
+  ).map(([slug, name, icon, short, provides, related]): Service => {
+    const details = SPECIALIZED_DETAILS[slug];
+
+    return {
+      slug,
+      name,
+      h1: details?.h1 ?? `${name} in Patna`,
+      category: "specialized",
+      short: details?.short ?? short,
+      intro:
+        details?.intro ??
+        `${short} Life Save Home Care helps families discuss suitable home-care arrangements in Patna according to the treating doctor's advice and service availability.`,
+      metaTitle:
+        details?.metaTitle ?? `${name} in Patna | Life Save Home Care`,
+      metaDescription:
+        details?.metaDescription ??
+        `${short} Contact Life Save Home Care to discuss service availability in Patna.`,
+      image: SPECIALIZED_IMAGES[slug] ?? "nursing",
+      icon,
+      confirmed: true,
+      whoNeeds: details?.whoNeeds ?? [
+        "Patients advised this care by their treating doctor",
+        "Families who need appropriate support at home",
+      ],
+      provides: details?.provides ?? provides.map((p) => ({
+        title: p,
+        text: "Support is arranged according to the treating doctor's advice and the confirmed care plan.",
+      })),
+      notIncluded: HOME_NOT_INCLUDED,
+      faqs: details?.faqs ?? [],
+      related: related.filter(
+        (slug) =>
+          ![
+            "elderly-care-at-home-patna",
+            "patient-care-at-home",
+            "ambulance-services-patna",
+          ].includes(slug),
+      ),
+    };
+  }),
 ];
 export const homeSteps = HOME_STEPS;
 export const homePrep = HOME_PREP;

@@ -79,6 +79,11 @@ function PostPage() {
   const isPostSurgeryBlog =
   p.slug === "post-surgery-care-at-home-patna";
 
+  const isHomeCareBlog =
+  p.slug === "home-care-services";
+
+  
+
   // Service links used in the technology blog
   const serviceLinks = [
     {
@@ -112,6 +117,10 @@ function PostPage() {
     {
       label: "road, train and air ambulance",
       url: "/ambulance-services-patna",
+    },
+    {
+      label:"www.lifesavehomecare.com",
+      url: "/",
     },
   ];
 
@@ -224,7 +233,10 @@ function PostPage() {
   s.h.toLowerCase().includes("frequently asked questions");
 
 const shouldFormatBlog =
-  isDoctorBlog || isTechnologyBlog || isPostSurgeryBlog;
+  isDoctorBlog ||
+  isTechnologyBlog ||
+  isPostSurgeryBlog ||
+  isHomeCareBlog;
 
             return (
               <section
@@ -367,41 +379,124 @@ const shouldFormatBlog =
 
                     // Use technology service links only in the technology blog.
                     // The doctor blog links only the doctor consultation phrase.
-                    const linksToShow = isTechnologyBlog
-  ? serviceLinks
-  : isPostSurgeryBlog
-    ? [
-        {
-          label: "Life Save Home Care Pvt. Ltd.",
-          url: "/",
-        },
-        {
-          label: "Life Save Home Care",
-          url: "/",
-        },
-        {
-          label: "nursing care at home in Patna",
-          url: "/nursing-care-at-home-patna",
-        },
-        {
-          label: "doctor consultations",
-          url: "/doctor-visit-at-home-patna",
-        },
-        {
-          label: "physiotherapy",
-          url: "/physiotherapy-at-home-patna",
-        },
-        {
-          label: "home healthcare services",
-          url: "/services",
-        },
-      ]
-    : [
-        {
-          label: "doctor consultation at home",
-          url: "/doctor-visit-at-home-patna",
-        },
-      ];
+                   const linksToShow = isHomeCareBlog
+  ? [
+      {
+        label: "Life Save Home Care Pvt. Ltd.",
+        url: "/",
+      },
+      {
+        label: "Life Save Home Care",
+        url: "/",
+      },
+      {
+        label: "home care services in Patna",
+        url: "/",
+      },
+      {
+        label: "home healthcare services in Patna",
+        url: "/",
+      },
+      {
+        label: "patient care services in Patna",
+        url: "/",
+      },
+      {
+        label: "nursing care at home in Patna",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "nursing care",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "elderly care at home",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "physiotherapy at home",
+        url: "/physiotherapy-at-home-patna",
+      },
+      {
+        label: "physiotherapy",
+        url: "/physiotherapy-at-home-patna",
+      },
+      {
+        label: "doctor consultation at home",
+        url: "/doctor-visit-at-home-patna",
+      },
+      {
+        label: "doctor consultations",
+        url: "/doctor-visit-at-home-patna",
+      },
+      {
+        label: "blood tests and diagnostic support",
+        url: "/blood-test-at-home-patna",
+      },
+      {
+        label: "blood tests",
+        url: "/blood-test-at-home-patna",
+      },
+      {
+        label: "blood test",
+        url: "/blood-test-at-home-patna",
+      },
+      {
+        label: "ICU setup at home",
+        url: "/icu-setup-critical-care-at-home",
+      },
+      {
+        label: "ICU setup",
+        url: "/icu-setup-critical-care-at-home",
+      },
+      {
+        label: "post-operative recovery assistance",
+        url: "/post-operative-care-at-home",
+      },
+      {
+        label: "post-operative care",
+        url: "/post-operative-care-at-home",
+      },
+      {
+        label: "www.lifesavehomecare.com",
+        url: "/",
+      },
+    ]
+  : isTechnologyBlog
+    ? serviceLinks
+    : isPostSurgeryBlog
+      ? [
+          {
+            label: "Life Save Home Care Pvt. Ltd.",
+            url: "/",
+          },
+          {
+            label: "Life Save Home Care",
+            url: "/",
+          },
+          {
+            label: "nursing care at home in Patna",
+            url: "/nursing-care-at-home-patna",
+          },
+          {
+            label: "doctor consultations",
+            url: "/doctor-visit-at-home-patna",
+          },
+          {
+            label: "physiotherapy",
+            url: "/physiotherapy-at-home-patna",
+          },
+          {
+            label: "home healthcare services",
+            url: "/",
+          },
+        ]
+      : [
+          {
+            label: "doctor consultation at home",
+            url: "/doctor-visit-at-home-patna",
+          },
+        ];
 
                     // Escape special characters before building the regex
                     const linkPattern = new RegExp(
