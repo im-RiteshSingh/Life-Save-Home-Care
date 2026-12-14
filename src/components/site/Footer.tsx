@@ -17,11 +17,16 @@ const cols = [
       ["/", "Home"],
       ["/about-us", "About Us"],
       ["/services", "All Services"],
+      ["/service-areas", "Service Areas"],
       ["/gallery", "Gallery"],
       ["/contact", "Contact"],
       ["/blog", "Blog"],
     ],
   },
+
+
+
+
   {
     title: "Specialized Care",
     links: [
@@ -42,6 +47,24 @@ const cols = [
       ...byCategory("ambulance").map((s) => [`/${s.slug}`, s.name]),
     ],
   },
+];
+
+
+const serviceAreaCities = [
+  { name: "Patna", slug: null },
+  { name: "Muzaffarpur", slug: "muzaffarpur" },
+  { name: "Gaya", slug: "gaya" },
+  { name: "Bihar Sharif", slug: "bihar-sharif" },
+  { name: "Ara", slug: "ara" },
+  { name: "Motihari", slug: "motihari" },
+  { name: "Bhagalpur", slug: "bhagalpur" },
+  { name: "Darbhanga", slug: "darbhanga" },
+  { name: "Sitamarhi", slug: "sitamarhi" },
+  { name: "Purnia", slug: "purnia" },
+  { name: "Begusarai", slug: "begusarai" },
+  { name: "Chapra", slug: "chapra" },
+  {name: "Madhepura", slug: "madhepura" },
+  { name: "Aurangabad", slug: "aurangabad" },
 ];
 
 const defaultSocialLinks = {
@@ -199,6 +222,52 @@ export function Footer() {
             </ul>
           </div>
         ))}
+
+
+        {/* Service Areas */}
+        <div className="lg:col-span-6">
+          <h2 className="text-sm font-bold uppercase tracking-wider">
+            Home Healthcare Services in Patna
+          </h2>
+
+          <p className="mt-3 max-w-3xl text-sm text-ink-foreground/75">
+            Based in Kankarbagh, Patna, Life Save Home Care has confirmed
+            operational service coverage in Patna. Families from other
+            cities can contact us with their requirements. Availability
+            outside Patna is reviewed individually and is not guaranteed.
+          </p>
+
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            {serviceAreaCities.map((city) => (
+              <li key={city.name}>
+                {city.slug === null ? (
+                  <Link
+                    to="/services"
+                    className="text-ink-foreground/80 transition-colors hover:text-ink-foreground hover:underline"
+                  >
+                    {city.name}
+                  </Link>
+                ) : (
+                  <Link
+                    to="/home-healthcare/$city"
+                    params={{ city: city.slug }}
+                    className="text-ink-foreground/80 transition-colors hover:text-ink-foreground hover:underline"
+                  >
+                    {city.name}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            to="/service-areas"
+            className="mt-5 inline-block text-sm font-semibold text-ink-foreground hover:underline"
+          >
+            Explore All Service Areas →
+          </Link>
+        </div>
+
       </div>
 
       <div className="border-t border-ink-foreground/15">

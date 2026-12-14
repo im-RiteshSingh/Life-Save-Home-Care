@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://lifesavehomecare.com/sitemap.xml
+Sitemap: https://www.lifesavehomecare.com/sitemap.xml

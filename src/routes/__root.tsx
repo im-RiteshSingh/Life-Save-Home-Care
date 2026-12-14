@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { type: "application/ld+json", children: JSON.stringify(localBusinessLd) },
       {
         type: "application/ld+json",
-        children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Life Save Home Care", url: "https://lifesavehomecare.com/" }),
+        children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Life Save Home Care", url: "https://www.lifesavehomecare.com/" }),
       },
     ],
   }),

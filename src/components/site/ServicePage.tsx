@@ -71,8 +71,8 @@ export function ServicePage({ slug }: { slug: string }) {
   const s = getService(slug);
   const amb = s.category === "ambulance";
   const isDoctorPage = s.slug === "doctor-visit-at-home-patna";
-  const steps = s.steps ?? homeSteps;
-  const prep = s.preparation ?? homePrep;
+  const steps = s.careProcess ?? s.steps ?? homeSteps;
+  const prep = s.familyPreparation ?? s.preparation ?? homePrep;
   const wa = amb ? WA_AMBULANCE : `${WA_GENERAL} (${s.name})`;
 
   return (
@@ -165,6 +165,26 @@ export function ServicePage({ slug }: { slug: string }) {
           ))}
         </ul>
       </Section>
+
+
+{s.whenRecommended && (
+  <Section title="When is this service recommended?" muted>
+    <div className="grid gap-4 sm:grid-cols-2">
+      {s.whenRecommended.map((item) => (
+        <div
+          key={item.title}
+          className="rounded-2xl border bg-card p-6 shadow-card"
+        >
+          <h3 className="font-bold">{item.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {item.text}
+          </p>
+        </div>
+      ))}
+    </div>
+  </Section>
+)}
+
 
       <Section title="What we provide" muted>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -263,20 +283,57 @@ export function ServicePage({ slug }: { slug: string }) {
       </Section>
 
       <section className="bg-primary-soft py-14">
-        <div className="container-site flex flex-col gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-2xl font-bold">Pricing — request a quote</h2>
-            <p className="mt-2 max-w-xl text-muted-foreground">
-              Charges depend on the patient's condition, duration and support required. Share your requirement and we will explain the options clearly.
-            </p>
-          </div>
+        
+{s.importantSafety && (
+  <Section title="Important Safety Information" muted>
+    <div className="grid gap-4 sm:grid-cols-2">
+      {s.importantSafety.map((item) => (
+        <div
+          key={item.title}
+          className="rounded-2xl border border-emergency/20 bg-card p-6"
+        >
+          <h3 className="flex items-center gap-2 font-bold">
+            <ShieldAlert
+              className="size-5 shrink-0 text-emergency"
+              aria-hidden="true"
+            />
+            {item.title}
+          </h3>
 
-          <div className="flex flex-wrap gap-3">
-            <WhatsAppButton message={wa} label="Get a Quote" />
-            <CallButton />
-          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            {item.text}
+          </p>
         </div>
+      ))}
+    </div>
+  </Section>
+)}
+
+
       </section>
+
+      
+<section className="bg-primary-soft py-14">
+  <div className="container-site flex flex-col gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <h2 className="text-2xl font-bold">
+  Need {s.name} in Patna?
+</h2>
+      <p className="mt-2 max-w-xl text-muted-foreground">
+        Contact Life Save Home Care to discuss the patient's condition,
+        prescribed care requirements and availability of appropriately
+        trained healthcare professionals.
+      </p>
+    </div>
+
+    <div className="flex flex-wrap gap-3">
+      <WhatsAppButton message={wa} label="Enquire Now" />
+      <CallButton />
+    </div>
+  </div>
+</section>
+
+
 
       <FaqList faqs={s.faqs} />
 

@@ -1,9 +1,15 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Main Website -->
   <url><loc>https://www.lifesavehomecare.com/</loc></url>
   <url><loc>https://www.lifesavehomecare.com/about-us</loc></url>
   <url><loc>https://www.lifesavehomecare.com/services</loc></url>
   <url><loc>https://www.lifesavehomecare.com/specialized-care</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/service-areas</loc></url>
+
+  <!-- Patna Home Healthcare Services -->
   <url><loc>https://www.lifesavehomecare.com/tracheostomy-care-at-home</loc></url>
   <url><loc>https://www.lifesavehomecare.com/wound-dressing-at-home</loc></url>
   <url><loc>https://www.lifesavehomecare.com/ryles-tube-feeding-at-home</loc></url>
@@ -14,23 +20,45 @@
   <url><loc>https://www.lifesavehomecare.com/cancer-care-at-home</loc></url>
   <url><loc>https://www.lifesavehomecare.com/paralysis-care-at-home</loc></url>
   <url><loc>https://www.lifesavehomecare.com/dementia-care-at-home</loc></url>
-  <url><loc>https://www.lifesavehomecare.com/contact</loc></url>
-  <url><loc>https://www.lifesavehomecare.com/book</loc></url>
-  <url><loc>https://www.lifesavehomecare.com/blog</loc></url>
-  <url><loc>https://www.lifesavehomecare.com/ambulance-services-patna</loc></url>
-  <url><loc>https://www.lifesavehomecare.com/privacy-policy</loc></url>
-  <url><loc>https://www.lifesavehomecare.com/terms</loc></url>
-  <url><loc>https://www.lifesavehomecare.com/disclaimer</loc></url>
   <url><loc>https://www.lifesavehomecare.com/blood-test-at-home-patna</loc></url>
   <url><loc>https://www.lifesavehomecare.com/doctor-visit-at-home-patna</loc></url>
   <url><loc>https://www.lifesavehomecare.com/nursing-care-at-home-patna</loc></url>
   <url><loc>https://www.lifesavehomecare.com/icu-setup-critical-care-at-home</loc></url>
   <url><loc>https://www.lifesavehomecare.com/physiotherapy-at-home-patna</loc></url>
+
+  <!-- Patna Ambulance Services -->
+  <url><loc>https://www.lifesavehomecare.com/ambulance-services-patna</loc></url>
   <url><loc>https://www.lifesavehomecare.com/road-ambulance-patna</loc></url>
   <url><loc>https://www.lifesavehomecare.com/train-ambulance-patna</loc></url>
   <url><loc>https://www.lifesavehomecare.com/air-ambulance-patna</loc></url>
+
+  <!-- Additional City Home Healthcare Pages -->
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/muzaffarpur</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/gaya</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/bihar-sharif</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/ara</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/motihari</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/bhagalpur</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/darbhanga</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/sitamarhi</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/purnia</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/begusarai</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/chapra</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/madhepura</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/home-healthcare/aurangabad</loc></url>
+
+  <!-- Website Pages -->
+  <url><loc>https://www.lifesavehomecare.com/contact</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/book</loc></url>
   <url><loc>https://www.lifesavehomecare.com/gallery</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/privacy-policy</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/terms</loc></url>
+  <url><loc>https://www.lifesavehomecare.com/disclaimer</loc></url>
+
+  <!-- Blog -->
+  <url><loc>https://www.lifesavehomecare.com/blog</loc></url>
   <url><loc>https://www.lifesavehomecare.com/blog/how-to-choose-home-nursing-service-patna</loc></url>
   <url><loc>https://www.lifesavehomecare.com/blog/icu-setup-at-home-what-families-should-know</loc></url>
   <url><loc>https://www.lifesavehomecare.com/blog/road-vs-train-vs-air-ambulance</loc></url>
+
 </urlset>

@@ -23,6 +23,12 @@ export type Service = {
   notIncluded?: string[];
   steps?: { title: string; text: string }[];
   preparation?: string[];
+
+  whenRecommended?: { title: string; text: string }[];
+  careProcess?: { title: string; text: string }[];
+  familyPreparation?: string[];
+  importantSafety?: { title: string; text: string }[];
+
   faqs: Faq[];
   related: string[];
 };
@@ -78,72 +84,375 @@ const SPECIALIZED_IMAGES: Record<string, ImageKey> = {
 
 const SPECIALIZED_DETAILS: Record<
   string,
-  Partial<Pick<
-    Service,
-    "h1" | "short" | "intro" | "metaTitle" |
-    "metaDescription" | "whoNeeds" | "provides" | "faqs"
-  >>
+  Partial<
+    Pick<
+      Service,
+      | "h1"
+      | "short"
+      | "intro"
+      | "metaTitle"
+      | "metaDescription"
+      | "whoNeeds"
+      | "provides"
+      | "included"
+      | "notIncluded"
+      | "whenRecommended"
+      | "careProcess"
+      | "familyPreparation"
+      | "importantSafety"
+      | "faqs"
+    >
+  >
 > = {
-  "tracheostomy-care-at-home": {
-    h1: "Tracheostomy Care at Home in Patna",
-    short:
-      "Tracheostomy care at home in Patna, including tube care, stoma hygiene and prescribed nursing assistance.",
-    intro:
-      "Life Save Home Care helps families enquire about tracheostomy care at home in Patna for patients who need ongoing support after a tracheostomy procedure. Care may include assistance with stoma hygiene, dressing care, prescribed tube care and suction support when clinically required. All procedures must be performed by appropriately trained healthcare professionals according to the treating doctor's instructions and the patient's care plan.",
-    metaTitle: "Tracheostomy Care at Home in Patna | Life Save Home Care",
-    metaDescription:
-      "Looking for tracheostomy care at home in Patna? Enquire about tube care, stoma hygiene, dressing and nursing support based on medical advice.",
-    whoNeeds: [
-      "Patients recovering after a tracheostomy procedure",
-      "Patients requiring ongoing tracheostomy tube care",
-      "Patients needing prescribed stoma and dressing care",
-      "Families requiring trained nursing assistance at home",
-    ],
-    provides: [
-      { title: "Tracheostomy Tube Care", text: "Assistance with routine tube care according to the treating doctor's instructions and the patient's care plan." },
-      { title: "Stoma Hygiene", text: "Care of the skin around the tracheostomy opening using appropriate hygiene and prescribed procedures." },
-      { title: "Dressing Assistance", text: "Dressing changes around the tracheostomy site when required and within the staff member's professional scope." },
-      { title: "Prescribed Suction Support", text: "Suction assistance when prescribed, performed by appropriately trained staff using the required precautions." },
-      { title: "Family Care Guidance", text: "Guidance about routine care, warning signs and when to contact the treating medical team." },
-    ],
-    faqs: [
-      { q: "Can tracheostomy care be provided at home in Patna?", a: "You can enquire about home tracheostomy care in Patna. The patient's condition, prescribed care plan and availability of appropriately trained staff must be assessed and confirmed." },
-      { q: "What does tracheostomy care involve?", a: "Depending on the care plan, it may involve tube care, stoma hygiene, dressing assistance and prescribed suction support." },
-      { q: "Who should perform tracheostomy suctioning?", a: "Suctioning should only be performed by appropriately trained healthcare professionals according to the treating doctor's instructions." },
-      { q: "What should families keep ready?", a: "Keep the latest prescription, discharge summary, tracheostomy details and treating doctor's instructions available." },
-      { q: "Is home tracheostomy care a replacement for emergency treatment?", a: "No. Breathing difficulty, tube displacement, severe bleeding or other urgent complications require immediate medical attention." },
-    ],
-  },
 
-  "wound-dressing-at-home": {
-    h1: "Wound Dressing at Home in Patna",
-    short:
-      "Home wound dressing assistance in Patna for surgical wounds, bed sores and other wounds requiring prescribed care.",
-    intro:
-      "Life Save Home Care helps families enquire about wound dressing at home in Patna for patients recovering after surgery, living with bed sores or requiring ongoing wound care. Dressing requirements depend on the type of wound, its condition and the treating doctor's instructions. Appropriate wound assessment and dressing procedures should be carried out by qualified healthcare professionals.",
-    metaTitle: "Wound Dressing at Home in Patna | Life Save Home Care",
-    metaDescription:
-      "Need wound dressing at home in Patna? Enquire about surgical wound care, bed sore dressing and prescribed nursing assistance.",
-    whoNeeds: [
-      "Patients recovering from surgery",
-      "Bedridden patients requiring prescribed wound care",
-      "Patients with bed sores or pressure injuries",
-      "Patients with wounds requiring regular dressing changes",
-    ],
-    provides: [
-      { title: "Post-Surgical Dressing", text: "Dressing assistance according to the surgeon's instructions and the prescribed wound-care plan." },
-      { title: "Bed Sore Dressing", text: "Support with prescribed dressing care for pressure injuries, based on wound assessment and clinical advice." },
-      { title: "Diabetic Wound Care", text: "Assistance with dressing arrangements for diabetic wounds according to the treating clinician's recommendations." },
-      { title: "Wound Observation", text: "Observation for changes such as redness, swelling, unusual discharge or worsening discomfort, with concerns referred to the treating team." },
-    ],
-    faqs: [
-      { q: "Can I arrange wound dressing at home in Patna?", a: "Yes, you can contact Life Save Home Care to enquire about home wound dressing. The type of wound, prescribed dressing and staff availability must be confirmed." },
-      { q: "Can surgical wounds be dressed at home?", a: "Some surgical wounds can receive dressing care at home when the surgeon considers it appropriate and provides the necessary instructions." },
-      { q: "Is wound dressing suitable for bed sores?", a: "Prescribed dressing assistance may be arranged for bed sores. The wound should be assessed by an appropriate healthcare professional." },
-      { q: "How often should a wound dressing be changed?", a: "The frequency depends on the wound, dressing material and treating clinician's instructions. Follow the prescribed schedule rather than changing it independently." },
-      { q: "When should a wound receive urgent medical attention?", a: "Seek prompt medical attention for fever, rapidly spreading redness, severe pain, significant bleeding, worsening swelling or other concerning changes." },
-    ],
-  },
+
+"tracheostomy-care-at-home": {
+  h1: "Tracheostomy Care at Home in Patna",
+
+  short:
+    "Tracheostomy care at home in Patna, including prescribed tube care, stoma hygiene, dressing assistance and nursing support.",
+
+  intro:
+    "A tracheostomy is a surgically created opening in the neck that connects to the windpipe through a tracheostomy tube. Patients may need a tracheostomy when they require assistance with maintaining an airway or breathing. After hospital discharge, some patients continue to need regular attention to their tracheostomy tube and the surrounding skin. Life Save Home Care helps families enquire about tracheostomy care at home in Patna. The type of assistance depends on the patient's medical condition, the treating doctor's instructions and the availability of appropriately trained healthcare professionals.",
+
+  metaTitle:
+    "Tracheostomy Care at Home in Patna | Life Save Home Care",
+
+  metaDescription:
+    "Enquire about tracheostomy care at home in Patna, including prescribed tube care, stoma hygiene, dressing assistance and nursing support.",
+
+  whoNeeds: [
+    "Patients recently discharged from hospital after a tracheostomy procedure.",
+    "Patients who require ongoing attention to their tracheostomy tube.",
+    "Patients needing prescribed stoma hygiene and dressing assistance.",
+    "Patients with limited mobility who need help with their daily care routine.",
+    "Families who need assistance following a hospital-provided tracheostomy care plan.",
+  ],
+
+  provides: [
+    {
+      title: "Tracheostomy Tube Care",
+      text: "Assistance with routine tracheostomy tube care according to the treating doctor's instructions. Tube-related procedures must be performed only by appropriately trained professionals.",
+    },
+    {
+      title: "Stoma and Surrounding Skin Hygiene",
+      text: "Assistance with keeping the skin around the tracheostomy opening clean and observing the site for redness, irritation, unusual discharge or other changes.",
+    },
+    {
+      title: "Dressing Assistance",
+      text: "Support with prescribed dressing changes around the tracheostomy site, following appropriate hygiene precautions and the patient's care plan.",
+    },
+    {
+      title: "Prescribed Suction Support",
+      text: "Suction assistance when clinically indicated and prescribed, performed by appropriately trained staff using suitable equipment and precautions.",
+    },
+    {
+      title: "Observation and Care Monitoring",
+      text: "Observation for changes in breathing, secretions, comfort and the condition of the tracheostomy site. Concerning changes should be communicated to the treating medical team.",
+    },
+    {
+      title: "Family Care Guidance",
+      text: "Helping family members understand the agreed daily care routine, hygiene precautions and warning signs that require medical attention.",
+    },
+  ],
+
+
+included: [
+  "Routine tracheostomy tube care according to the prescribed care plan.",
+  "Stoma hygiene and surrounding skin care.",
+  "Dressing assistance when clinically required.",
+  "Prescribed suction support by appropriately trained staff.",
+  "Observation and communication of relevant changes to the family and treating medical team.",
+],
+
+  
+  notIncluded: [
+    "Emergency airway management or emergency hospital treatment.",
+    "Surgical procedures or treatment requiring a hospital or specialist facility.",
+    "Changes to the prescribed tracheostomy care plan without the treating doctor's approval.",
+    "Tube changes or other procedures performed by staff who are not appropriately trained or authorized.",
+    "Medicines, medical equipment and consumables unless specifically agreed as part of the service arrangement.",
+  ],
+
+  whenRecommended: [
+    {
+      title: "After Hospital Discharge",
+      text: "Patients returning home after a tracheostomy procedure may need continued assistance with the care routine prescribed by their hospital team.",
+    },
+    {
+      title: "Ongoing Tube Care Requirements",
+      text: "Some patients need regular attention to their tracheostomy tube, stoma and surrounding skin.",
+    },
+    {
+      title: "Limited Mobility",
+      text: "Patients who are bedridden or have difficulty managing their daily care may need assistance from appropriately trained healthcare professionals.",
+    },
+    {
+      title: "Family Support",
+      text: "Families may need guidance and assistance in following the care instructions provided by the treating medical team.",
+    },
+  ],
+
+  careProcess: [
+    {
+      title: "Initial Enquiry",
+      text: "Families share the patient's condition, location and type of tracheostomy care required.",
+    },
+    {
+      title: "Care Plan Review",
+      text: "The available medical records, discharge summary and treating doctor's instructions are reviewed to understand the required support.",
+    },
+    {
+      title: "Staff Coordination",
+      text: "Appropriately trained staff and service availability are discussed based on the patient's care requirements.",
+    },
+    {
+      title: "Home Care Arrangement",
+      text: "If the arrangement is suitable and availability is confirmed, the care schedule and responsibilities are discussed with the family.",
+    },
+  ],
+
+  familyPreparation: [
+    "Recent hospital discharge summary and medical records.",
+    "Treating doctor's prescription and tracheostomy care instructions.",
+    "Details of the tracheostomy tube, including its type and size if available.",
+    "List of current medicines and relevant medical history.",
+    "Details of prescribed equipment and consumables available at home.",
+    "Contact information for the treating doctor or hospital.",
+  ],
+
+  importantSafety: [
+    {
+      title: "Breathing Difficulty",
+      text: "New or worsening difficulty in breathing requires immediate emergency medical attention.",
+    },
+    {
+      title: "Suspected Tube Blockage or Displacement",
+      text: "A blocked or displaced tracheostomy tube can become life-threatening. Seek emergency medical help immediately.",
+    },
+    {
+      title: "Significant Bleeding",
+      text: "Significant or unexplained bleeding around the tracheostomy site needs urgent medical assessment.",
+    },
+    {
+      title: "Sudden Deterioration",
+      text: "Blue lips, reduced responsiveness or sudden deterioration require emergency medical attention.",
+    },
+  ],
+
+  
+
+  faqs: [
+    {
+      q: "What is a tracheostomy?",
+      a: "A tracheostomy is a surgically created opening in the neck into the windpipe. A tracheostomy tube is placed through this opening to help maintain the airway.",
+    },
+    {
+      q: "Can tracheostomy care be arranged at home in Patna?",
+      a: "Families can contact Life Save Home Care to enquire about tracheostomy care at home in Patna. The patient's medical needs, prescribed care plan, staff qualifications and current availability must be assessed and confirmed.",
+    },
+    {
+      q: "What does tracheostomy care at home include?",
+      a: "Depending on the prescribed care plan, assistance may include routine tube care, stoma hygiene, dressing assistance, prescribed suction support and observation of the patient's condition.",
+    },
+    {
+      q: "Who should perform tracheostomy suctioning?",
+      a: "Suctioning should only be performed when clinically indicated and by appropriately trained healthcare professionals following the treating doctor's instructions.",
+    },
+    {
+      q: "How often should a tracheostomy tube be cleaned or changed?",
+      a: "The care and replacement schedule depends on the tube type, the patient's condition and the manufacturer's and treating team's instructions. Families should follow the prescribed schedule and should not change it independently.",
+    },
+    {
+      q: "Can a tracheostomy patient receive care at home after hospital discharge?",
+      a: "Some patients can continue their prescribed care at home after discharge when the treating team considers it appropriate and the necessary equipment, trained support and emergency arrangements are available.",
+    },
+    {
+      q: "What documents should families keep ready?",
+      a: "Keep the latest discharge summary, prescription, tracheostomy tube details, care instructions and current medication list available when making an enquiry.",
+    },
+    {
+      q: "What happens if the tracheostomy tube becomes blocked or displaced?",
+      a: "A suspected blocked or displaced tube is an emergency. Seek immediate emergency medical assistance rather than waiting for a routine home-care visit.",
+    },
+    {
+      q: "Does home tracheostomy care replace hospital treatment?",
+      a: "No. Home care provides assistance with an agreed care plan. It does not replace emergency services, hospital treatment or follow-up with the treating doctor.",
+    },
+  ],
+},
+
+
+
+ 
+"wound-dressing-at-home": {
+  h1: "Wound Dressing at Home in Patna",
+
+  short:
+    "Home wound dressing assistance in Patna for surgical wounds, bed sores and other wounds requiring prescribed care.",
+
+  intro:
+    "Life Save Home Care helps families enquire about wound dressing at home in Patna for patients recovering after surgery, living with bed sores or requiring ongoing wound care. Dressing requirements depend on the type of wound, its condition and the treating doctor's instructions. Appropriate wound assessment and dressing procedures should be carried out by qualified healthcare professionals.",
+
+  metaTitle: "Wound Dressing at Home in Patna | Life Save Home Care",
+
+  metaDescription:
+    "Need wound dressing at home in Patna? Enquire about surgical wound care, bed sore dressing and prescribed nursing assistance.",
+
+  whoNeeds: [
+    "Patients recovering from surgery",
+    "Bedridden patients requiring prescribed wound care",
+    "Patients with bed sores or pressure injuries",
+    "Patients with wounds requiring regular dressing changes",
+    "Patients with diabetic wounds requiring clinician-directed dressing care",
+    "Patients who have difficulty travelling for routine wound-care appointments",
+  ],
+
+  provides: [
+    {
+      title: "Post-Surgical Dressing",
+      text: "Dressing assistance according to the surgeon's instructions and the prescribed wound-care plan.",
+    },
+    {
+      title: "Bed Sore Dressing",
+      text: "Support with prescribed dressing care for pressure injuries, based on wound assessment and clinical advice.",
+    },
+    {
+      title: "Diabetic Wound Care",
+      text: "Assistance with dressing arrangements for diabetic wounds according to the treating clinician's recommendations.",
+    },
+    {
+      title: "Wound Observation",
+      text: "Observation for changes such as redness, swelling, unusual discharge or worsening discomfort, with concerns referred to the treating team.",
+    },
+  ],
+
+  included: [
+    "Review of available wound-care instructions and prescriptions",
+    "Observation of the wound before dressing, within the professional's scope of practice",
+    "Cleaning and dressing assistance according to the prescribed wound-care plan",
+    "Use of appropriate dressing materials as agreed during service coordination",
+    "Observation for visible changes such as redness, swelling, discharge or bleeding",
+    "Communication of relevant wound observations to the patient or family",
+    "Guidance to family members about following the prescribed dressing schedule",
+  ],
+
+  notIncluded: [
+    "Emergency treatment for severe bleeding, rapidly worsening infection or serious wound complications",
+    "Surgical wound procedures or debridement unless separately assessed, prescribed and appropriately arranged",
+    "Independent diagnosis of wound infections or other medical conditions",
+    "Changes to the prescribed wound-care plan without approval from the treating clinician",
+    "Prescription or independent administration of medicines",
+    "Advanced wound procedures outside the assigned professional's qualifications and scope of practice",
+    "Medicines, dressing materials and other consumables unless specifically agreed during service confirmation",
+  ],
+
+  whenRecommended: [
+    {
+      title: "After Surgery",
+      text: "When a patient is discharged after surgery and the surgeon recommends continued wound dressing or observation at home.",
+    },
+    {
+      title: "For Bed Sores and Pressure Injuries",
+      text: "When a bedridden or mobility-limited patient requires regular dressing care according to a clinician's instructions.",
+    },
+    {
+      title: "For Diabetic Wounds",
+      text: "When a treating clinician has assessed the wound and prescribed a suitable dressing and follow-up plan.",
+    },
+    {
+      title: "For Ongoing Wound Care",
+      text: "When a wound requires repeated dressing changes and travelling to a healthcare facility is difficult for the patient.",
+    },
+  ],
+
+  careProcess: [
+    {
+      title: "Initial Enquiry",
+      text: "The family shares the patient's condition, wound type, location and current dressing requirements with Life Save Home Care.",
+    },
+    {
+      title: "Review of Medical Instructions",
+      text: "Available prescriptions, discharge instructions and wound-care recommendations are reviewed to understand the required support.",
+    },
+    {
+      title: "Care Coordination",
+      text: "The required professional, dressing procedure and material arrangements are discussed, subject to clinical suitability and availability.",
+    },
+    {
+      title: "Home Dressing Arrangement",
+      text: "After confirmation, the home visit is coordinated. Dressing care is provided according to the treating clinician's instructions and the professional's scope of practice.",
+    },
+    {
+      title: "Observation and Follow-Up",
+      text: "Relevant changes observed during care are communicated to the family, and concerns requiring medical review are referred to the treating team.",
+    },
+  ],
+
+  familyPreparation: [
+    "Keep the patient's prescription and discharge summary available.",
+    "Share the wound-care instructions provided by the treating doctor.",
+    "Inform the care coordinator about the wound's location and how long it has been present.",
+    "Keep details of previous dressing materials or products available, if known.",
+    "Keep prescribed dressing materials and consumables ready if their arrangement has not been confirmed.",
+    "Share information about relevant medical conditions and current medicines.",
+    "Keep the treating doctor's contact details available for clinical clarification.",
+  ],
+
+  importantSafety: [
+    {
+      title: "Signs of Possible Infection",
+      text: "Increasing redness, warmth, swelling, pus-like discharge, worsening pain or fever may require prompt medical assessment.",
+    },
+    {
+      title: "Uncontrolled or Significant Bleeding",
+      text: "Seek emergency medical attention for heavy bleeding or bleeding that does not stop with appropriate first-aid measures.",
+    },
+    {
+      title: "Worsening Wound Condition",
+      text: "Rapid deterioration, spreading skin changes, severe pain or a sudden change in the wound should be assessed by a healthcare professional.",
+    },
+    {
+      title: "Do Not Change the Dressing Plan Independently",
+      text: "Follow the prescribed dressing material, cleaning instructions and change schedule. Do not apply unprescribed products or home remedies to the wound.",
+    },
+  ],
+
+  faqs: [
+    {
+      q: "Can I arrange wound dressing at home in Patna?",
+      a: "Yes, you can contact Life Save Home Care to enquire about home wound dressing. The type of wound, prescribed dressing and staff availability must be confirmed.",
+    },
+    {
+      q: "Can surgical wounds be dressed at home?",
+      a: "Some surgical wounds can receive dressing care at home when the surgeon considers it appropriate and provides the necessary instructions.",
+    },
+    {
+      q: "Is wound dressing suitable for bed sores?",
+      a: "Prescribed dressing assistance may be arranged for bed sores. The wound should be assessed by an appropriate healthcare professional.",
+    },
+    {
+      q: "Can diabetic wounds receive dressing care at home?",
+      a: "Home dressing assistance may be considered when the treating clinician has assessed the wound and provided a suitable care plan. Diabetic wounds may require timely medical review.",
+    },
+    {
+      q: "How often should a wound dressing be changed?",
+      a: "The frequency depends on the wound, dressing material and treating clinician's instructions. Follow the prescribed schedule rather than changing it independently.",
+    },
+    {
+      q: "Are dressing materials included in the service?",
+      a: "Material arrangements should be confirmed during enquiry. Keep the prescribed dressing materials available unless their supply has been specifically agreed.",
+    },
+    {
+      q: "When should a wound receive urgent medical attention?",
+      a: "Seek prompt medical attention for fever, rapidly spreading redness, severe pain, significant bleeding, worsening swelling or other concerning changes.",
+    },
+    {
+      q: "Can bedridden patients receive wound dressing at home?",
+      a: "Home dressing assistance may be arranged for bedridden patients when the wound-care requirements are suitable for home care and the necessary professional support is available.",
+    },
+  ],
+},
 
   "ryles-tube-feeding-at-home": {
     h1: "Ryles Tube Feeding at Home in Patna",
@@ -205,35 +514,185 @@ const SPECIALIZED_DETAILS: Record<
     ],
   },
 
-  "vaccination-at-home": {
-    h1: "Vaccination at Home in Patna",
-    short:
-      "Enquire about doctor-prescribed vaccination at home in Patna with appropriate administration and observation arrangements.",
-    intro:
-      "Life Save Home Care helps families enquire about vaccination at home in Patna when home administration is suitable and available. Vaccines should be prescribed or recommended by an appropriate healthcare professional and administered by qualified personnel following applicable storage, handling and safety requirements. Vaccine availability and patient eligibility should be confirmed before an appointment.",
-    metaTitle: "Vaccination at Home in Patna | Life Save Home Care",
-    metaDescription:
-      "Enquire about vaccination at home in Patna, with doctor-guided vaccine administration, safety precautions and post-vaccination observation.",
-    whoNeeds: [
-      "Individuals advised to receive a specific vaccine",
-      "Elderly people who find travel to a clinic difficult",
-      "Patients whose medical team considers home vaccination appropriate",
-      "Families enquiring about vaccination arrangements at home",
-    ],
-    provides: [
-      { title: "Vaccination Enquiry", text: "Discuss the prescribed or recommended vaccine and confirm whether home administration can be arranged." },
-      { title: "Administration by Qualified Personnel", text: "Vaccines must be administered by appropriately qualified healthcare personnel following applicable guidelines." },
-      { title: "Post-Vaccination Observation", text: "Appropriate observation arrangements should follow the vaccine-specific guidance and healthcare professional's instructions." },
-      { title: "Vaccination Record", text: "Relevant vaccination details should be documented according to applicable clinical procedures." },
-    ],
-    faqs: [
-      { q: "Can vaccination be arranged at home in Patna?", a: "You can enquire about home vaccination. Vaccine availability, patient eligibility and qualified staff must be confirmed before an appointment." },
-      { q: "Do I need a doctor's recommendation?", a: "Vaccine selection and suitability should be discussed with an appropriate healthcare professional, following applicable vaccination guidance." },
-      { q: "How should vaccines be stored?", a: "Vaccines require appropriate storage and temperature control according to the manufacturer's instructions and applicable guidelines." },
-      { q: "Is observation required after vaccination?", a: "Post-vaccination observation should follow the vaccine-specific guidance and the administering healthcare professional's instructions." },
-      { q: "What information should I share before booking?", a: "Share the patient's age, relevant medical history, previous vaccination details and the prescribed or recommended vaccine." },
-    ],
-  },
+  
+"vaccination-at-home": {
+  h1: "Vaccination at Home in Patna",
+
+  short:
+    "Enquire about doctor-prescribed vaccination at home in Patna with appropriate administration and observation arrangements.",
+
+  intro:
+    "Life Save Home Care helps families enquire about vaccination at home in Patna when home administration is suitable and available. Vaccines should be prescribed or recommended by an appropriate healthcare professional and administered by qualified personnel following applicable storage, handling and safety requirements. Vaccine availability and patient eligibility should be confirmed before an appointment.",
+
+  metaTitle: "Vaccination at Home in Patna | Life Save Home Care",
+
+  metaDescription:
+    "Enquire about vaccination at home in Patna, with doctor-guided vaccine administration, safety precautions and post-vaccination observation.",
+
+  whoNeeds: [
+    "Individuals advised to receive a specific vaccine",
+    "Elderly people who find travel to a clinic difficult",
+    "Patients whose medical team considers home vaccination appropriate",
+    "Children and adults whose vaccination arrangements have been discussed with a healthcare professional",
+    "Patients requiring vaccination according to a prescribed or recommended schedule",
+    "Families enquiring about vaccination arrangements at home",
+  ],
+
+  provides: [
+    {
+      title: "Vaccination Enquiry",
+      text: "Discuss the prescribed or recommended vaccine and confirm whether home administration can be arranged.",
+    },
+    {
+      title: "Administration by Qualified Personnel",
+      text: "Vaccines must be administered by appropriately qualified healthcare personnel following applicable guidelines.",
+    },
+    {
+      title: "Post-Vaccination Observation",
+      text: "Appropriate observation arrangements should follow the vaccine-specific guidance and healthcare professional's instructions.",
+    },
+    {
+      title: "Vaccination Record",
+      text: "Relevant vaccination details should be documented according to applicable clinical procedures.",
+    },
+  ],
+
+  included: [
+    "Initial discussion about the required or recommended vaccine",
+    "Review of available prescription or vaccination recommendations",
+    "Confirmation of patient details and relevant vaccination history",
+    "Coordination of appropriately qualified healthcare personnel",
+    "Confirmation of vaccine availability and suitable storage arrangements",
+    "Vaccine administration when eligibility and arrangements are confirmed",
+    "Post-vaccination observation according to applicable guidance",
+    "Documentation of relevant vaccination details according to clinical procedures",
+  ],
+
+  notIncluded: [
+    "Independent diagnosis or selection of vaccines without appropriate medical guidance",
+    "Vaccination without confirming patient eligibility and relevant precautions",
+    "Administration by unqualified or unauthorised personnel",
+    "Use of vaccines with uncertain storage history or compromised handling conditions",
+    "Emergency treatment for severe allergic reactions or other serious complications",
+    "Guarantee of vaccine availability for every vaccine or appointment",
+    "Medicines, vaccines or related consumables unless specifically confirmed during service coordination",
+  ],
+
+  whenRecommended: [
+    {
+      title: "When a Vaccine Has Been Recommended",
+      text: "When a healthcare professional has recommended a specific vaccine and considers home administration appropriate.",
+    },
+    {
+      title: "For Elderly Individuals",
+      text: "When an older person has difficulty travelling to a vaccination centre and a suitable home arrangement is available.",
+    },
+    {
+      title: "For Patients With Limited Mobility",
+      text: "When a patient has mobility limitations and their healthcare professional considers vaccination at home suitable.",
+    },
+    {
+      title: "For Planned Vaccination Schedules",
+      text: "When families need help coordinating a scheduled vaccination after confirming the vaccine, eligibility and administration requirements.",
+    },
+  ],
+
+  careProcess: [
+    {
+      title: "Initial Enquiry",
+      text: "The family shares the patient's age, required vaccine, vaccination history and preferred appointment details.",
+    },
+    {
+      title: "Medical Information Review",
+      text: "The available prescription or recommendation and relevant patient information are reviewed to coordinate the appropriate arrangement.",
+    },
+    {
+      title: "Vaccine and Staff Confirmation",
+      text: "Vaccine availability, storage and handling requirements, qualified personnel and appointment suitability are confirmed before proceeding.",
+    },
+    {
+      title: "Home Vaccination Arrangement",
+      text: "Once arrangements are confirmed, vaccination is coordinated at home by appropriately qualified healthcare personnel.",
+    },
+    {
+      title: "Observation and Documentation",
+      text: "Post-vaccination observation follows applicable guidance, and relevant vaccination details are documented according to clinical procedures.",
+    },
+  ],
+
+  familyPreparation: [
+    "Keep the patient's prescription or vaccination recommendation available.",
+    "Share the patient's correct age and relevant medical history.",
+    "Keep previous vaccination records or an immunisation card available.",
+    "Inform the healthcare professional about any previous vaccine reactions or known allergies.",
+    "Share details of current medicines and relevant ongoing treatment.",
+    "Inform the care coordinator if the patient currently has a fever or is unwell.",
+    "Confirm which vaccine is required before the appointment.",
+    "Keep the treating doctor's contact details available if clinical clarification is needed.",
+  ],
+
+  importantSafety: [
+    {
+      title: "Confirm Patient Eligibility",
+      text: "Vaccine suitability depends on the patient's age, medical history, previous vaccination and applicable clinical recommendations. Eligibility should be assessed by an appropriate healthcare professional.",
+    },
+    {
+      title: "Maintain Proper Vaccine Storage",
+      text: "Vaccines require specific storage and temperature control. They should be handled according to the manufacturer's instructions and applicable immunisation guidelines.",
+    },
+    {
+      title: "Inform About Previous Reactions",
+      text: "Tell the administering healthcare professional about previous vaccine reactions, known allergies and relevant medical conditions before vaccination.",
+    },
+    {
+      title: "Follow Post-Vaccination Observation Guidance",
+      text: "Remain under observation for the period advised by the administering healthcare professional. Follow the instructions provided after vaccination.",
+    },
+    {
+      title: "Recognise Serious Reactions",
+      text: "Difficulty breathing, swelling of the face or throat, collapse or other signs of a severe allergic reaction require immediate emergency medical attention.",
+    },
+  ],
+
+  faqs: [
+    {
+      q: "Can vaccination be arranged at home in Patna?",
+      a: "You can enquire about home vaccination. Vaccine availability, patient eligibility and qualified staff must be confirmed before an appointment.",
+    },
+    {
+      q: "Do I need a doctor's recommendation?",
+      a: "Vaccine selection and suitability should be discussed with an appropriate healthcare professional, following applicable vaccination guidance.",
+    },
+    {
+      q: "How should vaccines be stored?",
+      a: "Vaccines require appropriate storage and temperature control according to the manufacturer's instructions and applicable guidelines.",
+    },
+    {
+      q: "Is observation required after vaccination?",
+      a: "Post-vaccination observation should follow the vaccine-specific guidance and the administering healthcare professional's instructions.",
+    },
+    {
+      q: "What information should I share before booking?",
+      a: "Share the patient's age, relevant medical history, previous vaccination details and the prescribed or recommended vaccine.",
+    },
+    {
+      q: "Can elderly people receive vaccination at home?",
+      a: "Home vaccination may be considered for elderly people when a healthcare professional considers it suitable and qualified personnel and appropriate arrangements are available.",
+    },
+    {
+      q: "Can children receive vaccination at home?",
+      a: "This depends on the child's age, vaccine requirements, clinical suitability and applicable vaccination guidelines. Confirm the arrangement with an appropriate healthcare professional.",
+    },
+    {
+      q: "What happens if the patient has had a previous vaccine reaction?",
+      a: "Inform the healthcare professional before vaccination. Previous reactions should be reviewed to determine whether the vaccine can be administered safely.",
+    },
+    {
+      q: "What should I do if a serious reaction occurs after vaccination?",
+      a: "Seek immediate emergency medical attention if the patient develops difficulty breathing, facial or throat swelling, collapse or other signs of a severe allergic reaction.",
+    },
+  ],
+},
 
   "bedridden-care-at-home": {
     h1: "Bedridden Patient Care at Home in Patna",
@@ -1517,12 +1976,34 @@ export const services: Service[] = [
         "Patients advised this care by their treating doctor",
         "Families who need appropriate support at home",
       ],
-      provides: details?.provides ?? provides.map((p) => ({
-        title: p,
-        text: "Support is arranged according to the treating doctor's advice and the confirmed care plan.",
-      })),
-      notIncluded: HOME_NOT_INCLUDED,
-      faqs: details?.faqs ?? [],
+     provides: details?.provides ?? provides.map((p) => ({
+  title: p,
+  text: "Support is arranged according to the treating doctor's advice and the confirmed care plan.",
+})),
+
+...(details?.included
+  ? { included: details.included }
+  : {}),
+
+notIncluded: details?.notIncluded ?? HOME_NOT_INCLUDED,
+
+...(details?.whenRecommended
+  ? { whenRecommended: details.whenRecommended }
+  : {}),
+
+...(details?.careProcess
+  ? { careProcess: details.careProcess }
+  : {}),
+
+...(details?.familyPreparation
+  ? { familyPreparation: details.familyPreparation }
+  : {}),
+
+...(details?.importantSafety
+  ? { importantSafety: details.importantSafety }
+  : {}),
+
+faqs: details?.faqs ?? [],
       related: related.filter(
         (slug) =>
           ![

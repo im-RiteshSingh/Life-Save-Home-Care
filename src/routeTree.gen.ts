@@ -33,6 +33,7 @@ import { Route as PostOperativeCareAtHomeRouteImport } from './routes/post-opera
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RoadAmbulancePatnaRouteImport } from './routes/road-ambulance-patna'
 import { Route as RylesTubeFeedingAtHomeRouteImport } from './routes/ryles-tube-feeding-at-home'
+import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SpecializedCareRouteImport } from './routes/specialized-care'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -50,6 +51,7 @@ import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as AdminWebsiteSettingsRouteImport } from './routes/admin.website-settings'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as HomeHealthcareCityRouteImport } from './routes/home-healthcare.$city'
 import { Route as AdminBlogsNewRouteImport } from './routes/admin.blogs_.new'
 import { Route as AdminServicesNewRouteImport } from './routes/admin.services_.new'
 import { Route as AdminBlogsIdEditRouteImport } from './routes/admin.blogs_.$id.edit'
@@ -178,6 +180,11 @@ const RylesTubeFeedingAtHomeRoute = RylesTubeFeedingAtHomeRouteImport.update({
   path: '/ryles-tube-feeding-at-home',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiceAreasRoute = ServiceAreasRouteImport.update({
+  id: '/service-areas',
+  path: '/service-areas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -263,6 +270,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HomeHealthcareCityRoute = HomeHealthcareCityRouteImport.update({
+  id: '/home-healthcare/$city',
+  path: '/home-healthcare/$city',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminBlogsNewRoute = AdminBlogsNewRouteImport.update({
   id: '/admin/blogs_/new',
   path: '/admin/blogs/new',
@@ -309,6 +321,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
+  '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
   '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
@@ -325,6 +338,7 @@ export interface FileRoutesByFullPath {
   '/admin/services': typeof AdminServicesRoute
   '/admin/website-settings': typeof AdminWebsiteSettingsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/home-healthcare/$city': typeof HomeHealthcareCityRoute
   '/blog/': typeof BlogIndexRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
   '/admin/services/new': typeof AdminServicesNewRoute
@@ -356,6 +370,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
+  '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
   '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
@@ -372,6 +387,7 @@ export interface FileRoutesByTo {
   '/admin/services': typeof AdminServicesRoute
   '/admin/website-settings': typeof AdminWebsiteSettingsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/home-healthcare/$city': typeof HomeHealthcareCityRoute
   '/blog': typeof BlogIndexRoute
   '/admin/blogs/new': typeof AdminBlogsNewRoute
   '/admin/services/new': typeof AdminServicesNewRoute
@@ -404,6 +420,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
+  '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
   '/specialized-care': typeof SpecializedCareRoute
   '/terms': typeof TermsRoute
@@ -420,6 +437,7 @@ export interface FileRoutesById {
   '/admin/services': typeof AdminServicesRoute
   '/admin/website-settings': typeof AdminWebsiteSettingsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/home-healthcare/$city': typeof HomeHealthcareCityRoute
   '/blog/': typeof BlogIndexRoute
   '/admin/blogs_/new': typeof AdminBlogsNewRoute
   '/admin/services_/new': typeof AdminServicesNewRoute
@@ -453,6 +471,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
+    | '/service-areas'
     | '/services'
     | '/specialized-care'
     | '/terms'
@@ -469,6 +488,7 @@ export interface FileRouteTypes {
     | '/admin/services'
     | '/admin/website-settings'
     | '/blog/$slug'
+    | '/home-healthcare/$city'
     | '/blog/'
     | '/admin/blogs/new'
     | '/admin/services/new'
@@ -500,6 +520,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
+    | '/service-areas'
     | '/services'
     | '/specialized-care'
     | '/terms'
@@ -516,6 +537,7 @@ export interface FileRouteTypes {
     | '/admin/services'
     | '/admin/website-settings'
     | '/blog/$slug'
+    | '/home-healthcare/$city'
     | '/blog'
     | '/admin/blogs/new'
     | '/admin/services/new'
@@ -547,6 +569,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
+    | '/service-areas'
     | '/services'
     | '/specialized-care'
     | '/terms'
@@ -563,6 +586,7 @@ export interface FileRouteTypes {
     | '/admin/services'
     | '/admin/website-settings'
     | '/blog/$slug'
+    | '/home-healthcare/$city'
     | '/blog/'
     | '/admin/blogs_/new'
     | '/admin/services_/new'
@@ -595,6 +619,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RoadAmbulancePatnaRoute: typeof RoadAmbulancePatnaRoute
   RylesTubeFeedingAtHomeRoute: typeof RylesTubeFeedingAtHomeRoute
+  ServiceAreasRoute: typeof ServiceAreasRoute
   ServicesRoute: typeof ServicesRoute
   SpecializedCareRoute: typeof SpecializedCareRoute
   TermsRoute: typeof TermsRoute
@@ -611,6 +636,7 @@ export interface RootRouteChildren {
   AdminServicesRoute: typeof AdminServicesRoute
   AdminWebsiteSettingsRoute: typeof AdminWebsiteSettingsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  HomeHealthcareCityRoute: typeof HomeHealthcareCityRoute
   BlogIndexRoute: typeof BlogIndexRoute
   AdminBlogsNewRoute: typeof AdminBlogsNewRoute
   AdminServicesNewRoute: typeof AdminServicesNewRoute
@@ -788,6 +814,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RylesTubeFeedingAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service-areas': {
+      id: '/service-areas'
+      path: '/service-areas'
+      fullPath: '/service-areas'
+      preLoaderRoute: typeof ServiceAreasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -907,6 +940,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/home-healthcare/$city': {
+      id: '/home-healthcare/$city'
+      path: '/home-healthcare/$city'
+      fullPath: '/home-healthcare/$city'
+      preLoaderRoute: typeof HomeHealthcareCityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/blogs_/new': {
       id: '/admin/blogs_/new'
       path: '/admin/blogs/new'
@@ -963,6 +1003,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RoadAmbulancePatnaRoute: RoadAmbulancePatnaRoute,
   RylesTubeFeedingAtHomeRoute: RylesTubeFeedingAtHomeRoute,
+  ServiceAreasRoute: ServiceAreasRoute,
   ServicesRoute: ServicesRoute,
   SpecializedCareRoute: SpecializedCareRoute,
   TermsRoute: TermsRoute,
@@ -979,6 +1020,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminServicesRoute: AdminServicesRoute,
   AdminWebsiteSettingsRoute: AdminWebsiteSettingsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  HomeHealthcareCityRoute: HomeHealthcareCityRoute,
   BlogIndexRoute: BlogIndexRoute,
   AdminBlogsNewRoute: AdminBlogsNewRoute,
   AdminServicesNewRoute: AdminServicesNewRoute,

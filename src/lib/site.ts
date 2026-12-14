@@ -33,7 +33,7 @@ export const SERVICE_AREAS = [
   "Muzaffarpur",
   "Gaya",
   "Bihar Sharif",
-  "Aara",
+  "Ara",
   "Motihari",
   "Bhagalpur",
   "Darbhanga",
@@ -42,6 +42,7 @@ export const SERVICE_AREAS = [
   "Begusarai",
   "Chapra",
   "Madhepura",
+  "Aurangabad",
 ];
 
 

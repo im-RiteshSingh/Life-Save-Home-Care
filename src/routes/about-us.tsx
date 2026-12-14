@@ -17,10 +17,10 @@ const faqs = [
     q: "Which services does Life Save Home Care provide?",
     a: "Our services include ICU setup at home, nursing care at home, doctor consultation at home, physiotherapy at home, blood test collection at home, ALS ambulance service, road ambulance, train ambulance and air ambulance arrangements, subject to availability and patient requirements.",
   },
-  {
-    q: "Where are you located?",
-    a: `Our office is located at ${SITE.addressLine1}, Patna-${SITE.postalCode}, ${SITE.addressLine2}. Contact our team to enquire about service availability in your area.`,
-  },
+{
+  q: "Where are you located?",
+  a: `Our office is located at ${SITE.addressLine1}, ${SITE.city}, ${SITE.region} - ${SITE.postalCode}. Contact our team to enquire about service availability in your area.`,
+},
   {
     q: "How do I arrange home healthcare services?",
     a: "Contact our team and explain the patient's condition and care requirements. We can discuss the appropriate service, availability and arrangements. Please keep the treating doctor's advice and relevant medical information available when making an enquiry.",
@@ -132,8 +132,7 @@ function About() {
               <h2 className="text-xl font-bold">Contact Information</h2>
 
               <p className="mt-3 text-muted-foreground">
-                {SITE.addressLine1}, Patna-{SITE.postalCode} ·{" "}
-                {SITE.addressLine2}
+              {SITE.addressLine1}, {SITE.city}, {SITE.region} - {SITE.postalCode}
               </p>
 
               <p className="mt-1">
