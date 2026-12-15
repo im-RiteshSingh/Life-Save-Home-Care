@@ -16,13 +16,13 @@ export const LOCATIONS: LocationData[] = [
   metaTitle:
     "Home Healthcare Services in Muzaffarpur | Life Save Home Care",
   metaDescription:
-    "Explore home nursing, elderly care, ICU setup, doctor visit and patient transportation enquiry options for families in Muzaffarpur.",
+    "Get compassionate home healthcare services in Muzaffarpur with Life Save Home Care. We provide nursing care, home ICU setup, doctor visits, physiotherapy, elderly care and safe patient transportation services.",
   intro:
-    "Families in Muzaffarpur, Bihar can contact Life Save Home Care to discuss home healthcare requirements for patients who need assistance during recovery, ongoing nursing support or care after hospital discharge. Share the patient's condition, required support and exact location so our team can review the enquiry and discuss possible arrangements.",
+    "Looking for reliable Home Health Care Services in Muzaffarpur? Life Save Home Care helps families explore suitable healthcare arrangements for their loved ones. Enquire about home nursing care, elderly care, ICU setup at home, doctor consultation, physiotherapy, blood tests, bedridden patient care and post-operative support. We understand that every patient has different healthcare needs. Contact our team, share your patient's condition and location, and discuss possible service arrangements.",
   ambulanceIntro:
     "Families requiring patient transportation involving Muzaffarpur can enquire about road ambulance services and possible train or air ambulance coordination. The patient's medical condition, pickup location, destination and transport requirements must be reviewed before availability can be confirmed.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
  {
   city: "Gaya",
@@ -30,13 +30,13 @@ export const LOCATIONS: LocationData[] = [
   metaTitle:
     "Home Healthcare Services in Gaya | Life Save Home Care",
   metaDescription:
-    "Enquire about home nursing, elderly patient care, doctor visits, ICU arrangements and ambulance transportation involving Gaya, Bihar.",
+    "Looking for home healthcare services in Gaya? Get compassionate nursing care, elderly care, ICU setup, doctor consultation, physiotherapy and safe patient transportation services at home with Life Save Home Care.",
   intro:
     "Families in Gaya can contact Life Save Home Care to discuss healthcare assistance for patients who need support at home. Enquiries may include nursing care, elderly patient assistance, post-hospital recovery support and other patient care requirements. Our team reviews the patient's needs and location before discussing whether suitable arrangements can be explored.",
   ambulanceIntro:
     "For patient transportation involving Gaya, families can enquire about road ambulance requirements and possible train or air ambulance coordination. Long-distance transfers require an assessment of the patient's condition, journey requirements, destination and suitable transport arrangements.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
  {
   city: "Bihar Sharif",
@@ -50,7 +50,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can enquire about patient transportation involving Bihar Sharif, including road ambulance requirements and possible train or air ambulance coordination for longer-distance journeys. Transport suitability and availability depend on the patient's requirements, route and confirmed arrangements.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
 {
   city: "Aara",
@@ -63,7 +63,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can enquire about road ambulance transportation involving Aara, as well as possible train or air ambulance coordination for longer-distance patient transfers. Requirements, routes and availability need individual confirmation.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
  {
   city: "Motihari",
@@ -76,7 +76,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Enquiries involving Motihari may include road ambulance transportation and possible coordination for train or air ambulance transfers. The patient's condition, destination, route and availability must be reviewed before arrangements are confirmed.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
  {
   city: "Bhagalpur",
@@ -89,7 +89,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can discuss patient transportation requirements involving Bhagalpur, including road ambulance enquiries and possible train or air ambulance coordination for longer journeys. Transport suitability and availability require confirmation.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
  {
   city: "Darbhanga",
@@ -102,7 +102,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can enquire about patient transportation involving Darbhanga, including road ambulance requirements and possible train or air ambulance coordination for longer-distance transfers. The route, patient's condition and availability must be confirmed before arrangements are made.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
  {
   city: "Sitamarhi",
@@ -115,7 +115,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Enquiries for patient transportation involving Sitamarhi may include road ambulance requirements and possible coordination for train or air ambulance journeys. Transport arrangements depend on the patient's needs, route and confirmed availability.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
 {
   city: "Purnia",
@@ -128,7 +128,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can enquire about road ambulance transportation involving Purnia and possible train or air ambulance coordination for longer-distance patient transfers. Patient condition, transport requirements, route and availability require confirmation.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
   {
   city: "Begusarai",
@@ -141,7 +141,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can enquire about patient transportation involving Begusarai, including road ambulance requirements and possible train or air ambulance coordination. Transport suitability, destination and availability must be confirmed.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
   {
   city: "Chapra",
@@ -154,7 +154,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Enquiries involving Chapra may include road ambulance transportation and possible coordination for train or air ambulance transfers. Patient condition, travel route and suitable transport arrangements must be assessed before confirmation.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
   {
   city: "Madhepura",
@@ -167,7 +167,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can enquire about patient transportation involving Madhepura, including road ambulance requirements and possible train or air ambulance coordination for longer journeys. Availability and transport suitability require individual confirmation.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
  {
   city: "Aurangabad",
@@ -181,7 +181,7 @@ export const LOCATIONS: LocationData[] = [
   ambulanceIntro:
     "Families can discuss patient transportation requirements involving Aurangabad, Bihar, including road ambulance enquiries and possible train or air ambulance coordination for longer-distance transfers. Transport suitability, route and availability must be confirmed.",
   availabilityNote:
-    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation. Availability is not guaranteed.",
+    "Life Save Home Care is based in Patna, Bihar, with confirmed operational service coverage in Patna. Families from other cities can still contact us with their requirements. Each enquiry will be reviewed individually, and service outside Patna is subject to suitable arrangements and confirmation.",
 },
 ];
 
