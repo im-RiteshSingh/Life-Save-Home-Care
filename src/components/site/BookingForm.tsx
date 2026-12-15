@@ -137,14 +137,16 @@ export function BookingForm({
     setSaving(true);
 
     try {
-      const { error } = await supabase
-        .from("customer_enquiries")
-        .insert({
-          name: d.name,
-          phone: d.phone,
-          email: d.email || null,
-          service: d.service,
-        });
+     const { error } = await supabase
+  .from("customer_enquiries")
+  .insert({
+    name: d.name,
+    phone: d.phone,
+    email: d.email || null,
+    service: d.service,
+    source: "Contact Page",
+    page_url: window.location.href,
+  });
 
       if (error) throw error;
 
@@ -183,15 +185,13 @@ export function BookingForm({
           className="mx-auto size-12 text-teal"
           aria-hidden="true"
         />
-        <h2 className="mt-4 text-2xl font-bold">
-          Your request has been saved
+       <h2 className="mt-4 text-2xl font-bold">
+          Thank you! Your enquiry has been submitted successfully.
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-          Your enquiry has been recorded. We opened WhatsApp with your details
-          — please press <strong>Send</strong> there so our team receives it.
-          You can also call us directly. Our team will contact you to confirm
-          availability.
-        </p>
+      <p className="mx-auto mt-2 max-w-md text-muted-foreground">
+         Our team will contact you shortly. We have recorded your enquiry.
+            Please press Send in WhatsApp to share your complete request.
+    </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <WhatsAppButton message={done} label="Send on WhatsApp" />
           <CallButton />

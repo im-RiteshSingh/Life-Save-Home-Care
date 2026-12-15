@@ -11,6 +11,8 @@ type Enquiry = {
   phone: string;
   email: string | null;
   service: string;
+  source: string;
+  page_url: string | null;
   status: "new" | "contacted" | "completed";
   created_at: string;
 };
@@ -62,7 +64,7 @@ function EnquiriesManagement() {
 
         const { data, error: enquiryError } = await supabase
           .from("customer_enquiries")
-          .select("id, name, phone, email, service, status, created_at")
+          .select("id, name, phone, email, service, source, page_url, status, created_at")
           .order("created_at", { ascending: false });
 
         if (enquiryError) throw enquiryError;
@@ -233,6 +235,8 @@ function EnquiriesManagement() {
                   <th className="px-5 py-4">Customer</th>
                   <th className="px-5 py-4">Contact</th>
                   <th className="px-5 py-4">Service</th>
+                  <th className="px-5 py-4">Source</th>
+                  <th className="px-5 py-4">Page</th>
                   <th className="px-5 py-4">Date</th>
                   <th className="px-5 py-4">Status</th>
                   <th className="px-5 py-4">Action</th>
@@ -263,6 +267,25 @@ function EnquiriesManagement() {
                     <td className="px-5 py-4 text-slate-600">
                       {serviceName(enquiry.service)}
                     </td>
+
+                    <td className="px-5 py-4 text-slate-600">
+  {enquiry.source || "Not recorded"}
+</td>
+
+                      <td className="px-5 py-4 text-slate-600">
+                       {enquiry.page_url ? (
+                       <a
+                       href={enquiry.page_url}
+                       target="_blank"
+                       rel="noopener noreferrer"
+                         className="text-blue-700 hover:underline"
+                                 >
+                           {enquiry.page_url}
+                         </a>
+                         ) : (
+                             "Not recorded"
+                          )}
+                  </td>
 
                     <td className="px-5 py-4 text-slate-500">
                       {formatDate(enquiry.created_at)}
