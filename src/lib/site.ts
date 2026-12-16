@@ -28,7 +28,8 @@ export function waLink(message: string = WA_GENERAL) {
 export const DISCLAIMER =
   "Life Save Home Care provides healthcare support and coordination services. Medical services are subject to patient condition, professional assessment, service availability and applicable medical guidance. In an emergency, contact appropriate emergency medical services immediately.";
 
-export const SERVICE_AREAS = [
+
+  export const SERVICE_AREAS: string[] = [
   "Patna",
   "Muzaffarpur",
   "Gaya",
@@ -44,7 +45,22 @@ export const SERVICE_AREAS = [
   "Madhepura",
   "Aurangabad",
 ];
-
+export const SERVICE_AREA_LINKS = [
+  { name: "Patna", path: "/services" },
+  { name: "Muzaffarpur", path: "/home-healthcare/muzaffarpur" },
+  { name: "Gaya", path: "/home-healthcare/gaya" },
+  { name: "Bihar Sharif", path: "/home-healthcare/bihar-sharif" },
+  { name: "Ara", path: "/home-healthcare/ara" },
+  { name: "Motihari", path: "/home-healthcare/motihari" },
+  { name: "Bhagalpur", path: "/home-healthcare/bhagalpur" },
+  { name: "Darbhanga", path: "/home-healthcare/darbhanga" },
+  { name: "Sitamarhi", path: "/home-healthcare/sitamarhi" },
+  { name: "Purnia", path: "/home-healthcare/purnia" },
+  { name: "Begusarai", path: "/home-healthcare/begusarai" },
+  { name: "Chapra", path: "/home-healthcare/chapra" },
+  { name: "Madhepura", path: "/home-healthcare/madhepura" },
+  { name: "Aurangabad", path: "/home-healthcare/aurangabad" },
+] as const;
 
 export const localBusinessLd = {
   "@context": "https://schema.org",
@@ -67,9 +83,9 @@ export const localBusinessLd = {
     postalCode: SITE.postalCode,
     addressCountry: "IN",
   },
-  areaServed: SERVICE_AREAS.map((area) => ({
-    "@type": "City",
-    name: area,
-  })),
+  areaServed: {
+  "@type": "City",
+  name: "Patna",
+},
 };
 

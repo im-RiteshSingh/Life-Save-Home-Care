@@ -358,7 +358,7 @@ useEffect(() => {
        <p className="mt-3 text-muted-foreground">Based in Kankarbagh, we support families across Bihar. Call to confirm coverage for your locality.</p>
 
       <ul className="mt-5 flex flex-wrap gap-2">
-        {SERVICE_AREAS.map((city) => {
+      {SERVICE_AREAS.map((city: string) => {
           const slug = city.toLowerCase() === "patna"
             ? null
             : city.toLowerCase() === "bihar sharif"

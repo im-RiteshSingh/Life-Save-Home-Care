@@ -10,6 +10,9 @@ import { pageMeta } from "@/components/site/Breadcrumbs";
 import { PageHeader } from "@/components/site/SimplePage";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { CtaBand } from "@/components/site/Cta";
+import { SERVICE_AREA_LINKS } from "@/lib/site";
+
+
 
 type ServiceRow = {
   slug: string;
@@ -177,6 +180,34 @@ function ServicesPage() {
           </div>
         </div>
       </section>
+
+
+      {/* Home Healthcare Service Locations */}
+<section className="bg-primary-soft py-10 sm:py-12 md:py-14">
+  <div className="container-site mx-auto w-full px-4 sm:px-6">
+    <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">
+      Home Healthcare Services in Different Cities
+    </h2>
+
+    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+      Explore our home healthcare information and enquiry pages
+      for different cities. Contact our team to confirm service
+      availability for your location.
+    </p>
+
+    <div className="mt-6 flex flex-wrap gap-3">
+      {SERVICE_AREA_LINKS.map((area) => (
+        <a
+          key={area.name}
+          href={area.path}
+          className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+        >
+          {area.name}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
 
       <CtaBand
         title="Need Help Choosing a Healthcare Service?"

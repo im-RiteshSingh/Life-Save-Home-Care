@@ -1089,7 +1089,7 @@ export const services: Service[] = [
   {
     slug: "nursing-care-at-home-patna",
     name: "Nursing Care at Home",
-    h1: "Professional Nursing Care at Home in Patna",
+    h1: "Home Nursing Services in Patna",
     category: "home",
     short:
       "Professional home nursing support for elderly patients, post-surgery recovery, chronic illnesses and bedridden patients.",

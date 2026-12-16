@@ -1,4 +1,4 @@
-
+import { SERVICE_AREA_LINKS } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { byCategory } from "@/data/services";
 import { pageMeta } from "@/components/site/Breadcrumbs";
@@ -81,6 +81,34 @@ function SpecializedCare() {
           </div>
         </div>
       </section>
+
+                  {/* Home Healthcare Service Locations */}
+      <section className="bg-primary-soft py-10 sm:py-12 md:py-14">
+        <div className="container-site">
+          <h2 className="text-2xl font-bold md:text-3xl">
+            Specialized Care Enquiries in Different Cities
+          </h2>
+
+          <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">
+            Explore our home healthcare information and enquiry pages
+            for different cities. Contact our team to confirm service
+            availability for your location.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            {SERVICE_AREA_LINKS.map((area) => (
+              <a
+                key={area.name}
+                href={area.path}
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {area.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       <CtaBand
         title="Discuss Your Specialized Care Requirements"

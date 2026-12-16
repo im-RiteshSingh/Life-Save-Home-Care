@@ -96,7 +96,7 @@ function NursingPage() {
         <div className="container-site grid items-center gap-10 py-10 lg:grid-cols-2 lg:py-14">
           <div>
             <Breadcrumbs items={[{ label: "Services", to: "/services" }, { label: "Nursing Care at Home" }]} />
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">Professional Nursing Care at Home in Patna</h1>
+            <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">Home Nursing Services in Patna</h1>
             <p className="mt-4 text-lg text-muted-foreground">Get quality nursing care at home with Life Save Home Care. Our home nursing services in Patna provide personalised patient care, medical assistance, regular health monitoring and recovery support. From post-hospital care to everyday nursing needs, we help patients receive the attention and support they need in the comfort of their own homes.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#request" className={ctaStyles.primary}>Book Nursing Care</a>
