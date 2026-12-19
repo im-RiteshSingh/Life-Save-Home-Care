@@ -233,8 +233,7 @@ export function Footer() {
           <p className="mt-3 max-w-3xl text-sm text-ink-foreground/75">
             Based in Kankarbagh, Patna, Life Save Home Care has confirmed
             operational service coverage in Patna. Families from other
-            cities can contact us with their requirements. Availability
-            outside Patna is reviewed individually and is not guaranteed.
+            cities can contact us with their requirements.
           </p>
 
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">

@@ -1,6 +1,4 @@
-
 import { createFileRoute, Link } from "@tanstack/react-router";
-
 import { LOCATIONS } from "@/data/locations";
 import {
   Breadcrumbs,
@@ -76,7 +74,7 @@ function ServiceAreasPage() {
 
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     Explore home healthcare information and enquire about nursing,
-  patient care and ambulance arrangements involving {location.city}.
+                    patient care and ambulance arrangements involving {location.city}.
                   </p>
 
                   <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
