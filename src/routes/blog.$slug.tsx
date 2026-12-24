@@ -85,6 +85,9 @@ function PostPage() {
   const isNursingSupportBlog =
   p.slug === "how-home-nursing-supports-patients-and-families";
 
+  const isPatnaDelhiTrainBlog =
+  p.slug === "train-ambulance-patna-to-delhi";
+
   // Service links used in the technology blog
   const serviceLinks = [
     {
@@ -230,7 +233,12 @@ function PostPage() {
         <div className="mx-auto mt-10 max-w-3xl">
           {p.sections.map((s) => {
             const isFaq =
-  (isDoctorBlog || isTechnologyBlog || isPostSurgeryBlog) &&
+  (
+    isDoctorBlog ||
+    isTechnologyBlog ||
+    isPostSurgeryBlog ||
+    isPatnaDelhiTrainBlog
+  ) &&
   s.h.toLowerCase().includes("frequently asked questions");
 
 const shouldFormatBlog =
@@ -238,7 +246,8 @@ const shouldFormatBlog =
   isTechnologyBlog ||
   isPostSurgeryBlog ||
   isHomeCareBlog ||
-  isNursingSupportBlog;
+  isNursingSupportBlog ||
+  isPatnaDelhiTrainBlog;
 
             return (
               <section
@@ -274,37 +283,7 @@ const shouldFormatBlog =
                     }
 
                     // Display FAQ questions and answers separately
-                    if (isFaq) {
-                      const match = t.match(
-                        /^(\d+\.\s*[^?]+\?)(.*)$/s
-                      );
-
-                      if (match) {
-                        return (
-                          <div
-                            key={index}
-                            className="rounded-xl border border-slate-200 bg-slate-50 p-5"
-                          >
-                            <h3 className="font-bold leading-7 text-black">
-                              {(match[1] ?? "").trim()}
-                            </h3>
-
-                            <p className="mt-2 leading-7 text-slate-700">
-                              {(match[2] ?? "").trim()}
-                            </p>
-                          </div>
-                        );
-                      }
-
-                      return (
-                        <p
-                          key={index}
-                          className="leading-7 text-slate-700"
-                        >
-                          {t}
-                        </p>
-                      );
-                    }
+   
 
                     // Convert comma-separated health assessment items into bullets
                     if (
@@ -381,7 +360,57 @@ const shouldFormatBlog =
 
                     // Use technology service links only in the technology blog.
                     // The doctor blog links only the doctor consultation phrase.
-const linksToShow = isNursingSupportBlog
+                    const linksToShow = isPatnaDelhiTrainBlog
+  ? [
+      // Company name
+      {
+        label: "Life Save Home Care",
+        url: "/",
+      },
+
+      // Train ambulance services
+      {
+        label: "train ambulance services",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance from Patna to Delhi",
+        url: "/train-ambulance-patna",
+      },
+
+      // Road ambulance services
+      {
+        label: "road ambulance",
+        url: "/ambulance-services-patna",
+      },
+      {
+        label: "road transportation",
+        url: "/ambulance-services-patna",
+      },
+      {
+        label: "road ambulance transportation",
+        url: "/ambulance-services-patna",
+      },
+
+      // Home healthcare services
+      {
+        label: "home nursing",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "nursing care",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "home healthcare",
+        url: "/services",
+      },
+    ]
+  : isNursingSupportBlog
   ? [
       // Company name → Homepage
       {
@@ -555,6 +584,86 @@ const linksToShow = isNursingSupportBlog
                     );
 
                     const parts = content.split(linkPattern);
+                    const renderLinkedText = (text: string) => {
+                    const textParts = text.split(linkPattern);
+
+                    return textParts.map((part, partIndex) => {
+                    const matchedLink = linksToShow.find(
+                    (link) => link.label.toLowerCase() === part.toLowerCase()
+                    );
+
+                   if (matchedLink) {
+                  return (
+                  <a
+                  key={partIndex}
+                  href={matchedLink.url}
+                   className="font-bold text-black no-underline transition-colors hover:text-blue-700"
+                    >
+                    {part}
+                    </a>
+                   );
+                    }
+
+                return part;
+                });
+                  };
+
+                  // Display FAQ questions and answers with internal links
+              if (isFaq) {
+              const isQuestion = /^\d+\.\s*.+\?$/.test(t.trim());
+
+             const previousIsQuestion =
+             index > 0 &&
+                      /^\d+\.\s*.+\?$/.test((s.p[index - 1] ?? "").trim());
+
+           if (previousIsQuestion) {
+            return null;
+              }
+
+           if (isQuestion) {
+          const answer = s.p[index + 1] ?? "";
+
+          return (
+          <div
+        key={index}
+        className="rounded-xl border border-slate-200 bg-slate-50 p-5"
+      >
+        <h3 className="font-bold leading-7 text-black">
+          {renderLinkedText(t.trim())}
+        </h3>
+
+        <p className="mt-2 leading-7 text-slate-700">
+          {renderLinkedText(answer.trim())}
+        </p>
+      </div>
+    );
+  }
+
+  const match = t.match(/^(\d+\.\s*[^?]+\?)(.*)$/s);
+
+  if (match) {
+    return (
+      <div
+        key={index}
+        className="rounded-xl border border-slate-200 bg-slate-50 p-5"
+      >
+        <h3 className="font-bold leading-7 text-black">
+          {renderLinkedText((match[1] ?? "").trim())}
+        </h3>
+
+        <p className="mt-2 leading-7 text-slate-700">
+          {renderLinkedText((match[2] ?? "").trim())}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <p key={index} className="leading-7 text-slate-700">
+      {renderLinkedText(t)}
+    </p>
+  );
+}
 
                     return (
                       <p
