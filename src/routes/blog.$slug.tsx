@@ -82,7 +82,8 @@ function PostPage() {
   const isHomeCareBlog =
   p.slug === "home-care-services";
 
-  
+  const isNursingSupportBlog =
+  p.slug === "how-home-nursing-supports-patients-and-families";
 
   // Service links used in the technology blog
   const serviceLinks = [
@@ -236,7 +237,8 @@ const shouldFormatBlog =
   isDoctorBlog ||
   isTechnologyBlog ||
   isPostSurgeryBlog ||
-  isHomeCareBlog;
+  isHomeCareBlog ||
+  isNursingSupportBlog;
 
             return (
               <section
@@ -379,8 +381,51 @@ const shouldFormatBlog =
 
                     // Use technology service links only in the technology blog.
                     // The doctor blog links only the doctor consultation phrase.
-                   const linksToShow = isHomeCareBlog
+const linksToShow = isNursingSupportBlog
   ? [
+      // Company name → Homepage
+      {
+        label: "Life Save Home Care",
+        url: "/",
+      },
+
+      // Nursing-related phrases → Nursing service page
+      {
+        label: "home-based nursing support",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "home nursing",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "nursing support",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "nursing assistance",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "nursing professionals",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "professional nursing activities",
+        url: "/nursing-care-at-home-patna",
+      },
+
+      // General home healthcare phrases → Services page
+      {
+        label: "home healthcare arrangements",
+        url: "/services",
+      },
+      {
+        label: "home healthcare support",
+        url: "/services",
+      },
+    ]
+  : isHomeCareBlog    ? [
       {
         label: "Life Save Home Care Pvt. Ltd.",
         url: "/",
