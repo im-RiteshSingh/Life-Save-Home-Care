@@ -88,6 +88,9 @@ function PostPage() {
   const isPatnaDelhiTrainBlog =
   p.slug === "train-ambulance-patna-to-delhi";
 
+  const isPatnaKolkataTrainBlog =
+  p.slug === "train-ambulance-patna-to-kolkata";
+
   // Service links used in the technology blog
   const serviceLinks = [
     {
@@ -232,14 +235,19 @@ function PostPage() {
         {/* Blog article content */}
         <div className="mx-auto mt-10 max-w-3xl">
           {p.sections.map((s) => {
-            const isFaq =
+          
+          const isFaq =
   (
     isDoctorBlog ||
     isTechnologyBlog ||
     isPostSurgeryBlog ||
-    isPatnaDelhiTrainBlog
+    isPatnaDelhiTrainBlog ||
+    isPatnaKolkataTrainBlog
   ) &&
-  s.h.toLowerCase().includes("frequently asked questions");
+  (
+    s.h.toLowerCase().includes("frequently asked questions") ||
+    s.h.toLowerCase().includes("faqs")
+  );
 
 const shouldFormatBlog =
   isDoctorBlog ||
@@ -247,7 +255,8 @@ const shouldFormatBlog =
   isPostSurgeryBlog ||
   isHomeCareBlog ||
   isNursingSupportBlog ||
-  isPatnaDelhiTrainBlog;
+  isPatnaDelhiTrainBlog ||
+  isPatnaKolkataTrainBlog;
 
             return (
               <section
@@ -360,9 +369,97 @@ const shouldFormatBlog =
 
                     // Use technology service links only in the technology blog.
                     // The doctor blog links only the doctor consultation phrase.
-                    const linksToShow = isPatnaDelhiTrainBlog
+
+
+                   const linksToShow = isPatnaKolkataTrainBlog
   ? [
-      // Company name
+      // Company information
+      {
+        label: "Life Save Home Care Private Limited",
+        url: "/",
+      },
+      {
+        label: "Life Save Home Care",
+        url: "/",
+      },
+
+      // Train ambulance services
+      {
+        label: "train ambulance services",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance service",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance arrangement",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance transfers",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance transfer",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance",
+        url: "/train-ambulance-patna",
+      },
+
+      // Road ambulance services
+      {
+        label: "road ambulance support",
+        url: "/ambulance-services-patna",
+      },
+      {
+        label: "road ambulance",
+        url: "/ambulance-services-patna",
+      },
+
+      // Home healthcare services
+      {
+        label: "home healthcare services",
+        url: "/services",
+      },
+      {
+        label: "home healthcare",
+        url: "/services",
+      },
+
+      // Nursing care
+      {
+        label: "home nursing",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "nursing care",
+        url: "/nursing-care-at-home-patna",
+      },
+
+      // Specialized healthcare services
+      {
+        label: "ICU setup",
+        url: "/icu-setup-critical-care-at-home",
+      },
+      {
+        label: "doctor consultation",
+        url: "/doctor-visit-at-home-patna",
+      },
+      {
+        label: "physiotherapy",
+        url: "/physiotherapy-at-home-patna",
+      },
+      {
+        label: "post-operative care",
+        url: "/post-operative-care-at-home",
+      },
+    ]
+  : isPatnaDelhiTrainBlog
+    ? [
+                      // Company name
       {
         label: "Life Save Home Care",
         url: "/",
@@ -597,7 +694,7 @@ const shouldFormatBlog =
                   <a
                   key={partIndex}
                   href={matchedLink.url}
-                   className="font-bold text-black no-underline transition-colors hover:text-blue-700"
+                   className="font-medium text-primary underline decoration-transparent underline-offset-4 transition-colors hover:text-primary/80 hover:decoration-current"
                     >
                     {part}
                     </a>
@@ -687,7 +784,7 @@ const shouldFormatBlog =
                             <a
                               key={partIndex}
                               href={matchedLink.url}
-                              className="font-bold text-black no-underline transition-colors hover:text-blue-700"
+                              className="font-medium text-primary no-underline transition-colors hover:text-primary/80 hover:underline"
                             >
                               {part}
                             </a>
