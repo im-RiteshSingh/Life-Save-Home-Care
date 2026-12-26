@@ -91,6 +91,9 @@ function PostPage() {
   const isPatnaKolkataTrainBlog =
   p.slug === "train-ambulance-patna-to-kolkata";
 
+  const isPatnaMumbaiTrainBlog =
+  p.slug === "train-ambulance-patna-to-mumbai";
+
   // Service links used in the technology blog
   const serviceLinks = [
     {
@@ -242,7 +245,8 @@ function PostPage() {
     isTechnologyBlog ||
     isPostSurgeryBlog ||
     isPatnaDelhiTrainBlog ||
-    isPatnaKolkataTrainBlog
+    isPatnaKolkataTrainBlog ||
+     isPatnaMumbaiTrainBlog
   ) &&
   (
     s.h.toLowerCase().includes("frequently asked questions") ||
@@ -256,7 +260,8 @@ const shouldFormatBlog =
   isHomeCareBlog ||
   isNursingSupportBlog ||
   isPatnaDelhiTrainBlog ||
-  isPatnaKolkataTrainBlog;
+  isPatnaKolkataTrainBlog ||
+  isPatnaMumbaiTrainBlog;
 
             return (
               <section
@@ -371,8 +376,53 @@ const shouldFormatBlog =
                     // The doctor blog links only the doctor consultation phrase.
 
 
-                   const linksToShow = isPatnaKolkataTrainBlog
+const linksToShow = isPatnaMumbaiTrainBlog
   ? [
+      {
+        label: "Life Save Home Care Private Limited",
+        url: "/",
+      },
+      {
+        label: "Life Save Home Care",
+        url: "/",
+      },
+      {
+        label: "train ambulance arrangement",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance journey",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "train ambulance",
+        url: "/train-ambulance-patna",
+      },
+      {
+        label: "road transportation",
+        url: "/ambulance-services-patna",
+      },
+      {
+        label: "road transportation support",
+        url: "/ambulance-services-patna",
+      },
+      {
+        label: "patient care",
+        url: "/services",
+      },
+      {
+        label: "home healthcare",
+        url: "/services",
+      },
+      {
+        label: "medical transportation",
+        url: "/ambulance-services-patna",
+      },
+    ]
+  : isPatnaKolkataTrainBlog
+    ? [
+
+     
       // Company information
       {
         label: "Life Save Home Care Private Limited",
