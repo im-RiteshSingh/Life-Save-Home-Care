@@ -94,6 +94,9 @@ function PostPage() {
   const isPatnaMumbaiTrainBlog =
   p.slug === "train-ambulance-patna-to-mumbai";
 
+  const isEmergencyPreparednessBlog =
+  p.slug === "medical-emergency-preparedness-guide-for-families";
+
   // Service links used in the technology blog
   const serviceLinks = [
     {
@@ -246,7 +249,8 @@ function PostPage() {
     isPostSurgeryBlog ||
     isPatnaDelhiTrainBlog ||
     isPatnaKolkataTrainBlog ||
-     isPatnaMumbaiTrainBlog
+     isPatnaMumbaiTrainBlog ||
+     isEmergencyPreparednessBlog
   ) &&
   (
     s.h.toLowerCase().includes("frequently asked questions") ||
@@ -261,7 +265,8 @@ const shouldFormatBlog =
   isNursingSupportBlog ||
   isPatnaDelhiTrainBlog ||
   isPatnaKolkataTrainBlog ||
-  isPatnaMumbaiTrainBlog;
+  isPatnaMumbaiTrainBlog ||
+  isEmergencyPreparednessBlog;
 
             return (
               <section
@@ -374,9 +379,70 @@ const shouldFormatBlog =
 
                     // Use technology service links only in the technology blog.
                     // The doctor blog links only the doctor consultation phrase.
-
-
-const linksToShow = isPatnaMumbaiTrainBlog
+const linksToShow = isEmergencyPreparednessBlog
+  ? [
+      {
+        label: "Life Save Home Care Private Limited",
+        url: "/",
+      },
+      {
+        label: "Life Save Home Care",
+        url: "/",
+      },
+      {
+        label: "home healthcare support",
+        url: "/services",
+      },
+      {
+        label: "home healthcare services",
+        url: "/services",
+      },
+      {
+        label: "home nursing support",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "home nursing",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "nursing care",
+        url: "/nursing-care-at-home-patna",
+      },
+      {
+        label: "doctor visits",
+        url: "/doctor-visit-at-home-patna",
+      },
+      {
+        label: "doctor's contact details",
+        url: "/doctor-visit-at-home-patna",
+      },
+      {
+        label: "physiotherapy",
+        url: "/physiotherapy-at-home-patna",
+      },
+      {
+        label: "ICU setup assistance",
+        url: "/icu-setup-critical-care-at-home",
+      },
+      {
+        label: "ICU setup",
+        url: "/icu-setup-critical-care-at-home",
+      },
+      {
+        label: "ambulance services",
+        url: "/ambulance-services-patna",
+      },
+      {
+        label: "ambulance",
+        url: "/ambulance-services-patna",
+      },
+      {
+        label: "home care services",
+        url: "/",
+      },
+    ]
+  : isPatnaMumbaiTrainBlog                    
   ? [
       {
         label: "Life Save Home Care Private Limited",
@@ -757,11 +823,11 @@ const linksToShow = isPatnaMumbaiTrainBlog
 
                   // Display FAQ questions and answers with internal links
               if (isFaq) {
-              const isQuestion = /^\d+\.\s*.+\?$/.test(t.trim());
+              const isQuestion = /^(?:Q\d+|\d+)\.\s*.+\?$/.test(t.trim());
 
              const previousIsQuestion =
              index > 0 &&
-                      /^\d+\.\s*.+\?$/.test((s.p[index - 1] ?? "").trim());
+                      /^(?:Q\d+|\d+)\.\s*.+\?$/.test((s.p[index - 1] ?? "").trim());
 
            if (previousIsQuestion) {
             return null;
@@ -786,7 +852,7 @@ const linksToShow = isPatnaMumbaiTrainBlog
     );
   }
 
-  const match = t.match(/^(\d+\.\s*[^?]+\?)(.*)$/s);
+  const match = t.match(/^((?:Q\d+|\d+)\.\s*[^?]+\?)(.*)$/s);
 
   if (match) {
     return (
