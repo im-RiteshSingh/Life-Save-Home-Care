@@ -23,7 +23,9 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DoctorVisitAtHomePatnaRouteImport } from './routes/doctor-visit-at-home-patna'
 import { Route as ElderlyCareAtHomePatnaRouteImport } from './routes/elderly-care-at-home-patna'
 import { Route as FoleyCatheterizationAtHomeRouteImport } from './routes/foley-catheterization-at-home'
+import { Route as FullIcuSetupAtHomePatnaRouteImport } from './routes/full-icu-setup-at-home-patna'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as GeneralIcuSetupAtHomePatnaRouteImport } from './routes/general-icu-setup-at-home-patna'
 import { Route as HomeNursingCarePatnaRouteImport } from './routes/home-nursing-care-patna'
 import { Route as IcuSetupCriticalCareAtHomeRouteImport } from './routes/icu-setup-critical-care-at-home'
 import { Route as NursingCareAtHomePatnaRouteImport } from './routes/nursing-care-at-home-patna'
@@ -33,6 +35,7 @@ import { Route as PostOperativeCareAtHomeRouteImport } from './routes/post-opera
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RoadAmbulancePatnaRouteImport } from './routes/road-ambulance-patna'
 import { Route as RylesTubeFeedingAtHomeRouteImport } from './routes/ryles-tube-feeding-at-home'
+import { Route as SemiIcuSetupAtHomePatnaRouteImport } from './routes/semi-icu-setup-at-home-patna'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SpecializedCareRouteImport } from './routes/specialized-care'
@@ -128,11 +131,22 @@ const FoleyCatheterizationAtHomeRoute =
     path: '/foley-catheterization-at-home',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FullIcuSetupAtHomePatnaRoute = FullIcuSetupAtHomePatnaRouteImport.update({
+  id: '/full-icu-setup-at-home-patna',
+  path: '/full-icu-setup-at-home-patna',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GeneralIcuSetupAtHomePatnaRoute =
+  GeneralIcuSetupAtHomePatnaRouteImport.update({
+    id: '/general-icu-setup-at-home-patna',
+    path: '/general-icu-setup-at-home-patna',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HomeNursingCarePatnaRoute = HomeNursingCarePatnaRouteImport.update({
   id: '/home-nursing-care-patna',
   path: '/home-nursing-care-patna',
@@ -178,6 +192,11 @@ const RoadAmbulancePatnaRoute = RoadAmbulancePatnaRouteImport.update({
 const RylesTubeFeedingAtHomeRoute = RylesTubeFeedingAtHomeRouteImport.update({
   id: '/ryles-tube-feeding-at-home',
   path: '/ryles-tube-feeding-at-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SemiIcuSetupAtHomePatnaRoute = SemiIcuSetupAtHomePatnaRouteImport.update({
+  id: '/semi-icu-setup-at-home-patna',
+  path: '/semi-icu-setup-at-home-patna',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceAreasRoute = ServiceAreasRouteImport.update({
@@ -311,7 +330,9 @@ export interface FileRoutesByFullPath {
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
   '/elderly-care-at-home-patna': typeof ElderlyCareAtHomePatnaRoute
   '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
+  '/full-icu-setup-at-home-patna': typeof FullIcuSetupAtHomePatnaRoute
   '/gallery': typeof GalleryRoute
+  '/general-icu-setup-at-home-patna': typeof GeneralIcuSetupAtHomePatnaRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
   '/nursing-care-at-home-patna': typeof NursingCareAtHomePatnaRoute
@@ -321,6 +342,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
+  '/semi-icu-setup-at-home-patna': typeof SemiIcuSetupAtHomePatnaRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
   '/specialized-care': typeof SpecializedCareRoute
@@ -360,7 +382,9 @@ export interface FileRoutesByTo {
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
   '/elderly-care-at-home-patna': typeof ElderlyCareAtHomePatnaRoute
   '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
+  '/full-icu-setup-at-home-patna': typeof FullIcuSetupAtHomePatnaRoute
   '/gallery': typeof GalleryRoute
+  '/general-icu-setup-at-home-patna': typeof GeneralIcuSetupAtHomePatnaRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
   '/nursing-care-at-home-patna': typeof NursingCareAtHomePatnaRoute
@@ -370,6 +394,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
+  '/semi-icu-setup-at-home-patna': typeof SemiIcuSetupAtHomePatnaRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
   '/specialized-care': typeof SpecializedCareRoute
@@ -410,7 +435,9 @@ export interface FileRoutesById {
   '/doctor-visit-at-home-patna': typeof DoctorVisitAtHomePatnaRoute
   '/elderly-care-at-home-patna': typeof ElderlyCareAtHomePatnaRoute
   '/foley-catheterization-at-home': typeof FoleyCatheterizationAtHomeRoute
+  '/full-icu-setup-at-home-patna': typeof FullIcuSetupAtHomePatnaRoute
   '/gallery': typeof GalleryRoute
+  '/general-icu-setup-at-home-patna': typeof GeneralIcuSetupAtHomePatnaRoute
   '/home-nursing-care-patna': typeof HomeNursingCarePatnaRoute
   '/icu-setup-critical-care-at-home': typeof IcuSetupCriticalCareAtHomeRoute
   '/nursing-care-at-home-patna': typeof NursingCareAtHomePatnaRoute
@@ -420,6 +447,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/road-ambulance-patna': typeof RoadAmbulancePatnaRoute
   '/ryles-tube-feeding-at-home': typeof RylesTubeFeedingAtHomeRoute
+  '/semi-icu-setup-at-home-patna': typeof SemiIcuSetupAtHomePatnaRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
   '/specialized-care': typeof SpecializedCareRoute
@@ -461,7 +489,9 @@ export interface FileRouteTypes {
     | '/doctor-visit-at-home-patna'
     | '/elderly-care-at-home-patna'
     | '/foley-catheterization-at-home'
+    | '/full-icu-setup-at-home-patna'
     | '/gallery'
+    | '/general-icu-setup-at-home-patna'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
     | '/nursing-care-at-home-patna'
@@ -471,6 +501,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
+    | '/semi-icu-setup-at-home-patna'
     | '/service-areas'
     | '/services'
     | '/specialized-care'
@@ -510,7 +541,9 @@ export interface FileRouteTypes {
     | '/doctor-visit-at-home-patna'
     | '/elderly-care-at-home-patna'
     | '/foley-catheterization-at-home'
+    | '/full-icu-setup-at-home-patna'
     | '/gallery'
+    | '/general-icu-setup-at-home-patna'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
     | '/nursing-care-at-home-patna'
@@ -520,6 +553,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
+    | '/semi-icu-setup-at-home-patna'
     | '/service-areas'
     | '/services'
     | '/specialized-care'
@@ -559,7 +593,9 @@ export interface FileRouteTypes {
     | '/doctor-visit-at-home-patna'
     | '/elderly-care-at-home-patna'
     | '/foley-catheterization-at-home'
+    | '/full-icu-setup-at-home-patna'
     | '/gallery'
+    | '/general-icu-setup-at-home-patna'
     | '/home-nursing-care-patna'
     | '/icu-setup-critical-care-at-home'
     | '/nursing-care-at-home-patna'
@@ -569,6 +605,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/road-ambulance-patna'
     | '/ryles-tube-feeding-at-home'
+    | '/semi-icu-setup-at-home-patna'
     | '/service-areas'
     | '/services'
     | '/specialized-care'
@@ -609,7 +646,9 @@ export interface RootRouteChildren {
   DoctorVisitAtHomePatnaRoute: typeof DoctorVisitAtHomePatnaRoute
   ElderlyCareAtHomePatnaRoute: typeof ElderlyCareAtHomePatnaRoute
   FoleyCatheterizationAtHomeRoute: typeof FoleyCatheterizationAtHomeRoute
+  FullIcuSetupAtHomePatnaRoute: typeof FullIcuSetupAtHomePatnaRoute
   GalleryRoute: typeof GalleryRoute
+  GeneralIcuSetupAtHomePatnaRoute: typeof GeneralIcuSetupAtHomePatnaRoute
   HomeNursingCarePatnaRoute: typeof HomeNursingCarePatnaRoute
   IcuSetupCriticalCareAtHomeRoute: typeof IcuSetupCriticalCareAtHomeRoute
   NursingCareAtHomePatnaRoute: typeof NursingCareAtHomePatnaRoute
@@ -619,6 +658,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RoadAmbulancePatnaRoute: typeof RoadAmbulancePatnaRoute
   RylesTubeFeedingAtHomeRoute: typeof RylesTubeFeedingAtHomeRoute
+  SemiIcuSetupAtHomePatnaRoute: typeof SemiIcuSetupAtHomePatnaRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
   ServicesRoute: typeof ServicesRoute
   SpecializedCareRoute: typeof SpecializedCareRoute
@@ -744,11 +784,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoleyCatheterizationAtHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/full-icu-setup-at-home-patna': {
+      id: '/full-icu-setup-at-home-patna'
+      path: '/full-icu-setup-at-home-patna'
+      fullPath: '/full-icu-setup-at-home-patna'
+      preLoaderRoute: typeof FullIcuSetupAtHomePatnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery': {
       id: '/gallery'
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/general-icu-setup-at-home-patna': {
+      id: '/general-icu-setup-at-home-patna'
+      path: '/general-icu-setup-at-home-patna'
+      fullPath: '/general-icu-setup-at-home-patna'
+      preLoaderRoute: typeof GeneralIcuSetupAtHomePatnaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home-nursing-care-patna': {
@@ -812,6 +866,13 @@ declare module '@tanstack/react-router' {
       path: '/ryles-tube-feeding-at-home'
       fullPath: '/ryles-tube-feeding-at-home'
       preLoaderRoute: typeof RylesTubeFeedingAtHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/semi-icu-setup-at-home-patna': {
+      id: '/semi-icu-setup-at-home-patna'
+      path: '/semi-icu-setup-at-home-patna'
+      fullPath: '/semi-icu-setup-at-home-patna'
+      preLoaderRoute: typeof SemiIcuSetupAtHomePatnaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/service-areas': {
@@ -993,7 +1054,9 @@ const rootRouteChildren: RootRouteChildren = {
   DoctorVisitAtHomePatnaRoute: DoctorVisitAtHomePatnaRoute,
   ElderlyCareAtHomePatnaRoute: ElderlyCareAtHomePatnaRoute,
   FoleyCatheterizationAtHomeRoute: FoleyCatheterizationAtHomeRoute,
+  FullIcuSetupAtHomePatnaRoute: FullIcuSetupAtHomePatnaRoute,
   GalleryRoute: GalleryRoute,
+  GeneralIcuSetupAtHomePatnaRoute: GeneralIcuSetupAtHomePatnaRoute,
   HomeNursingCarePatnaRoute: HomeNursingCarePatnaRoute,
   IcuSetupCriticalCareAtHomeRoute: IcuSetupCriticalCareAtHomeRoute,
   NursingCareAtHomePatnaRoute: NursingCareAtHomePatnaRoute,
@@ -1003,6 +1066,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RoadAmbulancePatnaRoute: RoadAmbulancePatnaRoute,
   RylesTubeFeedingAtHomeRoute: RylesTubeFeedingAtHomeRoute,
+  SemiIcuSetupAtHomePatnaRoute: SemiIcuSetupAtHomePatnaRoute,
   ServiceAreasRoute: ServiceAreasRoute,
   ServicesRoute: ServicesRoute,
   SpecializedCareRoute: SpecializedCareRoute,

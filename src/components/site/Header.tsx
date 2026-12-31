@@ -63,6 +63,23 @@ const movingServices = [
     to: "/air-ambulance-patna",
   },
 ];
+
+const icuSubServices = [
+  {
+    label: "Semi ICU Setup at Home",
+    to: "/semi-icu-setup-at-home-patna",
+  },
+  {
+    label: "Full ICU Setup at Home",
+    to: "/full-icu-setup-at-home-patna",
+  },
+  {
+    label: "General ICU Setup at Home",
+    to: "/general-icu-setup-at-home-patna",
+  },
+];
+
+
 const groups = [
   {
     label: "Services",
@@ -216,26 +233,43 @@ export function Header() {
                 </Button>
                 <div id={`nav-${g.label.replaceAll(" ", "-")}`} className={`absolute left-0 top-full w-72 pt-2 transition-[opacity,transform,visibility] duration-150 ${activeGroup === g.label ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}>
                   <ul className="rounded-xl border bg-popover p-2 shadow-lift">
-                    {g.items.map((i) => (
-  <li key={i.to}>
-    <Link
-      to={i.to}
-      className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary"
-    >
-      {i.label}
-    </Link>
-  </li>
+{g.items.map((i) => (
+  i.to === "/icu-setup-critical-care-at-home" ? (
+    <li key={i.to} className="relative group/icu">
+      <Link
+        to={i.to}
+        className="flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-secondary"
+      >
+        <span>{i.label}</span>
+        <ChevronDown className="size-4 -rotate-90" aria-hidden="true" />
+      </Link>
+
+      <div className="absolute left-full top-0 z-50 w-64 pl-1 invisible opacity-0 transition-all duration-150 group-hover/icu:visible group-hover/icu:opacity-100 group-focus-within/icu:visible group-focus-within/icu:opacity-100">
+        <ul className="rounded-xl border bg-popover p-2 shadow-lift">
+          {icuSubServices.map((sub) => (
+            <li key={sub.to}>
+              <Link
+                to={sub.to}
+                className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary"
+              >
+                {sub.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  ) : (
+    <li key={i.to}>
+      <Link
+        to={i.to}
+        className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary"
+      >
+        {i.label}
+      </Link>
+    </li>
+  )
 ))}
-{g.all && (
-  <li>
-    <Link
-      to={g.all}
-      className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary"
-    >
-      {g.allLabel}
-    </Link>
-  </li>
-)}
                   </ul>
                 </div>
               </div>
@@ -291,25 +325,47 @@ export function Header() {
                   <summary className="cursor-pointer px-3 py-3 font-semibold">{g.label}</summary>
                   <ul className="pb-2 pl-3">
                     {g.items.map((i) => (
-  <li key={i.to}>
-    <Link
-      to={i.to}
-      className="block px-3 py-2 text-sm text-muted-foreground hover:bg-secondary"
-    >
-      {i.label}
-    </Link>
-  </li>
+  i.to === "/icu-setup-critical-care-at-home" ? (
+    <li key={i.to}>
+      <details className="rounded-lg">
+        <summary className="cursor-pointer px-3 py-2 text-sm font-medium hover:bg-secondary">
+          {i.label}
+        </summary>
+
+        <ul className="ml-3 border-l pl-3">
+          <li>
+            <Link
+              to={i.to}
+              className="block px-3 py-2 text-sm text-muted-foreground hover:bg-secondary"
+            >
+              ICU Setup Overview
+            </Link>
+          </li>
+
+          {icuSubServices.map((sub) => (
+            <li key={sub.to}>
+              <Link
+                to={sub.to}
+                className="block px-3 py-2 text-sm text-muted-foreground hover:bg-secondary"
+              >
+                {sub.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </li>
+  ) : (
+    <li key={i.to}>
+      <Link
+        to={i.to}
+        className="block px-3 py-2 text-sm text-muted-foreground hover:bg-secondary"
+      >
+        {i.label}
+      </Link>
+    </li>
+  )
 ))}
-{g.all && (
-  <li>
-    <Link
-      to={g.all}
-      className="block px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary"
-    >
-      {g.allLabel}
-    </Link>
-  </li>
-)}
                   </ul>
                 </details>
               ))}

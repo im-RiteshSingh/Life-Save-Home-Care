@@ -1,4 +1,3 @@
-
 import doctorBackground from "@/assets/doctor-consultation-hero.png";
 import { Check, MapPin, ShieldAlert, X } from "lucide-react";
 import { getService, homePrep, homeSteps, type Service } from "@/data/services";
@@ -7,7 +6,7 @@ import { Breadcrumbs, breadcrumbLd, pageMeta } from "./Breadcrumbs";
 import { BookButton, CallButton, CtaBand, WhatsAppButton } from "./Cta";
 import { FaqList, faqLd } from "./FaqList";
 import { images, nameFor } from "./links";
-import elderlyImage from "@/assets/elderly-care.jpg";
+
 function crumbs(s: Service) {
   const parent =
     s.category === "ambulance"
@@ -71,6 +70,7 @@ export function ServicePage({ slug }: { slug: string }) {
   const s = getService(slug);
   const amb = s.category === "ambulance";
   const isDoctorPage = s.slug === "doctor-visit-at-home-patna";
+  const isIcuSetupPage = s.slug === "icu-setup-critical-care-at-home";
   const steps = s.careProcess ?? s.steps ?? homeSteps;
   const prep = s.familyPreparation ?? s.preparation ?? homePrep;
   const wa = amb ? WA_AMBULANCE : `${WA_GENERAL} (${s.name})`;
@@ -247,8 +247,162 @@ export function ServicePage({ slug }: { slug: string }) {
             )}
           </div>
         </Section>
+        
+
       )}
 
+{isIcuSetupPage && (
+  <Section title="Types of ICU Setup at Home" muted>
+    <p className="mb-6 max-w-3xl leading-relaxed text-muted-foreground">
+      Life Save Home Care discusses different home ICU equipment
+      arrangements based on the patient's condition, the treating
+      doctor's recommendations and the availability of appropriate
+      equipment and trained healthcare professionals.
+    </p>
+
+    <div className="grid gap-5 lg:grid-cols-3">
+      {/* Semi ICU */}
+      <div className="rounded-2xl border bg-card p-6 shadow-card">
+        <h3 className="text-xl font-bold">Semi ICU Setup at Home</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          A semi-ICU arrangement may be considered for patients who
+          require additional monitoring and respiratory support,
+          as recommended by their treating doctor.
+        </p>
+
+        <h4 className="mt-5 font-semibold">Equipment and support</h4>
+        <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          {[
+            "Patient bed and air bed",
+            "Cardiac monitor",
+            "BiPAP or CPAP machine",
+            "Oxygen cylinders",
+            "Infusion machines",
+            "Suction machine",
+            "Manual BP machine and glucometer",
+            "Pulse oximeter and nebulizer",
+            "Wheelchair",
+            "Emergency kit, Ambu bag and laryngoscope",
+            "Bain circuit",
+            "Nursing and GDA support",
+          ].map((item) => (
+            <li key={item} className="flex gap-2">
+              <Check className="mt-0.5 size-4 shrink-0 text-teal" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+         href="/semi-icu-setup-at-home-patna"
+        className="mt-5 inline-block font-semibold text-primary hover:underline"
+      >
+      View Semi ICU Details →
+    </a>
+      </div>
+
+      {/* Full ICU */}
+      <div className="rounded-2xl border border-primary/30 bg-card p-6 shadow-card">
+        <h3 className="text-xl font-bold">Full ICU Setup at Home</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          A full home ICU arrangement may be considered for selected
+          patients requiring advanced monitoring or respiratory
+          support. Clinical assessment is essential before planning
+          this arrangement.
+        </p>
+
+        <h4 className="mt-5 font-semibold">Equipment and support</h4>
+        <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          {[
+            "Patient bed and air bed",
+            "Cardiac monitor",
+            "ICU ventilator",
+            "Oxygen cylinders",
+            "Infusion machines",
+            "Suction machine",
+            "Manual BP machine and glucometer",
+            "Pulse oximeter and nebulizer",
+            "Emergency kit",
+            "Ambu bag and laryngoscope",
+            "Bain circuit",
+            "Emergency medicines as prescribed and arranged by authorised professionals",
+            "Nursing support, subject to assessment and availability",
+          ].map((item) => (
+            <li key={item} className="flex gap-2">
+              <Check className="mt-0.5 size-4 shrink-0 text-teal" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+         href="/full-icu-setup-at-home-patna"
+         className="mt-5 inline-block font-semibold text-primary hover:underline"
+        >
+      View Full ICU Details →
+      </a>
+      </div>
+
+      {/* General ICU */}
+      <div className="rounded-2xl border bg-card p-6 shadow-card">
+        <h3 className="text-xl font-bold">General ICU Setup at Home</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          A general ICU arrangement is planned around the patient's
+          prescribed monitoring, bedside equipment and nursing
+          requirements.
+        </p>
+
+        <h4 className="mt-5 font-semibold">Equipment and support</h4>
+        <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          {[
+            "Patient bed and air bed",
+            "Cardiac monitor",
+            "Oxygen cylinder",
+            "Suction machine",
+            "Manual BP machine and glucometer",
+            "Pulse oximeter and nebulizer",
+            "Wheelchair",
+            "Emergency kit",
+            "Ambu bag and laryngoscope",
+            "Bain circuit",
+            "Nursing and GDA support",
+            "Physiotherapy visit, when recommended and available",
+          ].map((item) => (
+            <li key={item} className="flex gap-2">
+              <Check className="mt-0.5 size-4 shrink-0 text-teal" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+        href="/general-icu-setup-at-home-patna"
+        className="mt-5 inline-block font-semibold text-primary hover:underline"
+          >
+      View General ICU Details →
+      </a>
+      </div>
+    </div>
+
+    <div className="mt-6 rounded-xl border border-emergency/20 bg-emergency/5 p-5">
+      <h3 className="font-bold">Important Medical Consideration</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        The equipment lists describe possible arrangements and do not
+        guarantee that every item will be supplied in every case.
+        The treating doctor must determine the appropriate level of
+        care, equipment and staffing. Home ICU arrangements are not
+        suitable for every critically ill patient and are not
+        equivalent to a hospital ICU or emergency department.
+      </p>
+    </div>
+
+    <div className="mt-8 flex flex-wrap gap-3">
+      <WhatsAppButton
+        message="Hello, I would like to enquire about ICU setup at home in Patna. Please guide me regarding patient assessment and equipment availability."
+        label="Enquire About ICU Setup"
+      />
+      <CallButton />
+    </div>
+  </Section>
+)}
+     
       <Section title="How it works" muted>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((st, i) => (
